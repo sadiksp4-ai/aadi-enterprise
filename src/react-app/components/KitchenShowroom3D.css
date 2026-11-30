@@ -1,0 +1,345 @@
+/* Hallmark · v2.0.0 · shape: Showroom · genre: modern-minimal · theme: brand (existing) · hero: not applicable · signature: the layer-toggle point-cloud floorplan · axes: dark/high-contrast-serif/cool · contrast: pass · fold: pass */
+/* Hallmark · pre-emit critique: P4 H3 E5 S4 R4 V4 · weakest: H, the layer copy echoes the product groups; kept because the switches show the equipment those lists cannot */
+/* Hallmark · waive 26b · guard: not a form control, no aria-disabled anywhere · reason: the showroom exposes no disabled controls */
+
+:root {
+  --palette-paper: #080808;
+  --palette-paper-2: #121214;
+  --palette-ink: #F3EFE5;
+  --palette-ink-2: #C9D3D0;
+  --palette-muted: #96A6A2;
+  --palette-rule-strong: #5C6265;
+  --palette-accent: #0C9990;
+  --palette-teal: #087F78;
+  --palette-hairline: var(--palette-hairline);
+  --palette-muted-line: var(--palette-muted-line);
+}
+
+.ks3d {
+  background: var(--palette-paper);
+  color: var(--palette-ink);
+  overflow-x: clip;
+}
+
+.ks3d-inner {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vw, 7rem) 1.5rem;
+}
+
+.ks3d-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.ks3d-controls {
+  min-width: 0;
+}
+
+.ks3d-title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-primary);
+  font-size: clamp(2.2rem, 4vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--palette-ink);
+  text-wrap: balance;
+}
+
+.ks3d-lede {
+  margin: 0 0 2.25rem;
+  max-width: 28rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--palette-ink-2);
+}
+
+.ks3d-layers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--palette-hairline);
+}
+
+.ks3d-layer {
+  border-bottom: 1px solid var(--palette-hairline);
+}
+
+.ks3d-layer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ks3d-layer-trigger {
+  min-width: 0;
+  padding: 1.1rem 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ks3d-layer-title {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--palette-ink);
+}
+
+.ks3d-layer-sub {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--palette-ink-2);
+}
+
+.ks3d-layer-metric {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--palette-accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ks3d-layer[data-on="false"] .ks3d-layer-metric {
+  color: var(--palette-muted);
+}
+
+.ks3d-switch {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+}
+
+.ks3d-track {
+  position: relative;
+  width: 2.5rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: var(--palette-ink);
+  transition-property: background-color;
+  transition-duration: 200ms;
+}
+
+.ks3d-knob {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--palette-paper);
+  transition-property: transform;
+  transition-duration: 200ms;
+}
+
+.ks3d-switch[aria-checked="true"] .ks3d-track {
+  background: var(--palette-accent);
+}
+
+.ks3d-switch[aria-checked="true"] .ks3d-knob {
+  transform: translateX(1.1rem);
+}
+
+.ks3d-actions {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0 0 1.25rem;
+}
+
+.ks3d-actions-brands {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--palette-ink-2);
+}
+
+.ks3d-actions-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ks3d-btn,
+.ks3d-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.7rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition-property: background-color, border-color, color, transform;
+  transition-duration: 200ms;
+}
+
+.ks3d-btn {
+  border: 1px solid var(--palette-accent);
+  background: var(--palette-accent);
+  color: var(--palette-paper);
+}
+
+.ks3d-btn:hover {
+  border-color: var(--palette-ink);
+  background: var(--palette-ink);
+}
+
+.ks3d-wa {
+  border: 1px solid var(--palette-rule-strong);
+  background: none;
+  color: var(--palette-ink);
+}
+
+.ks3d-wa:hover {
+  border-color: var(--palette-accent);
+  color: var(--palette-accent);
+}
+
+.ks3d-btn:active,
+.ks3d-wa:active {
+  transform: translateY(1px);
+}
+
+.ks3d-phone {
+  justify-self: start;
+  font-size: 0.8rem;
+  color: var(--palette-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--palette-muted-line);
+  text-underline-offset: 4px;
+  transition-property: color;
+  transition-duration: 200ms;
+}
+
+.ks3d-phone:hover {
+  color: var(--palette-accent);
+}
+
+.ks3d-layer-trigger:focus-visible,
+.ks3d-switch:focus-visible,
+.ks3d-btn:focus-visible,
+.ks3d-wa:focus-visible,
+.ks3d-phone:focus-visible {
+  outline: 2px solid var(--palette-accent);
+  outline-offset: 3px;
+}
+
+.ks3d-visual {
+  min-width: 0;
+}
+
+.ks3d-viewport {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.ks3d-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 0 solid var(--palette-teal);
+  pointer-events: none;
+}
+
+.ks3d-corner-tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.ks3d-corner-tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.ks3d-corner-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.ks3d-corner-br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.ks3d-plan {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.ks3d-plan-status {
+  max-width: 24rem;
+  margin: 0;
+  color: var(--palette-ink-2);
+}
+
+.ks3d-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.9rem;
+  font-size: 0.75rem;
+  color: var(--palette-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 960px) {
+  .ks3d-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ks3d-viewport {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+@media (max-width: 720px) {
+  .ks3d-viewport {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks3d-track,
+  .ks3d-knob,
+  .ks3d-btn,
+  .ks3d-wa,
+  .ks3d-phone {
+    transition: none;
+  }
+}

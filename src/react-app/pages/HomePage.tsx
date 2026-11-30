@@ -24,6 +24,7 @@ import { StoryCards } from '../components/ui/story-card';
 import { useIsMobileViewport } from '../lib/use-media-query';
 import { usePrefersReducedMotion } from '../lib/use-reduced-motion';
 import ZafferanoVideo from '../components/Home/ZafferanoVideo';
+import KitchenShowroom3D from '../components/KitchenShowroom3D';
 import catalog from '../../../aadi-info.json';
 
 const solutionsData = [
@@ -165,7 +166,7 @@ const caseStudies = [
 
 const partnerBrands = [
   { name: 'Tramontina', logo: 'assets/brands/tramontina.png' },
-  { name: 'Zafferano', logo: 'new/brand_partners/Zafferano_New.jpg' },
+  { name: 'Kütahya', logo: 'assets/brands/kutahya.png' },
   { name: 'Kärcher', logo: 'assets/brands/karcher.png' },
   { name: 'Steelite', logo: 'assets/brands/steelite.png' },
   { name: 'Paşabahçe', logo: 'assets/brands/pasabahce.png' },
@@ -379,6 +380,9 @@ function HomePage() {
           </ul>
         </div>
       </section>
+
+      {/* Interactive 3D commercial kitchen showroom */}
+      <KitchenShowroom3D />
 
       {/* Featured Zafferano — large image-led split layout */}
       <section
