@@ -19,7 +19,6 @@ import WhatsAppIcon from '../components/WhatsAppIcon';
 import { MagneticCTA } from '../components/motion/MagneticCTA';
 import { SpotlightCard } from '../components/ui/spotlight-card';
 import { PeekCard } from '../components/ui/peek-card';
-import { RevealCard } from '../components/ui/reveal-card';
 import { StoryCards } from '../components/ui/story-card';
 import { useIsMobileViewport } from '../lib/use-media-query';
 import { usePrefersReducedMotion } from '../lib/use-reduced-motion';
@@ -110,57 +109,6 @@ const CAPABILITIES = [
     icon: HeartHandshake,
     title: 'After-Sales Support',
     description: 'Reliable service to keep operations running smoothly.',
-  },
-];
-
-const caseStudies = [
-  {
-    id: 'cs-01',
-    client: '5-Star Business Hotel & Convention Centre',
-    location: 'Pune, Maharashtra',
-    category: 'Turnkey Kitchen & Cold Storage',
-    title: 'High-Volume Main Kitchen & Cold Room Execution',
-    description:
-      'End-to-end AutoCAD workflow design, stainless steel custom cooking ranges, combi steamers, and modular cold room integration for a 600-cover simultaneous banquet facility.',
-    specs: [
-      'Custom 304 SS Worktables & Hoods',
-      'Modular Walk-In Cold Room',
-      'Combi Ovens & Fryer Batteries',
-    ],
-    image: getAssetUrl('images/installations/convention-centre-kitchen.webp'),
-    alt: 'Stainless steel commercial kitchen with cooking ranges, ovens and prep stations',
-  },
-  {
-    id: 'cs-02',
-    client: 'Luxury Shopping & Entertainment Mall',
-    location: 'Pune MIDC / Wakad',
-    category: 'Mechanized Housekeeping Fleet',
-    title: 'Automated Facility Cleaning Fleet Deployment',
-    description:
-      'Supply and AMC commissioning of Kärcher ride-on scrubber-driers and industrial wet/dry vacuum fleets covering 1.2M sq. ft. of commercial floor space.',
-    specs: [
-      'Ride-on Floor Scrubbers',
-      'Walk-Behind Scrubbers',
-      'Preventive Maintenance SLA',
-    ],
-    image: getAssetUrl('images/installations/mall-cleaning-fleet.webp'),
-    alt: 'Fleet of ride-on scrubbers and wet/dry vacuums deployed in a shopping mall',
-  },
-  {
-    id: 'cs-03',
-    client: 'Premium Fine-Dining & Rooftop Lounge',
-    location: 'Koregaon Park, Pune',
-    category: 'Tableware & Banquet Fit-Out',
-    title: 'Artisanal Porcelain & Barware Curation',
-    description:
-      'Complete dining room tabletop package featuring Turkish fine porcelain, crystal lead-free glassware, and cordless architectural table lighting.',
-    specs: [
-      'Kütahya Porcelain Lines',
-      'Curated Lead-Free Glassware',
-      'Rechargeable Table Lamps',
-    ],
-    image: getAssetUrl('images/installations/fine-dining-tabletop.webp'),
-    alt: 'Fine dining table setting with porcelain, glassware and silver cutlery',
   },
 ];
 
@@ -488,66 +436,6 @@ function HomePage() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* Case studies — balanced B2B installation grid */}
-      <section
-        className="hx-cases bg-[#080808] text-white"
-        style={{ backgroundColor: '#080808', color: '#ffffff' }}
-        aria-labelledby="hx-cases-title"
-      >
-        <div className="hx-cases-inner">
-          <header className="hx-cases-head">
-            <p className="hx-cases-eyebrow">PROVEN FIT-OUTS</p>
-            <h2 id="hx-cases-title" className="hx-cases-title">
-              Recent Hospitality &amp; Commercial Installations
-            </h2>
-            <p className="hx-cases-subtitle">
-              Explore real turnkey commercial kitchen deployments, automated housekeeping
-              fleets, and banquet fit-outs delivered across leading hospitality properties.
-            </p>
-          </header>
-
-          <div className="hx-cases-grid">
-            {caseStudies.map((project) => (
-              /* EasyUI reveal: gentle 6° hover tilt with an ivory glare.
-                 The approved .hx-case-card visuals stay on the article —
-                 the motion wrapper is fully transparent (hexes overridden). */
-              <RevealCard
-                key={project.id}
-                maxTilt={6}
-                className="h-full rounded-md border-transparent bg-transparent p-0 hover:border-transparent"
-              >
-                <article
-                  className="hx-case-card bg-[#121214] text-white border border-white/10"
-                  style={{ backgroundColor: '#121214', color: '#ffffff' }}
-                >
-                  <div className="hx-case-media">
-                    <img
-                      src={project.image}
-                      alt={project.alt}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="hx-case-badge">{project.category}</span>
-                  </div>
-                  <p className="hx-case-meta">
-                    <span className="hx-case-client">{project.client}</span>
-                    {' · '}
-                    <span className="hx-case-location">{project.location}</span>
-                  </p>
-                  <h3 className="hx-case-title">{project.title}</h3>
-                  <p className="hx-case-text">{project.description}</p>
-                  <ul className="hx-case-specs">
-                    {project.specs.map((spec) => (
-                      <li key={spec}>{spec}</li>
-                    ))}
-                  </ul>
-                </article>
-              </RevealCard>
-            ))}
-          </div>
         </div>
       </section>
 

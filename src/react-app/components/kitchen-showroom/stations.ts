@@ -21,9 +21,8 @@ export interface ShowroomLayer {
 }
 
 /**
- * The six operational layers. Shared by the control column, the image
- * hotspots, the original blueprint scene and the GLB kitchen, so each switch
- * drives the same equipment in every mode.
+ * The six operational layers. Shared by the control column and the GLB
+ * kitchen, so each switch drives the same equipment in the scene.
  */
 export const LAYERS: ShowroomLayer[] = [
   {

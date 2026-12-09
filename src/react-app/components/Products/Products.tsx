@@ -33,6 +33,7 @@ import {
   selectRecordDescription,
 } from "../../data/catalogue-display";
 import { getFeaturedCatalogue } from "../../data/featured-products";
+import { SALVA_COLLECTION_CARD } from "../../data/brands/salva-collection";
 import type {
   CatalogueGroupId,
   CataloguePendingRecord,
@@ -154,24 +155,62 @@ const FEATURED_COVERS: Record<
   },
 };
 
-const FEATURED_COLLECTIONS = FEATURED_COLLECTION_IDS.flatMap((brandId) => {
-  const brand = brandDirectory.brandBySlug.get(brandId);
-  const catalogue = getFeaturedCatalogue(brandId);
-  const cover = FEATURED_COVERS[brandId];
-  if (!brand || !catalogue || catalogue.products.length === 0) return [];
+interface CollectionCard {
+  readonly brandId: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly count: number;
+  readonly image: string;
+  readonly imageAlt: string;
+  readonly imageWidth: number;
+  readonly imageHeight: number;
+  /** Posters bleed edge to edge; product cut-outs sit inside the plate. */
+  readonly fit?: "cover" | "contain";
+}
 
-  return [
-    {
-      brandId,
-      slug: brand.slug,
-      // Presentation spelling for the official brand mark; data stays untouched.
-      name: brandId === "karcher" ? "Kärcher" : brand.displayName,
-      count: catalogue.products.length,
-      image: cover.image,
-      imageAlt: cover.alt,
-    },
-  ];
-});
+const FEATURED_COLLECTIONS: readonly CollectionCard[] = FEATURED_COLLECTION_IDS.flatMap(
+  (brandId) => {
+    const brand = brandDirectory.brandBySlug.get(brandId);
+    const catalogue = getFeaturedCatalogue(brandId);
+    const cover = FEATURED_COVERS[brandId];
+    if (!brand || !catalogue || catalogue.products.length === 0) return [];
+
+    return [
+      {
+        brandId,
+        slug: brand.slug,
+        // Presentation spelling for the official brand mark; data stays untouched.
+        name: brandId === "karcher" ? "Kärcher" : brand.displayName,
+        count: catalogue.products.length,
+        image: cover.image,
+        imageAlt: cover.alt,
+        imageWidth: 1200,
+        imageHeight: 1600,
+      },
+    ];
+  }
+);
+
+/**
+ * Salva publishes its own collection and dataset, but is not a curated
+ * directory brand, so it is appended explicitly instead of being forced
+ * through the featured-catalogue pipeline. Count, logo and route all come
+ * from the Salva data module.
+ */
+const COLLECTIONS: readonly CollectionCard[] = [
+  ...FEATURED_COLLECTIONS,
+  {
+    brandId: SALVA_COLLECTION_CARD.brandId,
+    slug: SALVA_COLLECTION_CARD.slug,
+    name: SALVA_COLLECTION_CARD.displayName,
+    count: SALVA_COLLECTION_CARD.productCount,
+    image: SALVA_COLLECTION_CARD.coverImage,
+    imageAlt: SALVA_COLLECTION_CARD.coverImageAlt,
+    imageWidth: SALVA_COLLECTION_CARD.coverImageWidth,
+    imageHeight: SALVA_COLLECTION_CARD.coverImageHeight,
+    fit: "contain",
+  },
+];
 
 /** Twelve logo plates keep the partner section compact. */
 const FEATURED_BRAND_SLUGS = [
@@ -584,19 +623,25 @@ const Products: React.FC = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
           >
-            {FEATURED_COLLECTIONS.map((collection) => (
+            {COLLECTIONS.map((collection) => (
               <motion.li key={collection.brandId} variants={revealItem}>
                 <Link
                   to={`/products/brand/${collection.slug}`}
                   className="px-collection"
                   aria-label={`Explore the ${collection.name} catalogue, ${collection.count} products`}
                 >
-                  <span className="px-collection-media px-media px-media--portrait px-media--zoom">
+                  <span
+                    className={`px-collection-media px-media px-media--portrait px-media--zoom${
+                      collection.fit === "contain"
+                        ? " px-collection-media--contain"
+                        : ""
+                    }`}
+                  >
                     <img
                       src={getAssetUrl(collection.image)}
                       alt={collection.imageAlt}
-                      width={1200}
-                      height={1600}
+                      width={collection.imageWidth}
+                      height={collection.imageHeight}
                       loading="lazy"
                       decoding="async"
                     />

@@ -25,7 +25,8 @@ import {
   staggerParent,
 } from "../../../lib/catalogue-motion";
 import { brandDirectory } from "../../../data/brand-directory";
-import { CATALOGUE_BRANDS } from "../../../data/catalogue-brands";
+import { CATALOGUE_BRANDS, type CatalogueBrand } from "../../../data/catalogue-brands";
+import { SALVA_COLLECTION_CARD } from "../../../data/brands/salva-collection";
 import { getBrandCollection } from "../../../data/brand-collections";
 import {
   CATALOGUE_GROUPS,
@@ -45,6 +46,16 @@ import { MorphingDialog } from "../../ui/morphing-dialog";
 const ALL_BRANDS: readonly CatalogueBrandProfile[] = [
   ...brandDirectory.brands,
 ].sort((a, b) => a.displayName.localeCompare(b.displayName));
+
+/**
+ * Published catalogue pages. Salva is appended from its own dataset because it
+ * is not part of the curated directory; the rest come from the approved
+ * featured catalogue. Card fields are identical, so both render the same way.
+ */
+const CATALOGUE_CARDS: readonly CatalogueBrand[] = [
+  ...CATALOGUE_BRANDS,
+  SALVA_COLLECTION_CARD,
+];
 
 const BRAND_COUNT = ALL_BRANDS.length;
 
@@ -179,7 +190,7 @@ const BrandDirectory: React.FC = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
           >
-            {CATALOGUE_BRANDS.map((brand) => {
+            {CATALOGUE_CARDS.map((brand) => {
               const name =
                 brand.brandId === "karcher" ? "Kärcher" : brand.displayName;
 

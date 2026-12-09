@@ -232,13 +232,6 @@
   color: var(--palette-ink-2);
 }
 
-.ks3d-view-switch {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.4rem;
-  margin: 0.5rem 0 1.25rem;
-}
-
 .ks3d-equipment {
   margin-top: 0.75rem;
   font-size: 0.8rem;
@@ -299,30 +292,6 @@
 .ks3d-equipment-item:focus-visible {
   outline: 2px solid var(--palette-highlight);
   outline-offset: 2px;
-}
-
-.ks3d-view {
-  min-height: 44px;
-  padding: 0 1rem;
-  border: 1px solid var(--palette-rule-strong);
-  border-radius: 999px;
-  background: none;
-  color: var(--palette-muted);
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition-property: color, background-color, border-color;
-  transition-duration: 200ms;
-}
-
-.ks3d-view:hover {
-  color: var(--palette-ink);
-  border-color: var(--palette-ink);
-}
-
-.ks3d-view[aria-pressed="true"] {
-  border-color: var(--palette-highlight);
-  background: color-mix(in srgb, var(--palette-highlight) 14%, transparent);
-  color: var(--palette-ink);
 }
 
 .ks3d-canvas-wrap {
@@ -426,15 +395,10 @@
   }
 }
 
-/* Short stagger inside the panel: image, copy, then actions. */
-.ks3d-panel-image,
+/* Short stagger inside the panel: copy, then actions. */
 .ks3d-panel-copy,
 .ks3d-panel-actions {
   animation: ks3d-panel-item 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.ks3d-panel-image {
-  animation-delay: 70ms;
 }
 
 .ks3d-panel-copy {
@@ -461,7 +425,6 @@
   pointer-events: none;
 }
 
-.ks3d-panel[data-closing="true"] .ks3d-panel-image,
 .ks3d-panel[data-closing="true"] .ks3d-panel-copy,
 .ks3d-panel[data-closing="true"] .ks3d-panel-actions {
   animation: none;
@@ -585,315 +548,12 @@
   outline-offset: 3px;
 }
 
-/* Matches the delivered 1600 x 900 asset, so object-fit: contain never letterboxes. */
-.ks3d-image-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  isolation: isolate;
-}
-
-/* Ambient teal wash behind the kitchen. Opacity only, so it stays on the compositor. */
-.ks3d-ambient {
-  position: absolute;
-  inset: -8% -6%;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(52% 46% at 24% 42%, color-mix(in srgb, var(--palette-accent) 34%, transparent), transparent 72%),
-    radial-gradient(46% 42% at 78% 58%, color-mix(in srgb, var(--palette-highlight) 22%, transparent), transparent 74%);
-  opacity: 0;
-  filter: blur(14px);
-}
-
-.ks3d-image-stage[data-entered="true"] .ks3d-ambient {
-  animation:
-    ks3d-ambient-in 1400ms ease-out 240ms both,
-    ks3d-ambient-breathe 24s ease-in-out 1800ms infinite alternate;
-}
-
-@keyframes ks3d-ambient-in {
-  from { opacity: 0; }
-  to { opacity: 0.72; }
-}
-
-@keyframes ks3d-ambient-breathe {
-  from { opacity: 0.52; }
-  to { opacity: 0.82; }
-}
-
-/* The image and its hotspots travel together, so pointer parallax never breaks alignment. */
-.ks3d-image-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
-  will-change: transform;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .ks3d-image-layer {
-    /* The 2% cover hides the seam opened by the 8px / 5px travel. */
-    transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0) scale(1.02);
-  }
-}
-
-.ks3d-image {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 12px;
-  transform-origin: 50% 50%;
-}
-
-/* The hidden start state only applies once the script has mounted the stage. */
-.js .ks3d-image {
-  opacity: 0;
-  transform: scale(0.96);
-}
-
-.ks3d-image-stage[data-entered="true"] .ks3d-image {
-  animation: ks3d-image-in 1200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes ks3d-image-in {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Soft teal light spill along the foot of the kitchen. */
-.ks3d-floor-glow {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: 0;
-  height: 30%;
-  z-index: 2;
-  pointer-events: none;
-  background: radial-gradient(
-    60% 100% at 50% 100%,
-    color-mix(in srgb, var(--palette-highlight) 34%, transparent),
-    transparent 78%
-  );
-  opacity: 0;
-  filter: blur(22px);
-  mix-blend-mode: screen;
-}
-
-.ks3d-image-stage[data-entered="true"] .ks3d-floor-glow {
-  animation:
-    ks3d-floor-in 1600ms ease-out 480ms both,
-    ks3d-floor-breathe 17s ease-in-out 2200ms infinite alternate;
-}
-
-@keyframes ks3d-floor-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 0.78;
-    transform: none;
-  }
-}
-
-@keyframes ks3d-floor-breathe {
-  from { opacity: 0.44; }
-  to { opacity: 0.76; }
-}
-
-.ks3d-hotspot {
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  /* The global 44px touch-target minimum would otherwise stop the mobile size. */
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  transform: translate(-50%, -50%);
-  cursor: pointer;
-  transition-property: opacity, visibility, transform;
-  transition-duration: 300ms, 300ms, 200ms;
-  transition-timing-function: ease-out;
-}
-
-/* The photograph already carries a teal "+" at each equipment position. The
-   overlay is a soft pulse and ring around it, never a second dot on top. The
-   pulse lives on the pseudo-elements, so the click box and its position stay fixed. */
-.ks3d-hotspot::before {
-  content: '';
-  position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--palette-highlight) 40%, transparent) 0%,
-    color-mix(in srgb, var(--palette-highlight) 16%, transparent) 48%,
-    transparent 72%
-  );
-  opacity: 0.55;
-}
-
-.ks3d-hotspot::after {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--palette-highlight) 78%, transparent);
-  box-shadow:
-    0 0 12px color-mix(in srgb, var(--palette-highlight) 26%, transparent),
-    inset 0 0 10px color-mix(in srgb, var(--palette-highlight) 14%, transparent);
-  opacity: 0.62;
-  transform: scale(1);
-  transition-property: opacity, transform, box-shadow;
-  transition-duration: 240ms;
-  transition-timing-function: ease-out;
-}
-
-.ks3d-image-stage[data-entrance-done="true"] .ks3d-hotspot[data-on="true"]::before {
-  animation: ks3d-hotspot-pulse 4.2s ease-in-out infinite;
-  animation-delay: calc(var(--hotspot-index, 0) * 0.45s);
-}
-
-@keyframes ks3d-hotspot-pulse {
-  0%, 100% {
-    transform: scale(0.9);
-    opacity: 0.32;
-  }
-  50% {
-    transform: scale(1.18);
-    opacity: 0.78;
-  }
-}
-
-.ks3d-hotspot[data-on="true"]:hover,
-.ks3d-hotspot[data-on="true"]:focus-visible {
-  transform: translate(-50%, -50%) scale(1.12);
-}
-
-.ks3d-hotspot:focus-visible {
-  outline: 2px solid var(--palette-highlight);
-  outline-offset: 2px;
-}
-
-.ks3d-hotspot[data-on="true"]:hover::before,
-.ks3d-hotspot[data-on="true"]:focus-visible::before {
-  opacity: 0.92;
-}
-
-.ks3d-hotspot[data-on="true"]:hover::after,
-.ks3d-hotspot[data-on="true"]:focus-visible::after {
-  opacity: 1;
-  transform: scale(1.06);
-}
-
-.ks3d-hotspot[data-selected="true"] {
-  transform: translate(-50%, -50%) scale(1.08);
-}
-
-.ks3d-hotspot[data-selected="true"]::before {
-  opacity: 0.95;
-  box-shadow: 0 0 16px color-mix(in srgb, var(--palette-highlight) 55%, transparent);
-}
-
-.ks3d-hotspot[data-selected="true"]::after {
-  opacity: 1;
-  transform: scale(1.12);
-  box-shadow: 0 0 22px color-mix(in srgb, var(--palette-highlight) 46%, transparent);
-}
-
-/* Selecting one marker drops the rest back without hiding them. */
-.ks3d-image-stage[data-has-selection="true"] .ks3d-hotspot[data-on="true"]:not([data-selected="true"]) {
-  opacity: 0.4;
-}
-
-.js .ks3d-hotspot[data-on="false"] {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.9);
-}
-
-/* Staggered entrance. Removed once data-entrance-done lands, so later layer
-   switches keep their plain 300ms fade. */
-.js.ks3d-image-stage:not([data-entered="true"]) .ks3d-hotspot[data-on="true"] {
-  opacity: 0;
-}
-
-.ks3d-image-stage[data-entered="true"]:not([data-entrance-done="true"]) .ks3d-hotspot[data-on="true"] {
-  animation: ks3d-hotspot-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(520ms + var(--hotspot-index, 0) * 90ms);
-}
-
-@keyframes ks3d-hotspot-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.6);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
-.ks3d-hotspot-label {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 6px);
-  padding: 0.3rem 0.6rem;
-  border: 1px solid color-mix(in srgb, var(--palette-highlight) 24%, transparent);
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--palette-panel) 94%, transparent);
-  color: var(--palette-ink);
-  font-size: 0.75rem;
-  white-space: nowrap;
-  transform: translate(-50%, 2px);
-  pointer-events: none;
-  transition-property: opacity, visibility, transform;
-  transition-duration: 200ms;
-  transition-timing-function: ease-out;
-}
-
-/* Tooltips are enabled only when the script has mounted the stage, so the names stay visible without it. */
-.ks3d-stage-live .ks3d-hotspot-label {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.ks3d-stage-live .ks3d-hotspot:hover .ks3d-hotspot-label,
-.ks3d-stage-live .ks3d-hotspot:focus-visible .ks3d-hotspot-label {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-}
-
 .ks3d-panel-main {
   display: flex;
   align-items: center;
   gap: 0.9rem;
   min-width: 0;
   flex: 1 1 18rem;
-}
-
-.ks3d-panel-image {
-  flex: none;
-  width: 6.25rem;
-  height: 4.7rem;
-  border-radius: 6px;
-  object-fit: cover;
 }
 
 .ks3d-panel-name {
@@ -1001,18 +661,8 @@
     aspect-ratio: 4 / 3;
   }
 
-  .ks3d-hotspot {
-    width: 36px;
-    height: 36px;
-  }
-
   .ks3d-panel-actions {
     width: 100%;
-  }
-
-  .ks3d-panel-image {
-    width: 5.25rem;
-    height: 3.95rem;
   }
 
   .ks3d-partner {
@@ -1025,41 +675,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ks3d-image {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
-
-  .ks3d-image-layer {
-    transform: none !important;
-    will-change: auto;
-  }
-
-  .ks3d-ambient {
-    opacity: 0.62 !important;
-    animation: none !important;
-  }
-
-  .ks3d-floor-glow {
-    opacity: 0.55 !important;
-    animation: none !important;
-  }
-
-  .ks3d-hotspot,
-  .ks3d-hotspot::before,
-  .ks3d-hotspot::after {
-    animation: none !important;
-  }
-
   .ks3d-panel,
-  .ks3d-panel-image,
   .ks3d-panel-copy,
   .ks3d-panel-actions {
     animation: none !important;
   }
 
-  .ks3d-hotspot,
   .ks3d-track,
   .ks3d-knob,
   .ks3d-layers-toggle svg,
