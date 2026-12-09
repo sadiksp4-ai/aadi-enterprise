@@ -1,0 +1,543 @@
+{
+  "source": "https://3dassets.dev/packs/restaurant-kitchen-and-dining",
+  "manifest": "https://3dassets.dev/api/v1/packs/restaurant-kitchen-and-dining",
+  "licence": "CC0 1.0 Universal",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attributionRequired": false,
+  "units": "metres",
+  "up": "+Y",
+  "note": "Generic equipment. No model represents a branded product.",
+  "models": [
+    {
+      "equipmentId": "combi-oven",
+      "name": "Combi oven",
+      "layer": "hot-kitchen",
+      "path": "models/showroom/kitchen/combi-oven.glb",
+      "packAssetId": "16412",
+      "bytes": 158244,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16412/v1/model.glb"
+    },
+    {
+      "equipmentId": "convection-oven",
+      "name": "Convection oven",
+      "layer": "hot-kitchen",
+      "path": "models/showroom/kitchen/convection-oven.glb",
+      "packAssetId": "16413",
+      "bytes": 165020,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16413/v1/model.glb"
+    },
+    {
+      "equipmentId": "six-burner-range",
+      "name": "Six-burner range",
+      "layer": "hot-kitchen",
+      "path": "models/showroom/kitchen/six-burner-range.glb",
+      "packAssetId": "16403",
+      "bytes": 321356,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16403/v1/model.glb"
+    },
+    {
+      "equipmentId": "solid-top-range",
+      "name": "Solid-top range",
+      "layer": "hot-kitchen",
+      "path": "models/showroom/kitchen/solid-top-range.glb",
+      "packAssetId": "16410",
+      "bytes": 123976,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16410/v1/model.glb"
+    },
+    {
+      "equipmentId": "twin-basket-fryer",
+      "name": "Twin-basket fryer",
+      "layer": "hot-kitchen",
+      "path": "models/showroom/kitchen/twin-basket-fryer.glb",
+      "packAssetId": "16405",
+      "bytes": 161248,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16405/v1/model.glb"
+    },
+    {
+      "equipmentId": "chargrill",
+      "name": "Chargrill",
+      "layer": "hot-kitchen",
+      "path": "models/showroom/kitchen/chargrill.glb",
+      "packAssetId": "16409",
+      "bytes": 126420,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16409/v1/model.glb"
+    },
+    {
+      "equipmentId": "bain-marie",
+      "name": "Bain-marie",
+      "layer": "hot-kitchen",
+      "path": "models/showroom/kitchen/bain-marie.glb",
+      "packAssetId": "16416",
+      "bytes": 149188,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16416/v1/model.glb"
+    },
+    {
+      "equipmentId": "salamander-grill",
+      "name": "Salamander grill",
+      "layer": "hot-kitchen",
+      "path": "models/showroom/kitchen/salamander-grill.glb",
+      "packAssetId": "16411",
+      "bytes": 132044,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16411/v1/model.glb"
+    },
+    {
+      "equipmentId": "hot-pass",
+      "name": "Hot pass",
+      "layer": "hot-kitchen",
+      "path": "models/showroom/kitchen/hot-pass.glb",
+      "packAssetId": "16478",
+      "bytes": 194884,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16478/v1/model.glb"
+    },
+    {
+      "equipmentId": "extraction-canopy-west",
+      "name": "Extraction canopy",
+      "layer": "hot-kitchen",
+      "path": "models/showroom/kitchen/wall-extraction-canopy.glb",
+      "packAssetId": "16465",
+      "bytes": 108296,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16465/v1/model.glb"
+    },
+    {
+      "equipmentId": "extraction-canopy-east",
+      "name": "Extraction canopy",
+      "layer": "hot-kitchen",
+      "path": "models/showroom/kitchen/wall-extraction-canopy.glb",
+      "packAssetId": "16465",
+      "bytes": 108296,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16465/v1/model.glb"
+    },
+    {
+      "equipmentId": "prep-table",
+      "name": "Stainless prep table",
+      "layer": "preparation",
+      "path": "models/showroom/preparation/prep-table.glb",
+      "packAssetId": "16423",
+      "bytes": 50216,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16423/v1/model.glb"
+    },
+    {
+      "equipmentId": "prep-table-drawer",
+      "name": "Prep table with drawer",
+      "layer": "preparation",
+      "path": "models/showroom/preparation/prep-table-drawer.glb",
+      "packAssetId": "16422",
+      "bytes": 63008,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16422/v1/model.glb"
+    },
+    {
+      "equipmentId": "prep-sink",
+      "name": "Prep sink",
+      "layer": "preparation",
+      "path": "models/showroom/preparation/prep-sink.glb",
+      "packAssetId": "16425",
+      "bytes": 101612,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16425/v1/model.glb"
+    },
+    {
+      "equipmentId": "chopping-station",
+      "name": "Chopping station",
+      "layer": "preparation",
+      "path": "models/showroom/preparation/chopping-station.glb",
+      "packAssetId": "16429",
+      "bytes": 90752,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16429/v1/model.glb"
+    },
+    {
+      "equipmentId": "mobile-prep-bench",
+      "name": "Mobile prep bench",
+      "layer": "preparation",
+      "path": "models/showroom/preparation/mobile-prep-bench.glb",
+      "packAssetId": "16428",
+      "bytes": 74752,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16428/v1/model.glb"
+    },
+    {
+      "equipmentId": "planetary-mixer",
+      "name": "Planetary mixer",
+      "layer": "preparation",
+      "path": "models/showroom/preparation/planetary-mixer.glb",
+      "packAssetId": "16433",
+      "bytes": 85460,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16433/v1/model.glb"
+    },
+    {
+      "equipmentId": "gravity-slicer",
+      "name": "Gravity-feed slicer",
+      "layer": "preparation",
+      "path": "models/showroom/preparation/gravity-slicer.glb",
+      "packAssetId": "16435",
+      "bytes": 84520,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16435/v1/model.glb"
+    },
+    {
+      "equipmentId": "gastronorm-rack",
+      "name": "Mobile gastronorm rack",
+      "layer": "preparation",
+      "path": "models/showroom/preparation/gastronorm-rack.glb",
+      "packAssetId": "16461",
+      "bytes": 151352,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16461/v1/model.glb"
+    },
+    {
+      "equipmentId": "wall-shelf",
+      "name": "Stainless wall shelf",
+      "layer": "preparation",
+      "path": "models/showroom/preparation/wall-shelf.glb",
+      "packAssetId": "16460",
+      "bytes": 17988,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16460/v1/model.glb"
+    },
+    {
+      "equipmentId": "dishwash-table-dirty",
+      "name": "Dishwash table, dirty side",
+      "layer": "warewashing",
+      "path": "models/showroom/warewashing/dishwash-table-dirty.glb",
+      "packAssetId": "16470",
+      "bytes": 167948,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16470/v1/model.glb"
+    },
+    {
+      "equipmentId": "pass-through-dishwasher",
+      "name": "Pass-through dishwasher",
+      "layer": "warewashing",
+      "path": "models/showroom/warewashing/pass-through-dishwasher.glb",
+      "packAssetId": "16468",
+      "bytes": 102704,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16468/v1/model.glb"
+    },
+    {
+      "equipmentId": "dishwash-table-clean",
+      "name": "Dishwash table, clean side",
+      "layer": "warewashing",
+      "path": "models/showroom/warewashing/dishwash-table-clean.glb",
+      "packAssetId": "16469",
+      "bytes": 100948,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16469/v1/model.glb"
+    },
+    {
+      "equipmentId": "pot-wash-sink",
+      "name": "Double pot-wash sink",
+      "layer": "warewashing",
+      "path": "models/showroom/warewashing/pot-wash-sink.glb",
+      "packAssetId": "16426",
+      "bytes": 199956,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16426/v1/model.glb"
+    },
+    {
+      "equipmentId": "glass-washer",
+      "name": "Undercounter glass washer",
+      "layer": "warewashing",
+      "path": "models/showroom/warewashing/glass-washer.glb",
+      "packAssetId": "16473",
+      "bytes": 69112,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16473/v1/model.glb"
+    },
+    {
+      "equipmentId": "hand-wash-basin",
+      "name": "Hand-wash basin",
+      "layer": "warewashing",
+      "path": "models/showroom/warewashing/hand-wash-basin.glb",
+      "packAssetId": "16427",
+      "bytes": 57484,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16427/v1/model.glb"
+    },
+    {
+      "equipmentId": "upright-refrigerator",
+      "name": "Upright refrigerator",
+      "layer": "cold-chain",
+      "path": "models/showroom/refrigeration/upright-refrigerator.glb",
+      "packAssetId": "16451",
+      "bytes": 131972,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16451/v1/model.glb"
+    },
+    {
+      "equipmentId": "upright-freezer",
+      "name": "Upright freezer",
+      "layer": "cold-chain",
+      "path": "models/showroom/refrigeration/upright-freezer.glb",
+      "packAssetId": "16452",
+      "bytes": 126544,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16452/v1/model.glb"
+    },
+    {
+      "equipmentId": "undercounter-fridge",
+      "name": "Undercounter fridge",
+      "layer": "cold-chain",
+      "path": "models/showroom/refrigeration/undercounter-fridge.glb",
+      "packAssetId": "16453",
+      "bytes": 90244,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16453/v1/model.glb"
+    },
+    {
+      "equipmentId": "blast-chiller",
+      "name": "Blast chiller",
+      "layer": "cold-chain",
+      "path": "models/showroom/refrigeration/blast-chiller.glb",
+      "packAssetId": "16454",
+      "bytes": 138980,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16454/v1/model.glb"
+    },
+    {
+      "equipmentId": "chest-freezer",
+      "name": "Chest freezer",
+      "layer": "cold-chain",
+      "path": "models/showroom/refrigeration/chest-freezer.glb",
+      "packAssetId": "16455",
+      "bytes": 83876,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16455/v1/model.glb"
+    },
+    {
+      "equipmentId": "ice-machine",
+      "name": "Ice machine",
+      "layer": "cold-chain",
+      "path": "models/showroom/refrigeration/ice-machine.glb",
+      "packAssetId": "16487",
+      "bytes": 103356,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16487/v1/model.glb"
+    },
+    {
+      "equipmentId": "servery-counter-a",
+      "name": "Servery counter",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/servery-counter.glb",
+      "packAssetId": "16482",
+      "bytes": 54856,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16482/v1/model.glb"
+    },
+    {
+      "equipmentId": "servery-counter-b",
+      "name": "Servery counter",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/servery-counter.glb",
+      "packAssetId": "16482",
+      "bytes": 54856,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16482/v1/model.glb"
+    },
+    {
+      "equipmentId": "servery-counter-c",
+      "name": "Servery counter",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/servery-counter.glb",
+      "packAssetId": "16482",
+      "bytes": 54856,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16482/v1/model.glb"
+    },
+    {
+      "equipmentId": "hot-cupboard",
+      "name": "Mobile hot cupboard",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/hot-cupboard.glb",
+      "packAssetId": "16490",
+      "bytes": 114308,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16490/v1/model.glb"
+    },
+    {
+      "equipmentId": "plate-warmer",
+      "name": "Mobile plate warmer",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/plate-warmer.glb",
+      "packAssetId": "16481",
+      "bytes": 210232,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16481/v1/model.glb"
+    },
+    {
+      "equipmentId": "six-cover-table",
+      "name": "Six-cover table",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/six-cover-table.glb",
+      "packAssetId": "16494",
+      "bytes": 31780,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16494/v1/model.glb"
+    },
+    {
+      "equipmentId": "dining-chair-near-left",
+      "name": "Upholstered dining chair",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/dining-chair.glb",
+      "packAssetId": "16500",
+      "bytes": 69244,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16500/v1/model.glb"
+    },
+    {
+      "equipmentId": "dining-chair-near-right",
+      "name": "Upholstered dining chair",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/dining-chair.glb",
+      "packAssetId": "16500",
+      "bytes": 69244,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16500/v1/model.glb"
+    },
+    {
+      "equipmentId": "dining-chair-far-left",
+      "name": "Upholstered dining chair",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/dining-chair.glb",
+      "packAssetId": "16500",
+      "bytes": 69244,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16500/v1/model.glb"
+    },
+    {
+      "equipmentId": "dining-chair-far-right",
+      "name": "Upholstered dining chair",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/dining-chair.glb",
+      "packAssetId": "16500",
+      "bytes": 69244,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16500/v1/model.glb"
+    },
+    {
+      "equipmentId": "plate-near-left",
+      "name": "Dinner plate",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/dinner-plate.glb",
+      "packAssetId": "16527",
+      "bytes": 17960,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16527/v1/model.glb"
+    },
+    {
+      "equipmentId": "plate-near-right",
+      "name": "Dinner plate",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/dinner-plate.glb",
+      "packAssetId": "16527",
+      "bytes": 17960,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16527/v1/model.glb"
+    },
+    {
+      "equipmentId": "plate-far-left",
+      "name": "Dinner plate",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/dinner-plate.glb",
+      "packAssetId": "16527",
+      "bytes": 17960,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16527/v1/model.glb"
+    },
+    {
+      "equipmentId": "plate-far-right",
+      "name": "Dinner plate",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/dinner-plate.glb",
+      "packAssetId": "16527",
+      "bytes": 17960,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16527/v1/model.glb"
+    },
+    {
+      "equipmentId": "glass-near-left",
+      "name": "Wine glass",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/wine-glass.glb",
+      "packAssetId": "16531",
+      "bytes": 21216,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16531/v1/model.glb"
+    },
+    {
+      "equipmentId": "glass-near-right",
+      "name": "Wine glass",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/wine-glass.glb",
+      "packAssetId": "16531",
+      "bytes": 21216,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16531/v1/model.glb"
+    },
+    {
+      "equipmentId": "glass-far-left",
+      "name": "Wine glass",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/wine-glass.glb",
+      "packAssetId": "16531",
+      "bytes": 21216,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16531/v1/model.glb"
+    },
+    {
+      "equipmentId": "glass-far-right",
+      "name": "Wine glass",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/wine-glass.glb",
+      "packAssetId": "16531",
+      "bytes": 21216,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16531/v1/model.glb"
+    },
+    {
+      "equipmentId": "cutlery-near-left",
+      "name": "Place setting cutlery",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/cutlery-set.glb",
+      "packAssetId": "16533",
+      "bytes": 40984,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16533/v1/model.glb"
+    },
+    {
+      "equipmentId": "cutlery-near-right",
+      "name": "Place setting cutlery",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/cutlery-set.glb",
+      "packAssetId": "16533",
+      "bytes": 40984,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16533/v1/model.glb"
+    },
+    {
+      "equipmentId": "cutlery-far-left",
+      "name": "Place setting cutlery",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/cutlery-set.glb",
+      "packAssetId": "16533",
+      "bytes": 40984,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16533/v1/model.glb"
+    },
+    {
+      "equipmentId": "cutlery-far-right",
+      "name": "Place setting cutlery",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/cutlery-set.glb",
+      "packAssetId": "16533",
+      "bytes": 40984,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16533/v1/model.glb"
+    },
+    {
+      "equipmentId": "table-vase",
+      "name": "Table vase",
+      "layer": "tableware",
+      "path": "models/showroom/buffet/table-vase.glb",
+      "packAssetId": "16537",
+      "bytes": 17952,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16537/v1/model.glb"
+    },
+    {
+      "equipmentId": "waste-station",
+      "name": "Waste and recycling station",
+      "layer": "floor-care",
+      "path": "models/showroom/facility/waste-station.glb",
+      "packAssetId": "16472",
+      "bytes": 126584,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16472/v1/model.glb"
+    },
+    {
+      "equipmentId": "washdown-hose",
+      "name": "Wash-down hose reel",
+      "layer": "floor-care",
+      "path": "models/showroom/facility/washdown-hose.glb",
+      "packAssetId": "16475",
+      "bytes": 90724,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16475/v1/model.glb"
+    },
+    {
+      "equipmentId": "floor-gully",
+      "name": "Floor gully",
+      "layer": "floor-care",
+      "path": "models/showroom/facility/floor-gully.glb",
+      "packAssetId": "16474",
+      "bytes": 79980,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16474/v1/model.glb"
+    },
+    {
+      "equipmentId": "grease-trap",
+      "name": "Under-sink grease trap",
+      "layer": "floor-care",
+      "path": "models/showroom/facility/grease-trap.glb",
+      "packAssetId": "16476",
+      "bytes": 48996,
+      "cdnUrl": "https://cdn.3dassets.dev/assets/16476/v1/model.glb"
+    }
+  ]
+}

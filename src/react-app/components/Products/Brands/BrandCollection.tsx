@@ -6,6 +6,7 @@ import WhatsAppIcon from "../../WhatsAppIcon";
 import "./BrandCollection.css";
 import Breadcrumbs from "../Breadcrumbs";
 import FeaturedProducts from "./FeaturedProducts";
+import SalvaCollection from "./SalvaCollection";
 import { getAssetUrl } from "../../../utils";
 import {
   getProductEnquiryMessage,
@@ -158,6 +159,10 @@ const BrandCollection: React.FC = () => {
     }, 160);
     return () => window.clearTimeout(timer);
   }, [brand?.id, prefersReducedMotion]);
+
+  if (brandSlug?.toLowerCase() === "salva") {
+    return <SalvaCollection />;
+  }
 
   if (!brand) {
     return <BrandCollectionUnavailable />;

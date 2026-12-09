@@ -166,7 +166,8 @@ const caseStudies = [
 
 const partnerBrands = [
   { name: 'Tramontina', logo: 'assets/brands/tramontina.png' },
-  { name: 'Kütahya', logo: 'assets/brands/kutahya.png' },
+  { name: 'Zafferano', logo: 'assets/brands/zafferano-wordmark.png' },
+  { name: 'Salva', logo: 'assets/brands/salva.png' },
   { name: 'Kärcher', logo: 'assets/brands/karcher.png' },
   { name: 'Steelite', logo: 'assets/brands/steelite.png' },
   { name: 'Paşabahçe', logo: 'assets/brands/pasabahce.png' },
@@ -585,7 +586,7 @@ function HomePage() {
               cards={partnerBrandTiles}
             />
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-6">
+            <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6">
               {partnerBrands.map((brand) => (
                 <div
                   key={brand.name}

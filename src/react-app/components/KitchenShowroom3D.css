@@ -1,47 +1,42 @@
 /* Hallmark · v2.0.0 · shape: Showroom · genre: modern-minimal · theme: brand (existing) · hero: not applicable · signature: the layer-toggle point-cloud floorplan · axes: dark/high-contrast-serif/cool · contrast: pass · fold: pass */
 /* Hallmark · pre-emit critique: P4 H3 E5 S4 R4 V4 · weakest: H, the layer copy echoes the product groups; kept because the switches show the equipment those lists cannot */
-/* Hallmark · waive 26b · guard: not a form control, no aria-disabled anywhere · reason: the showroom exposes no disabled controls */
+/* Hallmark · waive 26b · guard: not a form control, no aria-disabled anywhere · reason: the showroom exposes no disabled or pressed-only controls */
 
 :root {
   --palette-paper: #080808;
-  --palette-paper-2: #121214;
+  --palette-panel: #121214;
   --palette-ink: #F3EFE5;
   --palette-ink-2: #C9D3D0;
   --palette-muted: #96A6A2;
   --palette-rule-strong: #5C6265;
   --palette-accent: #0C9990;
+  --palette-highlight: #0ABAB5;
   --palette-teal: #087F78;
-  --palette-hairline: var(--palette-hairline);
-  --palette-muted-line: var(--palette-muted-line);
+  --palette-tile: #F3EFE5;
 }
 
 .ks3d {
   background: var(--palette-paper);
   color: var(--palette-ink);
   overflow-x: clip;
+  /* Clear the fixed navbar if the section is ever linked to directly. */
+  scroll-margin-top: 5.5rem;
 }
 
 .ks3d-inner {
-  max-width: 76rem;
+  max-width: 90rem;
   margin: 0 auto;
-  padding: clamp(4.5rem, 8vw, 7rem) 1.5rem;
+  padding: clamp(6rem, 9vw, 7.5rem) clamp(1.25rem, 2vw, 2rem);
 }
 
-.ks3d-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
-  gap: clamp(2rem, 4vw, 4rem);
-  align-items: center;
-}
-
-.ks3d-controls {
-  min-width: 0;
+.ks3d-head {
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
 }
 
 .ks3d-title {
-  margin: 0 0 0.9rem;
+  margin: 0;
   font-family: var(--font-primary);
-  font-size: clamp(2.2rem, 4vw, 3.3rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.015em;
@@ -49,78 +44,98 @@
   text-wrap: balance;
 }
 
-.ks3d-lede {
-  margin: 0 0 2.25rem;
-  max-width: 28rem;
-  font-size: 1.02rem;
-  line-height: 1.65;
-  color: var(--palette-ink-2);
+.ks3d-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ks3d-layout {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 4.6fr);
+  gap: clamp(1.25rem, 2vw, 2.25rem);
+  align-items: start;
+}
+
+.ks3d-layers-column {
+  min-width: 0;
+}
+
+.ks3d-visual {
+  min-width: 0;
+}
+
+.ks3d-layers-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.ks3d-layers-title {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--palette-ink);
+}
+
+.ks3d-layers-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--palette-highlight);
+  cursor: pointer;
+}
+
+.ks3d-layers-toggle svg {
+  transition-property: transform;
+  transition-duration: 200ms;
+}
+
+.ks3d-layers-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
 }
 
 .ks3d-layers {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--palette-hairline);
+  display: grid;
+  gap: 0.4rem;
 }
 
 .ks3d-layer {
-  border-bottom: 1px solid var(--palette-hairline);
-}
-
-.ks3d-layer-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  display: flex;
   align-items: center;
-  gap: 0.9rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 52px;
 }
 
-.ks3d-layer-trigger {
-  min-width: 0;
-  padding: 1.1rem 0;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.ks3d-layer-title {
-  display: block;
-  font-family: var(--font-primary);
-  font-size: 1.3rem;
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--palette-ink);
-}
-
-.ks3d-layer-sub {
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 0.88rem;
-  line-height: 1.5;
+.ks3d-layer-name {
+  font-size: 0.9rem;
+  line-height: 1.35;
   color: var(--palette-ink-2);
-}
-
-.ks3d-layer-metric {
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--palette-accent);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.ks3d-layer[data-on="false"] .ks3d-layer-metric {
-  color: var(--palette-muted);
 }
 
 .ks3d-switch {
   display: grid;
   place-items: center;
+  flex: none;
   width: 2.75rem;
   height: 2.75rem;
+  margin-right: -0.6rem;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -130,8 +145,8 @@
 
 .ks3d-track {
   position: relative;
-  width: 2.5rem;
-  height: 1.4rem;
+  width: 2.25rem;
+  height: 1.3rem;
   border-radius: 999px;
   background: var(--palette-ink);
   transition-property: background-color;
@@ -140,8 +155,8 @@
 
 .ks3d-knob {
   position: absolute;
-  top: 0.2rem;
-  left: 0.2rem;
+  top: 0.15rem;
+  left: 0.15rem;
   width: 1rem;
   height: 1rem;
   border-radius: 50%;
@@ -155,96 +170,7 @@
 }
 
 .ks3d-switch[aria-checked="true"] .ks3d-knob {
-  transform: translateX(1.1rem);
-}
-
-.ks3d-actions {
-  display: grid;
-  gap: 0.85rem;
-  padding: 0 0 1.25rem;
-}
-
-.ks3d-actions-brands {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--palette-ink-2);
-}
-
-.ks3d-actions-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.ks3d-btn,
-.ks3d-wa {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.7rem 1.1rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition-property: background-color, border-color, color, transform;
-  transition-duration: 200ms;
-}
-
-.ks3d-btn {
-  border: 1px solid var(--palette-accent);
-  background: var(--palette-accent);
-  color: var(--palette-paper);
-}
-
-.ks3d-btn:hover {
-  border-color: var(--palette-ink);
-  background: var(--palette-ink);
-}
-
-.ks3d-wa {
-  border: 1px solid var(--palette-rule-strong);
-  background: none;
-  color: var(--palette-ink);
-}
-
-.ks3d-wa:hover {
-  border-color: var(--palette-accent);
-  color: var(--palette-accent);
-}
-
-.ks3d-btn:active,
-.ks3d-wa:active {
-  transform: translateY(1px);
-}
-
-.ks3d-phone {
-  justify-self: start;
-  font-size: 0.8rem;
-  color: var(--palette-muted);
-  text-decoration: underline;
-  text-decoration-color: var(--palette-muted-line);
-  text-underline-offset: 4px;
-  transition-property: color;
-  transition-duration: 200ms;
-}
-
-.ks3d-phone:hover {
-  color: var(--palette-accent);
-}
-
-.ks3d-layer-trigger:focus-visible,
-.ks3d-switch:focus-visible,
-.ks3d-btn:focus-visible,
-.ks3d-wa:focus-visible,
-.ks3d-phone:focus-visible {
-  outline: 2px solid var(--palette-accent);
-  outline-offset: 3px;
-}
-
-.ks3d-visual {
-  min-width: 0;
+  transform: translateX(1rem);
 }
 
 .ks3d-viewport {
@@ -291,7 +217,7 @@
   border-right-width: 1px;
 }
 
-.ks3d-plan {
+.ks3d-fallback {
   position: absolute;
   inset: 0;
   display: flex;
@@ -301,45 +227,846 @@
   text-align: center;
 }
 
-.ks3d-plan-status {
-  max-width: 24rem;
+.ks3d-fallback p {
   margin: 0;
   color: var(--palette-ink-2);
 }
 
-.ks3d-telemetry {
+.ks3d-view-switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.ks3d-equipment {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--palette-muted);
+}
+
+.ks3d-equipment summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  transition-property: color;
+  transition-duration: 200ms;
+}
+
+.ks3d-equipment summary:hover {
+  color: var(--palette-highlight);
+}
+
+.ks3d-equipment-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.9rem 1.25rem;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.ks3d-equipment-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  color: var(--palette-highlight);
+}
+
+.ks3d-equipment ul {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ks3d-equipment-item {
+  width: 100%;
+  min-height: 36px;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: var(--palette-ink-2);
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ks3d-equipment-item:hover,
+.ks3d-equipment-item[aria-pressed="true"] {
+  color: var(--palette-highlight);
+}
+
+.ks3d-equipment-item:focus-visible {
+  outline: 2px solid var(--palette-highlight);
+  outline-offset: 2px;
+}
+
+.ks3d-view {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--palette-rule-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--palette-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition-property: color, background-color, border-color;
+  transition-duration: 200ms;
+}
+
+.ks3d-view:hover {
+  color: var(--palette-ink);
+  border-color: var(--palette-ink);
+}
+
+.ks3d-view[aria-pressed="true"] {
+  border-color: var(--palette-highlight);
+  background: color-mix(in srgb, var(--palette-highlight) 14%, transparent);
+  color: var(--palette-ink);
+}
+
+.ks3d-canvas-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.ks3d-scene-loading {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--palette-muted);
+  pointer-events: none;
+  transition-property: opacity;
+  transition-duration: 600ms;
+}
+
+.ks3d-scene-loading[data-active="false"] {
+  opacity: 0;
+}
+
+.ks3d-scene-loading-bar {
+  display: block;
+  width: 7rem;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--palette-ink) 16%, transparent);
+}
+
+.ks3d-scene-loading-bar > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--palette-highlight);
+  transform-origin: 0 50%;
+  transition-property: transform;
+  transition-duration: 250ms;
+}
+
+.ks3d-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.ks3d-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--palette-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition-property: color;
+  transition-duration: 200ms;
+}
+
+.ks3d-tool-icon {
+  width: 44px;
+  justify-content: center;
+  padding: 0;
+}
+
+.ks3d-tool:hover,
+.ks3d-tool[aria-pressed="true"] {
+  color: var(--palette-highlight);
+}
+
+.ks3d-panel {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin-top: 0.9rem;
+  gap: 0.85rem 1.25rem;
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  background: var(--palette-panel);
+  color: var(--palette-ink);
+  animation: ks3d-panel-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ks3d-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Short stagger inside the panel: image, copy, then actions. */
+.ks3d-panel-image,
+.ks3d-panel-copy,
+.ks3d-panel-actions {
+  animation: ks3d-panel-item 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ks3d-panel-image {
+  animation-delay: 70ms;
+}
+
+.ks3d-panel-copy {
+  animation-delay: 130ms;
+}
+
+.ks3d-panel-actions {
+  animation-delay: 190ms;
+}
+
+@keyframes ks3d-panel-item {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ks3d-panel[data-closing="true"] {
+  animation: ks3d-panel-out 190ms ease-in both;
+  pointer-events: none;
+}
+
+.ks3d-panel[data-closing="true"] .ks3d-panel-image,
+.ks3d-panel[data-closing="true"] .ks3d-panel-copy,
+.ks3d-panel[data-closing="true"] .ks3d-panel-actions {
+  animation: none;
+}
+
+@keyframes ks3d-panel-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.ks3d-panel-copy {
+  min-width: 0;
+}
+
+.ks3d-panel-layer {
+  margin: 0 0 0.25rem;
   font-size: 0.75rem;
+  color: var(--palette-highlight);
+}
+
+.ks3d-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ks3d-btn,
+.ks3d-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition-property: background-color, border-color, color;
+  transition-duration: 200ms;
+}
+
+.ks3d-btn {
+  border: 1px solid var(--palette-accent);
+  background: var(--palette-accent);
+  color: var(--palette-paper);
+}
+
+.ks3d-btn:hover {
+  border-color: var(--palette-ink);
+  background: var(--palette-ink);
+}
+
+.ks3d-explore {
+  border-color: var(--palette-accent);
+  background: none;
+  color: var(--palette-highlight);
+}
+
+.ks3d-explore:hover {
+  border-color: var(--palette-accent);
+  background: var(--palette-accent);
+  color: var(--palette-paper);
+}
+
+.ks3d-explorer-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  background: #0a0c0d;
   color: var(--palette-muted);
-  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
 }
 
-@media (max-width: 960px) {
-  .ks3d-stage {
+.ks3d-wa {
+  border: 1px solid var(--palette-rule-strong);
+  background: none;
+  color: var(--palette-ink);
+}
+
+.ks3d-wa:hover {
+  border-color: var(--palette-highlight);
+  color: var(--palette-highlight);
+}
+
+.ks3d-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--palette-muted);
+  cursor: pointer;
+  transition-property: color;
+  transition-duration: 200ms;
+}
+
+.ks3d-close:hover {
+  color: var(--palette-highlight);
+}
+
+.ks3d-layers-toggle:focus-visible,
+.ks3d-switch:focus-visible,
+.ks3d-tool:focus-visible,
+.ks3d-btn:focus-visible,
+.ks3d-wa:focus-visible,
+.ks3d-close:focus-visible {
+  outline: 2px solid var(--palette-highlight);
+  outline-offset: 3px;
+}
+
+/* Matches the delivered 1600 x 900 asset, so object-fit: contain never letterboxes. */
+.ks3d-image-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  isolation: isolate;
+}
+
+/* Ambient teal wash behind the kitchen. Opacity only, so it stays on the compositor. */
+.ks3d-ambient {
+  position: absolute;
+  inset: -8% -6%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 46% at 24% 42%, color-mix(in srgb, var(--palette-accent) 34%, transparent), transparent 72%),
+    radial-gradient(46% 42% at 78% 58%, color-mix(in srgb, var(--palette-highlight) 22%, transparent), transparent 74%);
+  opacity: 0;
+  filter: blur(14px);
+}
+
+.ks3d-image-stage[data-entered="true"] .ks3d-ambient {
+  animation:
+    ks3d-ambient-in 1400ms ease-out 240ms both,
+    ks3d-ambient-breathe 24s ease-in-out 1800ms infinite alternate;
+}
+
+@keyframes ks3d-ambient-in {
+  from { opacity: 0; }
+  to { opacity: 0.72; }
+}
+
+@keyframes ks3d-ambient-breathe {
+  from { opacity: 0.52; }
+  to { opacity: 0.82; }
+}
+
+/* The image and its hotspots travel together, so pointer parallax never breaks alignment. */
+.ks3d-image-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ks3d-image-layer {
+    /* The 2% cover hides the seam opened by the 8px / 5px travel. */
+    transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0) scale(1.02);
+  }
+}
+
+.ks3d-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  transform-origin: 50% 50%;
+}
+
+/* The hidden start state only applies once the script has mounted the stage. */
+.js .ks3d-image {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.ks3d-image-stage[data-entered="true"] .ks3d-image {
+  animation: ks3d-image-in 1200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ks3d-image-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Soft teal light spill along the foot of the kitchen. */
+.ks3d-floor-glow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 0;
+  height: 30%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    60% 100% at 50% 100%,
+    color-mix(in srgb, var(--palette-highlight) 34%, transparent),
+    transparent 78%
+  );
+  opacity: 0;
+  filter: blur(22px);
+  mix-blend-mode: screen;
+}
+
+.ks3d-image-stage[data-entered="true"] .ks3d-floor-glow {
+  animation:
+    ks3d-floor-in 1600ms ease-out 480ms both,
+    ks3d-floor-breathe 17s ease-in-out 2200ms infinite alternate;
+}
+
+@keyframes ks3d-floor-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 0.78;
+    transform: none;
+  }
+}
+
+@keyframes ks3d-floor-breathe {
+  from { opacity: 0.44; }
+  to { opacity: 0.76; }
+}
+
+.ks3d-hotspot {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  /* The global 44px touch-target minimum would otherwise stop the mobile size. */
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition-property: opacity, visibility, transform;
+  transition-duration: 300ms, 300ms, 200ms;
+  transition-timing-function: ease-out;
+}
+
+/* The photograph already carries a teal "+" at each equipment position. The
+   overlay is a soft pulse and ring around it, never a second dot on top. The
+   pulse lives on the pseudo-elements, so the click box and its position stay fixed. */
+.ks3d-hotspot::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--palette-highlight) 40%, transparent) 0%,
+    color-mix(in srgb, var(--palette-highlight) 16%, transparent) 48%,
+    transparent 72%
+  );
+  opacity: 0.55;
+}
+
+.ks3d-hotspot::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--palette-highlight) 78%, transparent);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--palette-highlight) 26%, transparent),
+    inset 0 0 10px color-mix(in srgb, var(--palette-highlight) 14%, transparent);
+  opacity: 0.62;
+  transform: scale(1);
+  transition-property: opacity, transform, box-shadow;
+  transition-duration: 240ms;
+  transition-timing-function: ease-out;
+}
+
+.ks3d-image-stage[data-entrance-done="true"] .ks3d-hotspot[data-on="true"]::before {
+  animation: ks3d-hotspot-pulse 4.2s ease-in-out infinite;
+  animation-delay: calc(var(--hotspot-index, 0) * 0.45s);
+}
+
+@keyframes ks3d-hotspot-pulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.32;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.78;
+  }
+}
+
+.ks3d-hotspot[data-on="true"]:hover,
+.ks3d-hotspot[data-on="true"]:focus-visible {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.ks3d-hotspot:focus-visible {
+  outline: 2px solid var(--palette-highlight);
+  outline-offset: 2px;
+}
+
+.ks3d-hotspot[data-on="true"]:hover::before,
+.ks3d-hotspot[data-on="true"]:focus-visible::before {
+  opacity: 0.92;
+}
+
+.ks3d-hotspot[data-on="true"]:hover::after,
+.ks3d-hotspot[data-on="true"]:focus-visible::after {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.ks3d-hotspot[data-selected="true"] {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.ks3d-hotspot[data-selected="true"]::before {
+  opacity: 0.95;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--palette-highlight) 55%, transparent);
+}
+
+.ks3d-hotspot[data-selected="true"]::after {
+  opacity: 1;
+  transform: scale(1.12);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--palette-highlight) 46%, transparent);
+}
+
+/* Selecting one marker drops the rest back without hiding them. */
+.ks3d-image-stage[data-has-selection="true"] .ks3d-hotspot[data-on="true"]:not([data-selected="true"]) {
+  opacity: 0.4;
+}
+
+.js .ks3d-hotspot[data-on="false"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.9);
+}
+
+/* Staggered entrance. Removed once data-entrance-done lands, so later layer
+   switches keep their plain 300ms fade. */
+.js.ks3d-image-stage:not([data-entered="true"]) .ks3d-hotspot[data-on="true"] {
+  opacity: 0;
+}
+
+.ks3d-image-stage[data-entered="true"]:not([data-entrance-done="true"]) .ks3d-hotspot[data-on="true"] {
+  animation: ks3d-hotspot-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(520ms + var(--hotspot-index, 0) * 90ms);
+}
+
+@keyframes ks3d-hotspot-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.ks3d-hotspot-label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  padding: 0.3rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--palette-highlight) 24%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--palette-panel) 94%, transparent);
+  color: var(--palette-ink);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  transform: translate(-50%, 2px);
+  pointer-events: none;
+  transition-property: opacity, visibility, transform;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+/* Tooltips are enabled only when the script has mounted the stage, so the names stay visible without it. */
+.ks3d-stage-live .ks3d-hotspot-label {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ks3d-stage-live .ks3d-hotspot:hover .ks3d-hotspot-label,
+.ks3d-stage-live .ks3d-hotspot:focus-visible .ks3d-hotspot-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.ks3d-panel-main {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  flex: 1 1 18rem;
+}
+
+.ks3d-panel-image {
+  flex: none;
+  width: 6.25rem;
+  height: 4.7rem;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.ks3d-panel-name {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--palette-ink);
+}
+
+.ks3d-panel-brand {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--palette-highlight);
+}
+
+.ks3d-panel-text {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--palette-muted);
+}
+
+.ks3d-panel-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--palette-muted);
+  opacity: 0.82;
+}
+
+.ks3d-panel-brand strong {
+  font-weight: 600;
+}
+
+.ks3d-partners {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  list-style: none;
+  margin: clamp(2.5rem, 4vw, 3.5rem) 0 0;
+  padding: 0;
+}
+
+.ks3d-partner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.6rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--palette-tile) 90%, transparent);
+}
+
+.ks3d-partner img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 1.5rem;
+  object-fit: contain;
+}
+
+.ks3d-partner-invert {
+  filter: invert(1);
+}
+
+@media (min-width: 1100px) {
+  .ks3d-partners {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ks3d-layout {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
   }
 
-  .ks3d-viewport {
-    aspect-ratio: 16 / 11;
+  .ks3d-visual {
+    order: -1;
+  }
+
+  .ks3d-layers-head {
+    margin-bottom: 0.75rem;
+  }
+
+  .ks3d-layers-toggle {
+    display: inline-flex;
+  }
+
+  .ks3d-layers {
+    display: none;
+  }
+
+  .ks3d-layers[data-open="true"] {
+    display: grid;
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 719px) {
   .ks3d-viewport {
     aspect-ratio: 4 / 3;
+  }
+
+  .ks3d-hotspot {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ks3d-panel-actions {
+    width: 100%;
+  }
+
+  .ks3d-panel-image {
+    width: 5.25rem;
+    height: 3.95rem;
+  }
+
+  .ks3d-partner {
+    height: 2.5rem;
+  }
+
+  .ks3d-partner img {
+    max-height: 1.25rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ks3d-image {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .ks3d-image-layer {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .ks3d-ambient {
+    opacity: 0.62 !important;
+    animation: none !important;
+  }
+
+  .ks3d-floor-glow {
+    opacity: 0.55 !important;
+    animation: none !important;
+  }
+
+  .ks3d-hotspot,
+  .ks3d-hotspot::before,
+  .ks3d-hotspot::after {
+    animation: none !important;
+  }
+
+  .ks3d-panel,
+  .ks3d-panel-image,
+  .ks3d-panel-copy,
+  .ks3d-panel-actions {
+    animation: none !important;
+  }
+
+  .ks3d-hotspot,
   .ks3d-track,
   .ks3d-knob,
+  .ks3d-layers-toggle svg,
+  .ks3d-tool,
   .ks3d-btn,
   .ks3d-wa,
-  .ks3d-phone {
+  .ks3d-close {
     transition: none;
   }
 }

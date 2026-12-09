@@ -203,3 +203,8 @@ dist
 
 # Confidential commercial pricing workbook (kept outside the repository)
 /Aadi Master Product Sheet.xlsx
+# Hallmark audit artifacts
+.hallmark/
+
+# Manufacturer source datasheets (local only, never published)
+/Product Data/

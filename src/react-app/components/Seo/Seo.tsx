@@ -142,8 +142,18 @@ function upsertHeadTag(attr: "property" | "name", key: string, content: string):
   }
 }
 
-function applyHead(meta: PageMeta, canonicalPath: string): void {
+function applyHead(
+  meta: PageMeta,
+  canonicalPath: string,
+  image?: string,
+  imageAlt?: string
+): void {
   const canonicalUrl = `${SITE_URL}${canonicalPath === "/" ? "/" : canonicalPath}`;
+  const socialImage = image
+    ? image.startsWith("http")
+      ? image
+      : `${SITE_URL}${image}`
+    : OG_IMAGE_URL;
   document.title = meta.title;
   upsertDescription(meta.description);
   upsertCanonical(canonicalPath);
@@ -152,11 +162,16 @@ function applyHead(meta: PageMeta, canonicalPath: string): void {
   upsertHeadTag("property", "og:url", canonicalUrl);
   upsertHeadTag("property", "og:type", "website");
   upsertHeadTag("property", "og:site_name", "Aadi Enterprises");
-  upsertHeadTag("property", "og:image", OG_IMAGE_URL);
+  upsertHeadTag("property", "og:image", socialImage);
+  upsertHeadTag(
+    "property",
+    "og:image:alt",
+    imageAlt ?? "Aadi Enterprises hospitality solutions"
+  );
   upsertHeadTag("name", "twitter:card", "summary_large_image");
   upsertHeadTag("name", "twitter:title", meta.title);
   upsertHeadTag("name", "twitter:description", meta.description);
-  upsertHeadTag("name", "twitter:image", OG_IMAGE_URL);
+  upsertHeadTag("name", "twitter:image", socialImage);
 }
 
 /**
@@ -173,6 +188,10 @@ export interface SeoProps {
   description?: string;
   /** Path used for the canonical tag and og:url, e.g. "/catalog/tramontina/page/12". */
   canonicalPath?: string;
+  /** Absolute path or URL for the social-sharing image. */
+  image?: string;
+  /** Alt text for the social-sharing image. */
+  imageAlt?: string;
 }
 
 /**
@@ -180,11 +199,19 @@ export interface SeoProps {
  * (dynamic content such as the catalogue viewer). The global instance skips
  * them so the two never race for document.title.
  */
-const PAGE_OWNED_PREFIXES = ["/catalog/"];
+const PAGE_OWNED_PREFIXES = ["/catalog/", "/products/brand/salva"];
 
-const Seo: React.FC<SeoProps> = ({ title, description, canonicalPath: canonicalOverride }) => {
+const Seo: React.FC<SeoProps> = ({
+  title,
+  description,
+  canonicalPath: canonicalOverride,
+  image,
+  imageAlt,
+}) => {
   const { pathname } = useLocation();
-  const hasOverride = Boolean(title || description || canonicalOverride);
+  const hasOverride = Boolean(
+    title || description || canonicalOverride || image || imageAlt
+  );
 
   useEffect(() => {
     const key =
@@ -195,7 +222,7 @@ const Seo: React.FC<SeoProps> = ({ title, description, canonicalPath: canonicalO
         title: title ?? HOME_META.title,
         description: description ?? HOME_META.description,
       };
-      applyHead(overrideMeta, canonicalOverride ?? key);
+      applyHead(overrideMeta, canonicalOverride ?? key, image, imageAlt);
       return;
     }
 
@@ -230,7 +257,15 @@ const Seo: React.FC<SeoProps> = ({ title, description, canonicalPath: canonicalO
     }
 
     applyHead(meta, canonicalPath);
-  }, [pathname, hasOverride, title, description, canonicalOverride]);
+  }, [
+    pathname,
+    hasOverride,
+    title,
+    description,
+    canonicalOverride,
+    image,
+    imageAlt,
+  ]);
 
   return null;
 };

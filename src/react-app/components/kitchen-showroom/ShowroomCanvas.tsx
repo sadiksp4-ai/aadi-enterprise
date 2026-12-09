@@ -1,14 +1,24 @@
-import { Suspense, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState, type ComponentRef, type RefObject } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, useCursor } from '@react-three/drei';
 import * as THREE from 'three';
-import { LAYERS } from './stations';
+import { EQUIPMENT, LAYERS } from './stations';
+
+type ControlsHandle = ComponentRef<typeof OrbitControls>;
+
+export interface ShowroomCameraApi {
+  zoomIn: () => void;
+  zoomOut: () => void;
+  reset: () => void;
+}
 
 export interface ShowroomCanvasProps {
   activeLayers: boolean[];
-  focusIndex: number | null;
+  selectedItem: string | null;
   reducedMotion: boolean;
-  onFocus: (index: number) => void;
+  autoRotate: boolean;
+  onPick: (id: string) => void;
+  apiRef: RefObject<ShowroomCameraApi | null>;
 }
 
 type Vec3 = [number, number, number];
@@ -18,6 +28,7 @@ interface Palette {
   ink: string;
   teal: string;
   accent: string;
+  highlight: string;
 }
 
 interface Tone {
@@ -25,6 +36,13 @@ interface Tone {
   lineOpacity: number;
   point: string;
   pointOpacity: number;
+  picked: string;
+}
+
+interface PickContext {
+  selected: string | null;
+  onPick: (id: string) => void;
+  onHover: (on: boolean) => void;
 }
 
 let paletteCache: Palette | null = null;
@@ -39,16 +57,17 @@ function getPalette(): Palette {
     ink: read('--palette-ink'),
     teal: read('--palette-teal'),
     accent: read('--palette-accent'),
+    highlight: read('--palette-highlight'),
   };
   return paletteCache;
 }
 
 function brightTone(p: Palette): Tone {
-  return { line: p.accent, lineOpacity: 0.95, point: p.ink, pointOpacity: 0.9 };
+  return { line: p.accent, lineOpacity: 0.95, point: p.ink, pointOpacity: 0.9, picked: p.highlight };
 }
 
 function ghostTone(p: Palette): Tone {
-  return { line: p.teal, lineOpacity: 0.22, point: p.teal, pointOpacity: 0.35 };
+  return { line: p.teal, lineOpacity: 0.22, point: p.teal, pointOpacity: 0.35, picked: p.highlight };
 }
 
 /** Small seeded PRNG so the point cloud is identical on every render. */
@@ -99,6 +118,7 @@ function surfaceCloud(geometry: THREE.BufferGeometry, count: number): THREE.Buff
 interface Shape {
   edges: THREE.BufferGeometry;
   cloud: THREE.BufferGeometry;
+  hit: THREE.BufferGeometry;
 }
 
 const shapes = new Map<string, Shape>();
@@ -109,9 +129,9 @@ function shape(key: string, area: number, make: () => THREE.BufferGeometry): Sha
   const geometry = make();
   const built: Shape = {
     edges: new THREE.EdgesGeometry(geometry, 20),
-    cloud: surfaceCloud(geometry, Math.min(240, Math.round(24 + area * 12))),
+    cloud: surfaceCloud(geometry, Math.min(260, Math.round(28 + area * 13))),
+    hit: geometry,
   };
-  geometry.dispose();
   shapes.set(key, built);
   return built;
 }
@@ -131,16 +151,20 @@ interface PartProps {
   at?: Vec3;
   rot?: Vec3;
   tone: Tone;
+  id?: string;
+  ctx?: PickContext;
 }
 
-function Part({ s, at = [0, 0, 0], rot = [0, 0, 0], tone }: PartProps) {
+function Part({ s, at = [0, 0, 0], rot = [0, 0, 0], tone, id, ctx }: PartProps) {
+  const picked = Boolean(id) && ctx?.selected === id;
+
   return (
     <group position={at} rotation={rot}>
       <lineSegments geometry={s.edges}>
         <lineBasicMaterial
-          color={tone.line}
+          color={picked ? tone.picked : tone.line}
           transparent
-          opacity={tone.lineOpacity}
+          opacity={picked ? 1 : tone.lineOpacity}
           depthWrite={false}
           toneMapped={false}
         />
@@ -156,67 +180,80 @@ function Part({ s, at = [0, 0, 0], rot = [0, 0, 0], tone }: PartProps) {
           toneMapped={false}
         />
       </points>
+      {id && ctx && (
+        <mesh
+          geometry={s.hit}
+          onClick={(event) => {
+            event.stopPropagation();
+            ctx.onPick(id);
+          }}
+          onPointerOver={(event) => {
+            event.stopPropagation();
+            ctx.onHover(true);
+          }}
+          onPointerOut={() => ctx.onHover(false)}
+        >
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      )}
     </group>
   );
 }
 
 interface LayerProps {
   tone: Tone;
+  ctx?: PickContext;
 }
 
-/** Layer 01: exhaust canopy with baffles, multi-burner range, fryer, double-deck oven, prep table. */
-function HotKitchenLayer({ tone }: LayerProps) {
+/** Layer 01: extraction hood, multi-burner range, fryer, convection oven and prep table. */
+function HotKitchenLayer({ tone, ctx }: LayerProps) {
   return (
     <>
       <Part s={box(5.2, 0.03, 3.2)} at={[0, 0.015, 0]} tone={tone} />
-      <Part s={box(4.4, 0.32, 1.6)} at={[0, 3.1, 0]} tone={tone} />
-      <Part s={box(0.7, 1.1, 0.7)} at={[0, 3.7, -0.4]} tone={tone} />
+
+      <Part s={box(4.4, 0.32, 1.6)} at={[0, 3.1, 0]} tone={tone} id="hood" ctx={ctx} />
+      <Part s={box(0.7, 1.1, 0.7)} at={[0, 3.7, -0.4]} tone={tone} id="hood" ctx={ctx} />
       {[-1.9, -1.14, -0.38, 0.38, 1.14, 1.9].map((x) => (
-        <Part key={x} s={box(0.04, 0.3, 1.45)} at={[x, 2.84, 0]} tone={tone} />
+        <Part key={x} s={box(0.04, 0.3, 1.45)} at={[x, 2.84, 0]} tone={tone} id="hood" ctx={ctx} />
       ))}
 
-      <Part s={box(2.2, 0.9, 1.2)} at={[-1.5, 0.45, 0]} tone={tone} />
+      <Part s={box(2.2, 0.9, 1.2)} at={[-1.5, 0.45, 0]} tone={tone} id="range" ctx={ctx} />
       {[-2.0, -1.5, -1.0].map((x) =>
         [-0.3, 0.3].map((z) => (
-          <Part
-            key={`${x}-${z}`}
-            s={cyl(0.2, 0.04, 24)}
-            at={[x, 0.92, z]}
-            tone={tone}
-          />
+          <Part key={`${x}-${z}`} s={cyl(0.2, 0.04, 24)} at={[x, 0.92, z]} tone={tone} id="range" ctx={ctx} />
         )),
       )}
 
-      <Part s={box(0.7, 0.7, 1.0)} at={[0.1, 0.35, 0]} tone={tone} />
-      <Part s={box(0.56, 0.04, 0.8)} at={[0.1, 0.72, 0]} tone={tone} />
+      <Part s={box(0.7, 0.7, 1.0)} at={[0.1, 0.35, 0]} tone={tone} id="fryer" ctx={ctx} />
+      <Part s={box(0.56, 0.04, 0.8)} at={[0.1, 0.72, 0]} tone={tone} id="fryer" ctx={ctx} />
 
-      <Part s={box(1.3, 0.8, 1.2)} at={[1.5, 0.42, 0]} tone={tone} />
-      <Part s={box(1.3, 0.8, 1.2)} at={[1.5, 1.2, 0]} tone={tone} />
-      <Part s={box(1.0, 0.5, 0.04)} at={[1.5, 0.42, 0.62]} tone={tone} />
-      <Part s={box(1.0, 0.5, 0.04)} at={[1.5, 1.2, 0.62]} tone={tone} />
+      <Part s={box(1.3, 0.8, 1.2)} at={[1.5, 0.42, 0]} tone={tone} id="oven" ctx={ctx} />
+      <Part s={box(1.3, 0.8, 1.2)} at={[1.5, 1.2, 0]} tone={tone} id="oven" ctx={ctx} />
+      <Part s={box(1.0, 0.5, 0.04)} at={[1.5, 0.42, 0.62]} tone={tone} id="oven" ctx={ctx} />
+      <Part s={box(1.0, 0.5, 0.04)} at={[1.5, 1.2, 0.62]} tone={tone} id="oven" ctx={ctx} />
 
-      <Part s={box(4.6, 0.08, 0.7)} at={[0, 0.95, 1.2]} tone={tone} />
+      <Part s={box(4.6, 0.08, 0.7)} at={[0, 0.95, 1.2]} tone={tone} id="prep" ctx={ctx} />
       {[-2.2, 2.2].map((x) =>
         [0.92, 1.48].map((z) => (
-          <Part key={`${x}-${z}`} s={box(0.06, 0.9, 0.06)} at={[x, 0.47, z]} tone={tone} />
+          <Part key={`${x}-${z}`} s={box(0.06, 0.9, 0.06)} at={[x, 0.47, z]} tone={tone} id="prep" ctx={ctx} />
         )),
       )}
     </>
   );
 }
 
-function Glass({ x, z, tone }: { x: number; z: number; tone: Tone }) {
+function Glass({ x, z, tone, ctx }: { x: number; z: number; tone: Tone; ctx?: PickContext }) {
   return (
     <>
-      <Part s={cyl(0.07, 0.01, 20)} at={[x, 0.875, z]} tone={tone} />
-      <Part s={cyl(0.012, 0.18, 8)} at={[x, 0.965, z]} tone={tone} />
-      <Part s={cyl(0.06, 0.1, 20)} at={[x, 1.1, z]} tone={tone} />
+      <Part s={cyl(0.07, 0.01, 20)} at={[x, 0.875, z]} tone={tone} id="glassware" ctx={ctx} />
+      <Part s={cyl(0.012, 0.18, 8)} at={[x, 0.965, z]} tone={tone} id="glassware" ctx={ctx} />
+      <Part s={cyl(0.06, 0.1, 20)} at={[x, 1.1, z]} tone={tone} id="glassware" ctx={ctx} />
     </>
   );
 }
 
 /** Layer 02: buffet pass with round chafing dishes, stacked porcelain and stemware. */
-function TablewareLayer({ tone }: LayerProps) {
+function TablewareLayer({ tone, ctx }: LayerProps) {
   const plateStacks: Array<[number, number, number]> = [
     [0.9, -0.2, 5],
     [1.7, -0.2, 3],
@@ -230,9 +267,9 @@ function TablewareLayer({ tone }: LayerProps) {
 
       {[-1.3, 0.0].map((x) => (
         <group key={x}>
-          <Part s={cyl(0.42, 0.14, 36)} at={[x, 0.9, 0]} tone={tone} />
-          <Part s={cyl(0.3, 0.12, 36)} at={[x, 1.03, 0]} tone={tone} />
-          <Part s={cyl(0.22, 0.1, 36)} at={[x, 1.16, 0]} tone={tone} />
+          <Part s={cyl(0.42, 0.14, 36)} at={[x, 0.9, 0]} tone={tone} id="chafing" ctx={ctx} />
+          <Part s={cyl(0.3, 0.12, 36)} at={[x, 1.03, 0]} tone={tone} id="chafing" ctx={ctx} />
+          <Part s={cyl(0.22, 0.1, 36)} at={[x, 1.16, 0]} tone={tone} id="chafing" ctx={ctx} />
         </group>
       ))}
 
@@ -243,60 +280,97 @@ function TablewareLayer({ tone }: LayerProps) {
             s={cyl(0.36, 0.035, 40)}
             at={[x, 0.9 + i * 0.04 + 0.018, z]}
             tone={tone}
+            id="plates"
+            ctx={ctx}
           />
         )),
       )}
 
-      <Glass x={-2.15} z={0.35} tone={tone} />
-      <Glass x={-2.0} z={0.35} tone={tone} />
-      <Glass x={2.05} z={0.35} tone={tone} />
-      <Glass x={2.25} z={0.35} tone={tone} />
+      <Glass x={-2.15} z={0.35} tone={tone} ctx={ctx} />
+      <Glass x={-2.0} z={0.35} tone={tone} ctx={ctx} />
+      <Glass x={2.05} z={0.35} tone={tone} ctx={ctx} />
+      <Glass x={2.25} z={0.35} tone={tone} ctx={ctx} />
     </>
   );
 }
 
-/** Layer 03: pass-through hood dishwasher with inlet and outlet tabling and a sink bay. */
-function WarewashingLayer({ tone }: LayerProps) {
+/** Layer 03: pass-through dishwasher with inlet and outlet tabling and a sink bay. */
+function WarewashingLayer({ tone, ctx }: LayerProps) {
   return (
     <>
       <Part s={box(5.4, 0.03, 4.0)} at={[0, 0.015, 0.2]} tone={tone} />
-      <Part s={box(1.6, 2.0, 1.2)} at={[0, 1.0, 0]} tone={tone} />
-      <Part s={box(1.45, 1.5, 0.04)} at={[0, 1.0, 0.62]} tone={tone} />
-      <Part s={box(1.8, 0.22, 1.4)} at={[0, 2.1, 0]} tone={tone} />
+      <Part s={box(1.6, 2.0, 1.2)} at={[0, 1.0, 0]} tone={tone} id="dishwasher" ctx={ctx} />
+      <Part s={box(1.45, 1.5, 0.04)} at={[0, 1.0, 0.62]} tone={tone} id="dishwasher" ctx={ctx} />
+      <Part s={box(1.8, 0.22, 1.4)} at={[0, 2.1, 0]} tone={tone} id="dishwasher" ctx={ctx} />
 
       {[-2.3, 2.3].map((x) => (
         <group key={x}>
-          <Part s={box(1.5, 0.9, 1.1)} at={[x, 0.45, 0]} tone={tone} />
-          <Part s={box(1.7, 0.06, 1.2)} at={[x, 0.93, 0]} tone={tone} />
+          <Part s={box(1.5, 0.9, 1.1)} at={[x, 0.45, 0]} tone={tone} id="tabling" ctx={ctx} />
+          <Part s={box(1.7, 0.06, 1.2)} at={[x, 0.93, 0]} tone={tone} id="tabling" ctx={ctx} />
         </group>
       ))}
 
-      <Part s={box(3.8, 0.85, 0.8)} at={[0, 0.425, 1.6]} tone={tone} />
-      <Part s={box(3.9, 0.06, 0.9)} at={[0, 0.88, 1.6]} tone={tone} />
+      <Part s={box(3.8, 0.85, 0.8)} at={[0, 0.425, 1.6]} tone={tone} id="sink" ctx={ctx} />
+      <Part s={box(3.9, 0.06, 0.9)} at={[0, 0.88, 1.6]} tone={tone} id="sink" ctx={ctx} />
       {[-1.1, 0, 1.1].map((x) => (
-        <Part key={x} s={cyl(0.3, 0.22, 28)} at={[x, 0.8, 1.6]} tone={tone} />
+        <Part key={x} s={cyl(0.3, 0.22, 28)} at={[x, 0.8, 1.6]} tone={tone} id="sink" ctx={ctx} />
       ))}
     </>
   );
 }
 
 /** Layer 04: ergonomic walk-behind scrubber silhouette with a squeegee assembly. */
-function FloorCareLayer({ tone }: LayerProps) {
+function FloorCareLayer({ tone, ctx }: LayerProps) {
   return (
     <>
       <Part s={box(3.0, 0.03, 2.6)} at={[0, 0.015, 0]} tone={tone} />
-      <Part s={cyl(0.5, 0.1, 32)} at={[0, 0.1, -0.05]} tone={tone} />
-      <Part s={box(1.3, 0.45, 1.0)} at={[0, 0.4, 0]} tone={tone} />
-      <Part s={box(1.2, 0.3, 0.8)} at={[0, 0.75, 0.1]} tone={tone} />
-      <Part s={box(0.06, 1.5, 0.06)} at={[-0.5, 1.05, -0.9]} rot={[-0.35, 0, 0]} tone={tone} />
-      <Part s={box(0.06, 1.5, 0.06)} at={[0.5, 1.05, -0.9]} rot={[-0.35, 0, 0]} tone={tone} />
-      <Part s={box(1.1, 0.06, 0.06)} at={[0, 1.8, -1.15]} tone={tone} />
-      <Part s={box(1.3, 0.06, 0.1)} at={[0, 0.1, 0.9]} tone={tone} />
+      <Part s={cyl(0.5, 0.1, 32)} at={[0, 0.1, -0.05]} tone={tone} id="scrubber" ctx={ctx} />
+      <Part s={box(1.3, 0.45, 1.0)} at={[0, 0.4, 0]} tone={tone} id="scrubber" ctx={ctx} />
+      <Part s={box(1.2, 0.3, 0.8)} at={[0, 0.75, 0.1]} tone={tone} id="scrubber" ctx={ctx} />
+      <Part s={box(0.06, 1.5, 0.06)} at={[-0.5, 1.05, -0.9]} rot={[-0.35, 0, 0]} tone={tone} id="scrubber" ctx={ctx} />
+      <Part s={box(0.06, 1.5, 0.06)} at={[0.5, 1.05, -0.9]} rot={[-0.35, 0, 0]} tone={tone} id="scrubber" ctx={ctx} />
+      <Part s={box(1.1, 0.06, 0.06)} at={[0, 1.8, -1.15]} tone={tone} id="scrubber" ctx={ctx} />
+      <Part s={box(1.3, 0.06, 0.1)} at={[0, 0.1, 0.9]} tone={tone} id="scrubber" ctx={ctx} />
     </>
   );
 }
 
-const LAYER_MODELS = [HotKitchenLayer, TablewareLayer, WarewashingLayer, FloorCareLayer];
+/** Layer 05: reach-in chiller and chest freezer for the cold-chain layer. */
+function ColdChainLayer({ tone, ctx }: LayerProps) {
+  return (
+    <>
+      <Part s={box(3.8, 0.03, 2.8)} at={[0, 0.015, 0]} tone={tone} />
+      <Part s={box(1.15, 2.1, 1.0)} at={[-1.0, 1.05, 0]} tone={tone} id="chiller" ctx={ctx} />
+      <Part s={box(1.0, 1.9, 0.04)} at={[-1.0, 1.1, 0.52]} tone={tone} id="chiller" ctx={ctx} />
+      <Part s={box(0.05, 1.6, 0.05)} at={[-0.55, 1.1, 0.56]} tone={tone} id="chiller" ctx={ctx} />
+      <Part s={box(0.85, 0.35, 0.8)} at={[-1.0, 2.28, -0.05]} tone={tone} id="chiller" ctx={ctx} />
+      <Part s={box(1.55, 0.95, 1.05)} at={[0.9, 0.48, 0.2]} tone={tone} id="freezer" ctx={ctx} />
+      <Part s={box(1.48, 0.06, 0.98)} at={[0.9, 0.99, 0.2]} tone={tone} id="freezer" ctx={ctx} />
+      <Part s={box(0.95, 0.05, 0.06)} at={[0.9, 0.99, -0.15]} tone={tone} id="freezer" ctx={ctx} />
+    </>
+  );
+}
+
+/** Layer 02: stainless prep table, integral sink and planetary mixer. */
+function PrepLayer({ tone, ctx }: LayerProps) {
+  return (
+    <>
+      <Part s={box(5.2, 0.03, 3.2)} at={[0, 0.015, 0]} tone={tone} />
+      <Part s={box(1.5, 0.9, 0.7)} at={[-1.2, 0.45, 0]} tone={tone} id="prep-table" ctx={ctx} />
+      <Part s={box(0.8, 0.9, 0.7)} at={[0.7, 0.45, 0]} tone={tone} id="prep-sink" ctx={ctx} />
+      <Part s={box(0.5, 0.6, 0.5)} at={[-1.2, 1.2, 0]} tone={tone} id="mixer" ctx={ctx} />
+    </>
+  );
+}
+
+const LAYER_MODELS = [
+  HotKitchenLayer,
+  PrepLayer,
+  WarewashingLayer,
+  ColdChainLayer,
+  TablewareLayer,
+  FloorCareLayer,
+];
 
 /** A radial LiDAR-style point cloud that fades from teal at the centre to the page colour at the rim. */
 function LidarFloor({ p }: { p: Palette }) {
@@ -350,22 +424,47 @@ function LidarFloor({ p }: { p: Palette }) {
   );
 }
 
-function ShowroomScene({ activeLayers, focusIndex, reducedMotion, onFocus }: ShowroomCanvasProps) {
+function ShowroomScene({
+  activeLayers,
+  selectedItem,
+  reducedMotion,
+  autoRotate,
+  onPick,
+  apiRef,
+}: ShowroomCanvasProps) {
   const palette = useMemo(getPalette, []);
   const ringRefs = useRef<Array<THREE.Mesh | null>>([]);
+  const controlsRef = useRef<ControlsHandle | null>(null);
   const [hovered, setHovered] = useState(false);
 
+  const selectedLayer = selectedItem
+    ? (EQUIPMENT.find((item) => item.id === selectedItem)?.layer ?? null)
+    : null;
+
   useCursor(hovered);
+
+  useEffect(() => {
+    apiRef.current = {
+      zoomIn: () => controlsRef.current?.dollyIn(1.2),
+      zoomOut: () => controlsRef.current?.dollyOut(1.2),
+      reset: () => controlsRef.current?.reset(),
+    };
+    return () => {
+      apiRef.current = null;
+    };
+  }, [apiRef]);
 
   useFrame((state) => {
     if (reducedMotion) return;
     const time = state.clock.getElapsedTime();
     ringRefs.current.forEach((node, index) => {
       if (!node) return;
-      const pulse = index === focusIndex ? 1 + Math.sin(time * 1.6) * 0.04 : 1;
+      const pulse = index === selectedLayer ? 1 + Math.sin(time * 1.6) * 0.04 : 1;
       node.scale.setScalar(pulse);
     });
   });
+
+  const ctx: PickContext = { selected: selectedItem, onPick, onHover: setHovered };
 
   return (
     <>
@@ -373,7 +472,7 @@ function ShowroomScene({ activeLayers, focusIndex, reducedMotion, onFocus }: Sho
 
       {LAYERS.map((layer, index) => {
         const on = activeLayers[index];
-        const focused = focusIndex === index;
+        const focused = selectedLayer === index;
         const tone = on ? brightTone(palette) : ghostTone(palette);
         const Model = LAYER_MODELS[index];
 
@@ -397,33 +496,26 @@ function ShowroomScene({ activeLayers, focusIndex, reducedMotion, onFocus }: Sho
               />
             </mesh>
 
-            <Model tone={tone} />
-
-            <mesh
-              position={[0, 2.2, 0]}
-              onClick={() => onFocus(index)}
-              onPointerOver={() => setHovered(true)}
-              onPointerOut={() => setHovered(false)}
-            >
-              <cylinderGeometry args={[2.2, 2.2, 4.4, 24]} />
-              <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-            </mesh>
+            <Model tone={tone} ctx={on ? ctx : undefined} />
           </group>
         );
       })}
 
       <OrbitControls
+        ref={controlsRef}
         makeDefault
         enableZoom={false}
         enablePan={false}
         enableDamping
         dampingFactor={0.08}
         rotateSpeed={0.55}
-        autoRotate={!reducedMotion}
+        autoRotate={autoRotate && !reducedMotion}
         autoRotateSpeed={0.7}
         minPolarAngle={0.45}
         maxPolarAngle={1.35}
-        target={[0, 1.2, 0]}
+        minDistance={10}
+        maxDistance={22}
+        target={[0, 1.4, 0]}
       />
     </>
   );
@@ -433,7 +525,7 @@ export default function ShowroomCanvas(props: ShowroomCanvasProps) {
   return (
     <Canvas
       dpr={[1, 1.7]}
-      camera={{ position: [0, 8.6, 14.6], fov: 40, near: 0.1, far: 60 }}
+      camera={{ position: [0, 10.6, 16.2], fov: 34, near: 0.1, far: 60 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       onCreated={({ gl }) => {
         gl.setClearAlpha(0);

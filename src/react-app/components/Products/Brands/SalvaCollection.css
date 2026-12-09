@@ -1,0 +1,957 @@
+/* =========================================================================
+   Salva brand collection — Phase 7A
+   Additive layer on the shared products foundation (`styles/editorial.css`).
+   Namespaced `.salva-*`; colour and type tokens come from the site palette.
+   ========================================================================= */
+
+.salva {
+  --salva-stage: #0d0d0f;
+  --salva-stage-pad: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* A — Hero ---------------------------------------------------------------- */
+
+.salva-hero {
+  padding-top: var(--ed-hero-top);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.salva-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.salva-hero-copy {
+  min-width: 0;
+}
+
+.salva-hero-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.salva-hero-brand img {
+  display: block;
+  width: clamp(96px, 10vw, 138px);
+  height: auto;
+}
+
+.salva-hero-brand span {
+  padding-left: 1rem;
+  border-left: 1px solid var(--line);
+  font-family: var(--font-secondary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.salva-hero-title {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-primary);
+  font-size: clamp(3rem, 5.6vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.salva-hero-title span {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.salva-hero-intro {
+  max-width: 35rem;
+  margin: 0 0 2rem;
+  font-size: var(--ed-text-lead);
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.salva-hero-actions {
+  margin-top: 0;
+}
+
+.salva-hero-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: clamp(2.5rem, 4vw, 3.5rem) 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.salva-hero-facts dt {
+  margin: 0 0 0.35rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.salva-hero-facts dd {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.salva-hero-facts .salva-hero-fact-place {
+  padding-top: 0.35rem;
+  font-family: var(--font-secondary);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+.salva-hero-media {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Shared product stage ---------------------------------------------------- */
+
+.salva-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--salva-stage);
+  padding: var(--salva-stage-pad);
+}
+
+/* The stage has a fixed height, so the image is absolutely placed inside the
+   content box: a percentage height on an in-flow grid item does not resolve
+   against that fixed height, which let tall cut-outs overflow and clip. */
+.salva-stage img {
+  position: absolute;
+  inset: var(--salva-stage-pad);
+  display: block;
+  width: calc(100% - var(--salva-stage-pad) * 2);
+  height: calc(100% - var(--salva-stage-pad) * 2);
+  object-fit: contain;
+}
+
+.salva-stage--transparent {
+  background: var(--salva-stage);
+}
+
+.salva-stage--black {
+  /* The source photographs for these models are shot on pure black. Matching
+     the stage to #000 lets the studio plate blend into the frame instead of
+     showing a darker rectangle inside it. */
+  background: #000;
+}
+
+.salva-stage--standard {
+  height: clamp(360px, 38vw, 520px);
+}
+
+.salva-stage--tall {
+  height: clamp(440px, 48vw, 640px);
+}
+
+.salva-stage--wide {
+  height: clamp(240px, 26vw, 340px);
+}
+
+.salva-hero-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.salva-hero-caption span:last-child {
+  text-align: right;
+  color: var(--ink-2);
+}
+
+/* B — Verified introduction ---------------------------------------------- */
+
+.salva-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.salva-intro-copy {
+  min-width: 0;
+}
+
+.salva-intro-copy p {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+.salva-intro-copy p + p {
+  margin-top: 1rem;
+}
+
+.salva-source-register {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.salva-source-register li {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.salva-source-register span {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-primary);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* C — Category navigation ------------------------------------------------- */
+
+.salva-cat-nav {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--background-secondary);
+}
+
+.salva-cat-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 0.55rem;
+}
+
+.salva-cat-nav-label {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.salva-cat-nav ul {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.salva-cat-nav ul::-webkit-scrollbar {
+  display: none;
+}
+
+.salva-cat-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid transparent;
+  color: var(--ink-2);
+  font-family: var(--font-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--transition-base), border-color var(--transition-base),
+    background-color var(--transition-base);
+}
+
+.salva-cat-link:hover {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.salva-cat-number {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-hover);
+}
+
+.salva-cat-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 0.56rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+/* D — Collection ---------------------------------------------------------- */
+
+.salva-collection {
+  padding-top: var(--ed-section-space);
+}
+
+.salva-collection-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.salva-collection-head .px-lead {
+  margin: 0;
+}
+
+.salva-category {
+  padding-block: clamp(3.25rem, 7vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+
+.salva-category-head {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.salva-category-index {
+  margin: 0;
+  padding-top: 0.45rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent-hover);
+}
+
+.salva-category-title {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.salva-category-desc {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+/* Product row ------------------------------------------------------------- */
+
+.salva-product {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+}
+
+.salva-product--following {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+}
+
+.salva-product-media {
+  min-width: 0;
+  margin: 0;
+}
+
+.salva-product-caption {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.salva-product-body {
+  min-width: 0;
+}
+
+.salva-product-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.salva-product-kicker span:last-child {
+  color: var(--accent-hover);
+  white-space: nowrap;
+}
+
+.salva-product-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-primary);
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.salva-product-desc {
+  max-width: 38rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.96rem;
+  line-height: 1.78;
+  color: var(--ink-2);
+}
+
+.salva-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.salva-features li {
+  position: relative;
+  padding: 0.65rem 0 0.65rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.salva-features li::before {
+  content: "";
+  position: absolute;
+  top: 1.15rem;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+}
+
+/* Model selector ---------------------------------------------------------- */
+
+.salva-model-block {
+  margin: 0 0 1.5rem;
+}
+
+.salva-model-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.salva-label {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.salva-model-status {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.salva-model-status strong {
+  font-weight: 600;
+  color: var(--accent-hover);
+}
+
+.salva-model-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.salva-model-btn {
+  min-height: 44px;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: color var(--transition-base), border-color var(--transition-base),
+    background-color var(--transition-base);
+}
+
+.salva-model-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.salva-model-btn.is-active {
+  border-color: var(--accent);
+  background: rgba(12, 153, 144, 0.12);
+  color: var(--foreground);
+}
+
+.salva-single-model {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.salva-model-code {
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+/* Specifications ---------------------------------------------------------- */
+
+.salva-spec-panel {
+  border-top: 1px solid var(--line);
+}
+
+.salva-key-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.salva-key-spec {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.salva-key-spec:nth-child(odd) {
+  padding-right: 1.25rem;
+}
+
+.salva-key-spec:nth-child(even) {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--line);
+}
+
+.salva-key-spec dt {
+  margin: 0 0 0.3rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.salva-key-spec dd {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.salva-details {
+  border-bottom: 1px solid var(--line);
+}
+
+.salva-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 0.9rem 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+}
+
+.salva-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.salva-details summary:hover {
+  color: var(--foreground);
+}
+
+.salva-details-icon {
+  flex-shrink: 0;
+  transition: transform var(--transition-base);
+}
+
+.salva-details[open] .salva-details-icon {
+  transform: rotate(180deg);
+}
+
+.salva-details-body {
+  padding: 0 0 1rem;
+}
+
+.salva-spec-list {
+  margin: 0;
+}
+
+.salva-spec-row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.salva-spec-row dt {
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.salva-spec-row dd {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.salva-source {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.salva-source svg {
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+  color: var(--accent-hover);
+}
+
+.salva-source strong {
+  font-weight: 600;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.salva-source-note {
+  margin: 0.5rem 0 0;
+  padding-left: 1.35rem;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.salva-product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+/* E — Why Aadi ------------------------------------------------------------ */
+
+.salva-why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.salva-why-lead {
+  margin-top: 1.25rem;
+}
+
+.salva-why-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.salva-why-list li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.salva-why-list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.salva-why-index {
+  padding-top: 0.25rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent-hover);
+}
+
+.salva-why-list h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.salva-why-list p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+/* F — Final CTA ----------------------------------------------------------- */
+
+.salva-cta-inner {
+  max-width: 56rem;
+}
+
+.salva-cta .px-cta-text {
+  max-width: 42rem;
+}
+
+/* -------------------------------------------------------------------------
+   Tablet
+   ---------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .salva-hero-grid,
+  .salva-intro-grid,
+  .salva-collection-head,
+  .salva-why-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .salva-hero-media {
+    max-width: 640px;
+  }
+
+  .salva-hero-title {
+    font-size: clamp(3rem, 9vw, 4.5rem);
+  }
+
+  .salva-category-head {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+
+  .salva-category-desc {
+    grid-column: 2;
+  }
+
+  .salva-product {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .salva-product-media {
+    max-width: 620px;
+  }
+
+  .salva-stage--standard {
+    height: clamp(340px, 50vw, 460px);
+  }
+
+  .salva-stage--tall {
+    height: clamp(420px, 62vw, 560px);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Mobile
+   ---------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .salva-hero-title {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+  }
+
+  .salva-hero-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+  }
+
+  .salva-hero-caption {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .salva-hero-caption span:last-child {
+    text-align: left;
+  }
+
+  .salva-cat-nav-inner {
+    gap: 0.75rem;
+  }
+
+  .salva-cat-nav-label {
+    display: none;
+  }
+
+  .salva-category-head {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .salva-category-index {
+    padding-top: 0;
+  }
+
+  .salva-category-desc {
+    grid-column: auto;
+  }
+
+  .salva-features {
+    grid-template-columns: 1fr;
+  }
+
+  .salva-product-kicker,
+  .salva-model-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .salva-model-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .salva-model-btn {
+    width: 100%;
+  }
+
+  .salva-key-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .salva-key-spec:nth-child(odd) {
+    padding-right: 0;
+  }
+
+  .salva-key-spec:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .salva-spec-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .salva-product-actions .px-btn {
+    width: 100%;
+  }
+
+  .salva-stage--standard {
+    height: clamp(300px, 78vw, 420px);
+  }
+
+  .salva-stage--tall {
+    height: clamp(380px, 92vw, 520px);
+  }
+
+  .salva-stage--wide {
+    height: clamp(200px, 52vw, 280px);
+  }
+
+  .salva-why-list li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 559px) {
+  .salva-hero-brand {
+    gap: 0.75rem;
+  }
+
+  .salva-hero-brand span {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .salva-source-register {
+    gap: 1rem 1.5rem;
+  }
+
+  .salva-source-register li {
+    flex: 1 1 40%;
+  }
+
+  .salva-hero-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
