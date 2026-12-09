@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-11-29T20:41:27.857Z",
+  "updatedAt": "2026-12-08T18:47:08.145Z",
   "posts": [
+    {
+      "id": "18410320252206736",
+      "image": "instagram/18410320252206736.jpg",
+      "url": "https://www.instagram.com/p/DgrSc_YjAmt/",
+      "caption": "The art of a well-set table lies in the details.\n\nIntroducing the RIO Collection by Shapes — refined cutlery designed to complement contemporary dining experiences.\n\nWith its elegant profiles, polished finish and distinc",
+      "mediaType": "CAROUSEL_ALBUM",
+      "productType": "FEED",
+      "publishedAt": "2026-12-08T05:47:54+0000"
+    },
     {
       "id": "18111242870353128",
       "image": "instagram/18111242870353128.jpg",
@@ -45,15 +54,6 @@
       "mediaType": "CAROUSEL_ALBUM",
       "productType": "FEED",
       "publishedAt": "2026-11-05T11:40:12+0000"
-    },
-    {
-      "id": "17934841476410012",
-      "image": "instagram/17934841476410012.jpg",
-      "url": "https://www.instagram.com/reel/DfJcouIgbUv/",
-      "caption": "Happy Halloween 🎃👻 \n\n#halloween #ınstagramreel #hotelsandresorts \n#AadiEnterprises",
-      "mediaType": "VIDEO",
-      "productType": "REELS",
-      "publishedAt": "2026-10-31T05:52:10+0000"
     }
   ]
 }
