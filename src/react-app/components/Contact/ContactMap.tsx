@@ -19,24 +19,57 @@ interface IndiaStateProperties {
   readonly NAME_1?: string;
 }
 
+interface MapPalette {
+  activeLine: string;
+  activeFill: string;
+  line: string;
+  fill: string;
+  isLight: boolean;
+}
+
+/** Read the live theme tokens so the overlay always matches the page. */
+function readMapPalette(): MapPalette {
+  if (typeof document === "undefined") {
+    return {
+      activeLine: "#0c9990",
+      activeFill: "#087f78",
+      line: "#3a3a3e",
+      fill: "#101012",
+      isLight: false,
+    };
+  }
+  const styles = getComputedStyle(document.documentElement);
+  const read = (name: string, fallback: string) =>
+    styles.getPropertyValue(name).trim() || fallback;
+
+  return {
+    activeLine: read("--accent-hover", "#0c9990"),
+    activeFill: read("--accent", "#087f78"),
+    line: read("--line-strong", "#3a3a3e"),
+    fill: read("--surface-deep-2", "#101012"),
+    isLight: document.documentElement.dataset.theme === "light",
+  };
+}
+
 function stateStyle(
-  feature?: Feature<Geometry, IndiaStateProperties>
+  feature: Feature<Geometry, IndiaStateProperties> | undefined,
+  palette: MapPalette
 ): L.PathOptions {
   if (feature?.properties?.NAME_1 === "Maharashtra") {
     return {
-      color: "#0c9990",
+      color: palette.activeLine,
       weight: 1.25,
       opacity: 0.95,
-      fillColor: "#087f78",
-      fillOpacity: 0.4,
+      fillColor: palette.activeFill,
+      fillOpacity: palette.isLight ? 0.32 : 0.4,
     };
   }
   return {
-    color: "#3a3a3e",
+    color: palette.line,
     weight: 0.7,
     opacity: 0.85,
-    fillColor: "#101012",
-    fillOpacity: 0.68,
+    fillColor: palette.fill,
+    fillOpacity: palette.isLight ? 0.5 : 0.68,
   };
 }
 
@@ -127,6 +160,25 @@ const ContactMap: FC = () => {
     });
 
     const controller = new AbortController();
+    let geoLayer: L.GeoJSON | null = null;
+
+    const applyTheme = () => {
+      if (!geoLayer) return;
+      const palette = readMapPalette();
+      geoLayer.setStyle((feature) =>
+        stateStyle(
+          feature as Feature<Geometry, IndiaStateProperties> | undefined,
+          palette
+        )
+      );
+    };
+
+    const themeObserver = new MutationObserver(applyTheme);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "class"],
+    });
+
     fetch(getAssetUrl("data/india-states.geojson"), {
       signal: controller.signal,
     })
@@ -137,15 +189,21 @@ const ContactMap: FC = () => {
         >;
       })
       .then((geojson) => {
-        L.geoJSON(geojson, {
-          style: stateStyle,
+        const palette = readMapPalette();
+        geoLayer = L.geoJSON(geojson, {
+          style: (feature) =>
+            stateStyle(
+              feature as Feature<Geometry, IndiaStateProperties> | undefined,
+              palette
+            ),
           interactive: false,
-        }).addTo(map);
+        });
+        geoLayer.addTo(map);
       })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === "AbortError") return;
-        // The dark basemap still renders the correct geography if the
-        // optional state overlay cannot load.
+        // The basemap still renders the correct geography if the optional
+        // state overlay cannot load.
       });
 
     const observer = new ResizeObserver(() => map.invalidateSize());
@@ -154,6 +212,7 @@ const ContactMap: FC = () => {
 
     return () => {
       controller.abort();
+      themeObserver.disconnect();
       observer.disconnect();
       window.clearTimeout(resizeTimer);
       map.remove();

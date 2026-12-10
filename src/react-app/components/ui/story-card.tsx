@@ -516,7 +516,7 @@ export const StoryCards: React.FC<StoryCardsProps> = ({
               className={cn(
                 'group relative min-w-0 shrink-0 overflow-hidden rounded-xl text-left',
                 isTile
-                  ? 'border border-white/10 bg-white shadow-sm'
+                  ? 'border border-border bg-[var(--brand-plate)] shadow-sm'
                   : 'sm:rounded-2xl border border-black/5 dark:border-white/10',
                 'focus:outline-none',
                 isActive ? 'cursor-default' : 'cursor-pointer',
@@ -525,7 +525,7 @@ export const StoryCards: React.FC<StoryCardsProps> = ({
             >
               {isTile ? (
                 /* Tile content: centred logo/media — no overlays, no captions */
-                <div className="flex h-full w-full items-center justify-center bg-white p-4">
+                <div className="flex h-full w-full items-center justify-center bg-[var(--brand-plate)] p-4">
                   <img
                     src={card.image}
                     alt={card.imageAlt ?? card.title}

@@ -437,7 +437,7 @@
 
 .ax-btn-light {
   background: var(--accent);
-  color: var(--foreground);
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 
@@ -454,7 +454,7 @@
 
 .ax-btn-ghost-light:hover {
   border-color: var(--accent-hover);
-  background: rgba(12, 153, 144, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 /* Responsive */

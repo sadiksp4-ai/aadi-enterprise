@@ -9,6 +9,10 @@
   --salva-stage-pad: clamp(1rem, 3vw, 2.5rem);
 }
 
+html[data-theme="light"] .salva {
+  --salva-stage: #F3EFE5;
+}
+
 /* A — Hero ---------------------------------------------------------------- */
 
 .salva-hero {
@@ -550,7 +554,7 @@
 
 .salva-model-btn.is-active {
   border-color: var(--accent);
-  background: rgba(12, 153, 144, 0.12);
+  background: rgba(var(--accent-rgb), 0.12);
   color: var(--foreground);
 }
 

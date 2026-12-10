@@ -2,17 +2,31 @@
 /* Hallmark · pre-emit critique: P4 H3 E5 S4 R4 V4 · weakest: H, the layer copy echoes the product groups; kept because the switches show the equipment those lists cannot */
 /* Hallmark · waive 26b · guard: not a form control, no aria-disabled anywhere · reason: the showroom exposes no disabled or pressed-only controls */
 
+/* Showroom palette. The 3D canvas keeps its own baked lighting and materials;
+   only the surrounding chrome follows the site theme. */
 :root {
-  --palette-paper: #080808;
-  --palette-panel: #121214;
-  --palette-ink: #F3EFE5;
-  --palette-ink-2: #C9D3D0;
-  --palette-muted: #96A6A2;
-  --palette-rule-strong: #5C6265;
-  --palette-accent: #0C9990;
-  --palette-highlight: #0ABAB5;
-  --palette-teal: #087F78;
-  --palette-tile: #F3EFE5;
+  --palette-paper: var(--background);
+  --palette-panel: var(--background-secondary);
+  --palette-ink: var(--foreground);
+  --palette-ink-2: var(--ink-2);
+  --palette-muted: var(--ink-3);
+  --palette-rule-strong: var(--line-strong);
+  --palette-accent: var(--accent);
+  --palette-highlight: var(--accent-hover);
+  --palette-teal: var(--accent);
+  --palette-tile: var(--plate-ivory);
+  --palette-on-accent: var(--on-accent);
+
+  /* The 3D stage keeps its baked studio lighting in both themes, so anything
+     drawn on top of it must stay light-on-dark rather than follow the page. */
+  --ks3d-stage-ink: #F3EFE5;
+  --ks3d-stage-ink-2: #C9D3D0;
+  --ks3d-stage-muted: #96A6A2;
+  --ks3d-stage-accent: #0ABAB5;
+}
+
+html[data-theme="light"] {
+  --palette-rule-strong: #B9A288;
 }
 
 .ks3d {
@@ -185,7 +199,7 @@
   position: absolute;
   width: 12px;
   height: 12px;
-  border: 0 solid var(--palette-teal);
+  border: 0 solid var(--ks3d-stage-accent);
   pointer-events: none;
 }
 
@@ -229,7 +243,7 @@
 
 .ks3d-fallback p {
   margin: 0;
-  color: var(--palette-ink-2);
+  color: var(--ks3d-stage-ink-2);
 }
 
 .ks3d-equipment {
@@ -307,7 +321,7 @@
   flex-direction: column;
   gap: 0.4rem;
   font-size: 0.72rem;
-  color: var(--palette-muted);
+  color: var(--ks3d-stage-muted);
   pointer-events: none;
   transition-property: opacity;
   transition-duration: 600ms;
@@ -323,14 +337,14 @@
   height: 2px;
   overflow: hidden;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--palette-ink) 16%, transparent);
+  background: color-mix(in srgb, var(--ks3d-stage-ink) 16%, transparent);
 }
 
 .ks3d-scene-loading-bar > span {
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--palette-highlight);
+  background: var(--ks3d-stage-accent);
   transform-origin: 0 50%;
   transition-property: transform;
   transition-duration: 250ms;
@@ -503,7 +517,7 @@
   z-index: 1100;
   display: grid;
   place-items: center;
-  background: #0a0c0d;
+  background: var(--stage);
   color: var(--palette-muted);
   font-size: 0.85rem;
 }

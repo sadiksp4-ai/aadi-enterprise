@@ -1,7 +1,22 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-theme="dark">
     <head>
         <meta charset="UTF-8" />
+        <!-- Restore the saved theme before the first paint to avoid a flash of
+             the wrong palette. Dark stays the default for first-time visitors. -->
+        <script>
+            (function () {
+                try {
+                    var stored = window.localStorage.getItem("aadi-theme");
+                    var theme = stored === "light" ? "light" : "dark";
+                    var root = document.documentElement;
+                    root.setAttribute("data-theme", theme);
+                    root.classList.toggle("dark", theme === "dark");
+                } catch (error) {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            })();
+        </script>
         <!-- Google tag (gtag.js) -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FB67RW0E7"></script>
         <script>

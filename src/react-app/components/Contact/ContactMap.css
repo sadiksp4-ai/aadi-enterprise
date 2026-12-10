@@ -3,12 +3,12 @@
   height: clamp(21rem, 42vw, 31rem);
   border: 1px solid var(--line);
   border-radius: 2px;
-  background: #0c0c0d;
+  background: var(--surface-deep);
 }
 
 .cx-map-canvas.leaflet-container {
   font-family: var(--font-secondary);
-  background: #0c0c0d;
+  background: var(--surface-deep);
   cursor: grab;
 }
 
@@ -29,24 +29,24 @@
 }
 
 .cx-map-canvas .leaflet-control-zoom a {
-  background: #121214;
-  border-color: #2a2a2e;
-  color: #f3efe5;
+  background: var(--background-secondary);
+  border-color: var(--line-strong);
+  color: var(--foreground);
 }
 
 .cx-map-canvas .leaflet-control-zoom a:hover {
-  background: #1a1a1c;
-  color: #ffffff;
+  background: var(--surface-hover);
+  color: var(--foreground);
 }
 
 .cx-map-canvas .leaflet-control-attribution {
-  background: rgba(8, 8, 8, 0.78);
-  color: #96a6a2;
+  background: var(--nav-bg);
+  color: var(--ink-3);
   font-size: 0.58rem;
 }
 
 .cx-map-canvas .leaflet-control-attribution a {
-  color: #96a6a2;
+  color: var(--ink-3);
 }
 
 .cx-map-marker {
@@ -57,9 +57,9 @@
 .cx-map-marker-pulse {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(12, 153, 144, 0.55);
+  border: 1px solid rgba(var(--accent-rgb), 0.55);
   border-radius: 50%;
-  background: rgba(12, 153, 144, 0.16);
+  background: rgba(var(--accent-rgb), 0.16);
 }
 
 .cx-map-marker-dot {
@@ -68,24 +68,24 @@
   left: 50%;
   width: 13px;
   height: 13px;
-  border: 3px solid #087f78;
+  border: 3px solid var(--accent);
   border-radius: 50%;
-  background: #f3efe5;
-  box-shadow: 0 0 0 3px rgba(8, 8, 8, 0.6);
+  background: var(--plate-ivory);
+  box-shadow: 0 0 0 3px var(--nav-bg);
   transform: translate(-50%, -50%);
 }
 
 .cx-map-popup-shell .leaflet-popup-content-wrapper {
-  border: 1px solid #2a2a2e;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
-  background: #121214;
-  color: #f3efe5;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  background: var(--background-secondary);
+  color: var(--foreground);
+  box-shadow: var(--shadow-lg);
 }
 
 .cx-map-popup-shell .leaflet-popup-tip {
-  border: 1px solid #2a2a2e;
-  background: #121214;
+  border: 1px solid var(--line-strong);
+  background: var(--background-secondary);
 }
 
 .cx-map-popup-shell .leaflet-popup-content {
@@ -115,14 +115,14 @@
   font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.2;
-  color: #f3efe5;
+  color: var(--foreground);
 }
 
 .cx-map-popup-address {
   margin: 0 0 0.7rem;
   font-size: 0.78rem;
   line-height: 1.55;
-  color: #c9d3d0;
+  color: var(--ink-2);
 }
 
 .cx-map-popup-link {
@@ -137,6 +137,11 @@
 .cx-map-popup-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Light theme: keep the raw map tiles readable instead of inverted. */
+html[data-theme="light"] .cx-map-canvas .leaflet-tile-pane {
+  filter: saturate(0.78) brightness(1.02) contrast(0.94);
 }
 
 @media (max-width: 640px) {

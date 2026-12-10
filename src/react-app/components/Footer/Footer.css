@@ -54,7 +54,7 @@
 
 .footer-social-link:hover {
   color: var(--foreground);
-  background-color: rgba(12, 153, 144, 0.12);
+  background-color: rgba(var(--accent-rgb), 0.12);
 }
 
 .footer-heading {
@@ -139,6 +139,16 @@
   height: 1.6rem;
   width: auto;
   opacity: 0.95;
+  box-sizing: content-box;
+}
+
+/* The supplied logo artwork carries a white wordmark, so it needs a dark
+   plate to stay legible on the light paper. No filter is applied to the art. */
+html[data-theme="light"] .footer-bottom-logo {
+  height: 1.55rem;
+  padding: 0.22rem 0.4rem;
+  border-radius: 5px;
+  background: var(--heading);
 }
 
 .footer-bottom-inner p {

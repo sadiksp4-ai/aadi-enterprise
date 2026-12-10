@@ -113,10 +113,234 @@
     --sidebar-accent-foreground: var(--foreground);
     --sidebar-border: var(--border);
     --sidebar-ring: var(--accent-hover);
+
+    /* ---------------------------------------------------------------------
+       Theme-bridge tokens. Dark values are the exact literals the components
+       used before the light theme was introduced; the light block below
+       remaps them to the warm hospitality palette.
+       ------------------------------------------------------------------- */
+    --on-accent: #F3EFE5;
+    --on-accent-strong: #080808;
+    --accent-pressed: #0b8f87;
+    --accent-bright: #2dd4bf;
+    --accent-light: #0ABAB5;
+    --accent-rgb: 12, 153, 144;
+    --accent-deep-rgb: 8, 127, 120;
+    --accent-light-rgb: 10, 186, 181;
+    --accent-bright-rgb: 45, 212, 191;
+    --hairline-rgb: 255, 255, 255;
+    --ivory-rgb: 243, 239, 229;
+
+    --surface-deep: #0c0c0d;
+    --surface-deep-2: #0d0d0e;
+    --surface-sunk: #080808;
+    --surface-hover: #1a1a1c;
+    --surface-hover-2: #101011;
+    --line-strong: #2a2a2e;
+    --control-bg: rgba(12, 15, 16, 0.88);
+    --stage: #0a0c0d;
+
+    --plate-ivory: #f3efe5;
+    --brand-plate: #ffffff;
+    --on-media: #F3EFE5;
+    --on-media-muted: #C9D3D0;
+    --on-media-accent: #0C9990;
+    --outline-border: rgba(243, 239, 229, 0.35);
+    --outline-hover-bg: rgba(243, 239, 229, 0.06);
+    --wash: rgba(243, 239, 229, 0.025);
+
+    --callout-surface: #0b1c17;
+    --callout-border: rgba(12, 153, 144, 0.35);
+    --callout-eyebrow: #2dd4bf;
+    --callout-text: #d4d4d8;
+
+    --nav-bg: rgba(8, 8, 8, 0.9);
+    --nav-bg-scrolled: rgba(8, 8, 8, 0.95);
+    --nav-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    --nav-link: #d4d4d8;
+    --drawer-shadow: -18px 0 42px rgba(0, 0, 0, 0.45);
+
+    --toggle-track: #141416;
+    --toggle-thumb: var(--foreground);
+    --toggle-icon: var(--background);
+
+    --ok-surface: #0b1c17;
+    --ok-border: #0c9990;
+    --ok-text: #93d7d1;
+    --err-surface: #1c0b0b;
+    --err-border: #d96b63;
+    --err-text: #f2a6a0;
+
+    /* Vendored EasyUI cards (spotlight, peek, tabs) */
+    --card-line: #1F1F1F;
+    --card-line-hover: #4A4A4A;
+    --card-soft: #0E0E0E;
+    --card-raised: #141414;
+    --card-bright: #FAFAFA;
+    --card-dim: #A1A1A1;
+    --card-muted: #6B6B6B;
+    --card-faint: #525252;
+    --popover-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    --tab-badge-border: rgba(8, 8, 8, 0.28);
+}
+
+/* -------------------------------------------------------------------------
+   Light theme — warm hospitality identity.
+   Beige grounds, deep red headings, muted red accents and dark brown copy.
+   Applied through the same tokens as the dark theme, so every component
+   responds without a second set of pages.
+   ---------------------------------------------------------------------- */
+
+html[data-theme="light"] {
+    color-scheme: light;
+
+    /* Core surfaces */
+    --background: #EDE2CE;
+    --background-secondary: #F5EBDD;
+    --foreground: #7E2025;
+    --border: #D5C2A9;
+
+    /* Accents */
+    --accent: #A52A2A;
+    --accent-hover: #8E2424;
+    --accent-pressed: #7E2025;
+    --accent-bright: #8E2424;
+    --accent-light: #A52A2A;
+    --accent-deep: #7E2025;
+    --accent-rgb: 165, 42, 42;
+    --accent-deep-rgb: 126, 32, 37;
+    --accent-light-rgb: 165, 42, 42;
+    --accent-bright-rgb: 142, 36, 36;
+
+    /* Text. Secondary tones stay a step lighter than body copy but deep enough
+       to clear AA comfortably on the beige and ivory grounds. */
+    --ink: #7E2025;
+    --ink-2: #492D2A;
+    --ink-3: #5F463C;
+    --muted-foreground: #6B5148;
+
+    /* Surfaces */
+    --surface: var(--background);
+    --surface-2: var(--background-secondary);
+    --card: #F8F1E6;
+    --card-foreground: #492D2A;
+    --popover: #F8F1E6;
+    --popover-foreground: #492D2A;
+    --line: #D5C2A9;
+    --line-strong: #CBB79C;
+    --surface-deep: #F8F1E6;
+    --surface-deep-2: #F5EBDD;
+    --surface-sunk: #EFE4D0;
+    --surface-hover: #E6D8C2;
+    --surface-hover-2: #EFE4D0;
+    --control-bg: rgba(248, 241, 230, 0.92);
+    --stage: #0a0c0d;
+
+    --primary: #A52A2A;
+    --primary-foreground: #F8F1E6;
+    --secondary: #F5EBDD;
+    --secondary-foreground: #492D2A;
+    --muted: #EFE4D0;
+    --accent-foreground: #F8F1E6;
+    --destructive: #A52A2A;
+    --input: #D5C2A9;
+    --ring: #A52A2A;
+
+    --hairline-rgb: 126, 32, 37;
+    --ivory-rgb: 73, 45, 42;
+    --on-accent: #F8F1E6;
+    --on-accent-strong: #F8F1E6;
+
+    --plate-ivory: #F3EFE5;
+    --brand-plate: #FDF8F0;
+    --on-media: #F3EFE5;
+    --on-media-muted: #DDD2C2;
+    --on-media-accent: #E8C79E;
+    --outline-border: rgba(126, 32, 37, 0.28);
+    --outline-hover-bg: rgba(126, 32, 37, 0.06);
+    --wash: rgba(126, 32, 37, 0.045);
+
+    --callout-surface: #F3E4D5;
+    --callout-border: rgba(165, 42, 42, 0.28);
+    --callout-eyebrow: #8E2424;
+    --callout-text: #492D2A;
+
+    --nav-bg: rgba(237, 226, 206, 0.9);
+    --nav-bg-scrolled: rgba(245, 235, 221, 0.95);
+    --nav-shadow: 0 8px 30px rgba(73, 45, 42, 0.12);
+    --nav-link: #5B4038;
+    --drawer-shadow: -18px 0 42px rgba(73, 45, 42, 0.16);
+
+    --toggle-track: #E6D8C2;
+    --toggle-thumb: #A52A2A;
+    --toggle-icon: #F8F1E6;
+
+    --ok-surface: #EAF0E2;
+    --ok-border: #5C7A52;
+    --ok-text: #3E5A36;
+    --err-surface: #F7E1D9;
+    --err-border: #A52A2A;
+    --err-text: #7E2025;
+
+    /* Vendored EasyUI cards */
+    --card-line: var(--border);
+    --card-line-hover: var(--line-strong);
+    --card-soft: var(--card);
+    --card-raised: var(--surface-hover-2);
+    --card-bright: var(--foreground);
+    --card-dim: var(--ink-2);
+    --card-muted: var(--ink-3);
+    --card-faint: var(--ink-3);
+    --popover-shadow: 0 16px 40px rgba(94, 58, 45, 0.18);
+    --tab-badge-border: rgba(248, 241, 230, 0.35);
+
+    /* Chart + sidebar tokens (shadcn compatibility) */
+    --chart-1: #A52A2A;
+    --chart-2: #7E2025;
+    --chart-3: #492D2A;
+    --chart-4: #795F56;
+    --chart-5: #D5C2A9;
+    --sidebar: #F5EBDD;
+    --sidebar-foreground: #7E2025;
+    --sidebar-primary: #A52A2A;
+    --sidebar-primary-foreground: #F8F1E6;
+    --sidebar-accent: #EFE4D0;
+    --sidebar-accent-foreground: #492D2A;
+    --sidebar-border: #D5C2A9;
+    --sidebar-ring: #A52A2A;
+
+    /* Legacy aliases */
+    --primary-gold: #A52A2A;
+    --primary-gold-light: #A52A2A;
+    --primary-gold-dark: #7E2025;
+    --text-primary: #7E2025;
+    --text-secondary: #492D2A;
+    --text-muted: #6B5148;
+    --bg-primary: #EDE2CE;
+    --bg-secondary: #F5EBDD;
+    --bg-elevated: #E6D8C2;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, #A52A2A 0%, #7E2025 100%);
+    --gradient-dark: linear-gradient(180deg, #EDE2CE 0%, #F5EBDD 100%);
+    --gradient-overlay: linear-gradient(180deg, rgba(73, 45, 42, 0) 0%, rgba(73, 45, 42, 0.55) 100%);
+
+    /* Warm, low-contrast shadows */
+    --shadow-sm: 0 2px 8px rgba(94, 58, 45, 0.06);
+    --shadow-md: 0 8px 24px rgba(94, 58, 45, 0.1);
+    --shadow-lg: 0 16px 48px rgba(94, 58, 45, 0.14);
+    --shadow-xl: 0 24px 64px rgba(94, 58, 45, 0.18);
+    --shadow-gold: 0 8px 32px rgba(165, 42, 42, 0.12);
+
+    /* Borders */
+    --border-subtle: 1px solid rgba(126, 32, 37, 0.12);
+    --border-medium: 1px solid rgba(126, 32, 37, 0.18);
+    --border-gold: 1px solid rgba(165, 42, 42, 0.28);
 }
 
 html {
     scroll-behavior: smooth;
+    color-scheme: dark;
 }
 
 body {
@@ -128,6 +352,39 @@ body {
     color: var(--foreground);
     line-height: 1.6;
     letter-spacing: 0.01em;
+}
+
+/* -------------------------------------------------------------------------
+   Theme switch transition.
+   Only applied for ~360ms while the palette changes, so normal hover and
+   scroll animation are untouched. Media elements are excluded so product
+   photographs and logos never animate or shift.
+   ---------------------------------------------------------------------- */
+
+html.theme-animating,
+html.theme-animating *,
+html.theme-animating *::before,
+html.theme-animating *::after {
+    transition-property: background-color, border-color, color, fill, stroke,
+        box-shadow !important;
+    transition-duration: 300ms !important;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition-delay: 0s !important;
+}
+
+html.theme-animating img,
+html.theme-animating video,
+html.theme-animating canvas {
+    transition-property: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.theme-animating,
+    html.theme-animating *,
+    html.theme-animating *::before,
+    html.theme-animating *::after {
+        transition: none !important;
+    }
 }
 
 #root {
@@ -171,12 +428,12 @@ body {
 /* Selection Styling */
 ::selection {
     background: var(--accent);
-    color: var(--foreground);
+    color: var(--on-accent);
 }
 
 ::-moz-selection {
     background: var(--accent);
-    color: var(--foreground);
+    color: var(--on-accent);
 }
 
 /* Global Mobile Optimizations */

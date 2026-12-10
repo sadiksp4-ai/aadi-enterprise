@@ -20,10 +20,7 @@ function App() {
   return (
     <Router>
       <Seo />
-      <div
-        className="App min-h-screen bg-[#080808] text-white"
-        style={{ backgroundColor: '#080808', color: '#ffffff' }}
-      >
+      <div className="App min-h-screen bg-background text-foreground">
         {/* Library-wide reduced-motion support: framer-motion disables
             transform/layout animations for prefers-reduced-motion users. */}
         <MotionConfig reducedMotion="user">

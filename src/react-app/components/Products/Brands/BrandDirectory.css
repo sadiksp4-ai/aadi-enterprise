@@ -56,8 +56,8 @@
 }
 
 .bd-catalogue-card:hover {
-  border-color: rgba(12, 153, 144, 0.55);
-  background: #101011;
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: var(--surface-hover-2);
 }
 
 .bd-catalogue-media {
@@ -164,13 +164,13 @@
 }
 
 .bd-filter:hover {
-  border-color: rgba(12, 153, 144, 0.45);
+  border-color: rgba(var(--accent-rgb), 0.45);
   color: var(--foreground);
 }
 
 .bd-filter[aria-pressed="true"] {
   border-color: var(--accent);
-  background: rgba(8, 127, 120, 0.14);
+  background: rgba(var(--accent-deep-rgb), 0.14);
   color: var(--foreground);
 }
 
@@ -224,8 +224,8 @@
 }
 
 .bd-card:hover {
-  border-color: rgba(12, 153, 144, 0.5);
-  background: #101011;
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: var(--surface-hover-2);
 }
 
 .bd-card-logo {

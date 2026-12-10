@@ -10,6 +10,15 @@
   --cv-accent: #0c9990;
   --cv-accent-dark: #087f78;
   --cv-accent-bright: #2dd4bf;
+  --cv-bar-bg: rgba(8, 8, 8, 0.96);
+  --cv-overlay: rgba(18, 18, 20, 0.85);
+  --cv-overlay-solid: rgba(18, 18, 20, 0.97);
+  --cv-badge: rgba(8, 8, 8, 0.85);
+  --cv-hover-line: rgba(45, 212, 191, 0.45);
+  --cv-hover-line-strong: rgba(45, 212, 191, 0.5);
+  --cv-ring: rgba(12, 153, 144, 0.35);
+  --cv-focus-ring: rgba(12, 153, 144, 0.18);
+  --cv-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
 
   position: relative;
   display: flex;
@@ -20,6 +29,29 @@
   color: var(--cv-text);
   overflow: hidden;
   box-sizing: border-box;
+}
+
+/* Light theme: warm paper chrome around the (unfiltered) catalogue pages. */
+html[data-theme="light"] .cv-root {
+  --cv-bg: #EDE2CE;
+  --cv-panel: #F8F1E6;
+  --cv-panel-2: #EFE4D0;
+  --cv-line: rgba(126, 32, 37, 0.14);
+  --cv-text: #492D2A;
+  --cv-soft: #5B4038;
+  --cv-muted: #795F56;
+  --cv-accent: #A52A2A;
+  --cv-accent-dark: #7E2025;
+  --cv-accent-bright: #8E2424;
+  --cv-bar-bg: rgba(245, 235, 221, 0.96);
+  --cv-overlay: rgba(248, 241, 230, 0.9);
+  --cv-overlay-solid: rgba(248, 241, 230, 0.97);
+  --cv-badge: rgba(248, 241, 230, 0.9);
+  --cv-hover-line: rgba(165, 42, 42, 0.45);
+  --cv-hover-line-strong: rgba(165, 42, 42, 0.5);
+  --cv-ring: rgba(165, 42, 42, 0.3);
+  --cv-focus-ring: rgba(165, 42, 42, 0.16);
+  --cv-shadow: 0 18px 40px rgba(94, 58, 45, 0.18);
 }
 
 /* App.css hides every direct <section> child of <main> until a scroll-reveal
@@ -57,7 +89,7 @@
   gap: 0.6rem 1rem;
   padding: 0.7rem max(1.25rem, calc((100vw - var(--content-max, 1200px)) / 2 + 1.25rem));
   border-bottom: 1px solid var(--cv-line);
-  background: rgba(8, 8, 8, 0.96);
+  background: var(--cv-bar-bg);
   backdrop-filter: blur(8px);
   position: relative;
   z-index: 20;
@@ -91,7 +123,7 @@
 
 .cv-back:hover {
   color: var(--cv-accent-bright);
-  border-color: rgba(45, 212, 191, 0.4);
+  border-color: var(--cv-hover-line);
 }
 
 .cv-crumbs {
@@ -160,7 +192,7 @@
 .cv-search-input::placeholder,
 .cv-jump-input::placeholder,
 .cv-field textarea::placeholder {
-  color: #71717a;
+  color: var(--cv-muted);
 }
 
 .cv-search-input:focus,
@@ -170,7 +202,7 @@
 .cv-field textarea:focus {
   outline: none;
   border-color: var(--cv-accent);
-  box-shadow: 0 0 0 3px rgba(12, 153, 144, 0.18);
+  box-shadow: 0 0 0 3px var(--cv-focus-ring);
 }
 
 .cv-search-input::-webkit-search-cancel-button {
@@ -193,7 +225,7 @@
   border: 1px solid var(--cv-line);
   border-radius: 12px;
   background: var(--cv-panel);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--cv-shadow);
   z-index: 30;
 }
 
@@ -312,7 +344,7 @@
 
 .cv-zoom-btn.is-active {
   background: var(--cv-accent);
-  color: #080808;
+  color: var(--on-accent-strong);
 }
 
 .cv-icon-btn {
@@ -333,7 +365,7 @@
 .cv-icon-btn:hover,
 .cv-icon-btn.is-active {
   color: var(--cv-accent-bright);
-  border-color: rgba(45, 212, 191, 0.45);
+  border-color: var(--cv-hover-line);
 }
 
 .cv-enquire {
@@ -345,7 +377,7 @@
   border: 0;
   border-radius: 8px;
   background: var(--cv-accent);
-  color: #080808;
+  color: var(--on-accent-strong);
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
@@ -354,7 +386,7 @@
 
 .cv-enquire:hover,
 .cv-enquire.is-active {
-  background: #0b8f87;
+  background: var(--accent-pressed);
 }
 
 .cv-stage {
@@ -450,7 +482,7 @@
   height: 44px;
   border: 1px solid var(--cv-line);
   border-radius: 999px;
-  background: rgba(18, 18, 20, 0.85);
+  background: var(--cv-overlay);
   color: var(--cv-text);
   cursor: pointer;
   z-index: 10;
@@ -459,7 +491,7 @@
 
 .cv-nav:hover:not(:disabled) {
   color: var(--cv-accent-bright);
-  border-color: rgba(45, 212, 191, 0.45);
+  border-color: var(--cv-hover-line);
 }
 
 .cv-nav:disabled {
@@ -485,8 +517,8 @@
   flex-direction: column;
   border: 1px solid var(--cv-line);
   border-radius: 12px;
-  background: rgba(18, 18, 20, 0.97);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  background: var(--cv-overlay-solid);
+  box-shadow: var(--cv-shadow);
   z-index: 15;
 }
 
@@ -540,19 +572,19 @@
   bottom: 0.3rem;
   padding: 0.05rem 0.35rem;
   border-radius: 4px;
-  background: rgba(8, 8, 8, 0.85);
+  background: var(--cv-badge);
   color: var(--cv-text);
   font-size: 0.7rem;
   font-weight: 600;
 }
 
 .cv-thumb:hover {
-  border-color: rgba(45, 212, 191, 0.5);
+  border-color: var(--cv-hover-line-strong);
 }
 
 .cv-thumb.is-active {
   border-color: var(--cv-accent);
-  box-shadow: 0 0 0 2px rgba(12, 153, 144, 0.35);
+  box-shadow: 0 0 0 2px var(--cv-ring);
 }
 
 .cv-inquiry {
@@ -568,7 +600,7 @@
   border: 1px solid var(--cv-line);
   border-radius: 12px;
   background: var(--cv-panel);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--cv-shadow);
   z-index: 16;
 }
 
@@ -631,11 +663,11 @@
 .cv-wa-primary {
   border: 0;
   background: var(--cv-accent);
-  color: #080808;
+  color: var(--on-accent-strong);
 }
 
 .cv-wa-primary:hover {
-  background: #0b8f87;
+  background: var(--accent-pressed);
 }
 
 .cv-inquiry-actions {
@@ -652,7 +684,7 @@
 
 .cv-wa-secondary:hover {
   color: var(--cv-accent-bright);
-  border-color: rgba(45, 212, 191, 0.45);
+  border-color: var(--cv-hover-line);
 }
 
 @media (max-width: 1100px) {

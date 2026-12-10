@@ -117,7 +117,7 @@ const partnerBrands = [
   { name: 'Zafferano', logo: 'assets/brands/zafferano-wordmark.png' },
   { name: 'Salva', logo: 'assets/brands/salva.png' },
   { name: 'Kärcher', logo: 'assets/brands/karcher.png' },
-  { name: 'Steelite', logo: 'assets/brands/steelite.png' },
+  { name: 'Shapes', logo: 'shapes.png' },
   { name: 'Paşabahçe', logo: 'assets/brands/pasabahce.png' },
   { name: 'Artevo', logo: 'new/brand_partners/Artevo_New.png' },
   { name: 'Dolphy', logo: 'assets/brands/dolphy.png' },
@@ -179,14 +179,10 @@ function HomePage() {
   }, [prefersReducedMotion]);
 
   return (
-    <div
-      className="hx bg-[#080808] text-white"
-      style={{ backgroundColor: '#080808', color: '#ffffff' }}
-    >
+    <div className="hx bg-background text-foreground">
       {/* Cinematic hero */}
       <section
-        className="hx-hero bg-[#080808] text-white"
-        style={{ backgroundColor: '#080808', color: '#ffffff' }}
+        className="hx-hero"
         aria-label="Aadi Enterprises hospitality solutions"
       >
         <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -226,8 +222,7 @@ function HomePage() {
 
       {/* Solution areas */}
       <section
-        className="hx-solutions bg-[#080808] text-white"
-        style={{ backgroundColor: '#080808', color: '#ffffff' }}
+        className="hx-solutions"
         aria-labelledby="hx-solutions-title"
       >
         <div className="hx-solutions-inner">
@@ -245,8 +240,7 @@ function HomePage() {
             {solutionsData.map((solution) => (
               <li
                 key={solution.id}
-                className="hx-solution-card bg-[#121214] text-white border border-white/10"
-                style={{ backgroundColor: '#121214', color: '#ffffff' }}
+                className="hx-solution-card bg-card text-foreground border border-border"
               >
                 {/* EasyUI spotlight: cursor-following border illumination.
                     Visuals stay on the approved .hx-solution-link below —
@@ -335,8 +329,7 @@ function HomePage() {
 
       {/* Featured Zafferano — large image-led split layout */}
       <section
-        className="hx-feature bg-[#080808] text-white"
-        style={{ backgroundColor: '#080808', color: '#ffffff' }}
+        className="hx-feature"
         aria-labelledby="hx-feature-title"
       >
         <div className="hx-feature-inner">
@@ -365,8 +358,7 @@ function HomePage() {
 
       {/* Tramontina interactive catalogue */}
       <section
-        className="hx-feature bg-[#080808] text-white"
-        style={{ backgroundColor: '#080808', color: '#ffffff' }}
+        className="hx-feature"
         aria-labelledby="hx-catalog-title"
       >
         <div className="hx-feature-inner">
@@ -399,8 +391,7 @@ function HomePage() {
 
       {/* Capabilities — editorial layout */}
       <section
-        className="hx-capabilities bg-[#080808] text-white"
-        style={{ backgroundColor: '#080808', color: '#ffffff' }}
+        className="hx-capabilities"
         aria-labelledby="hx-capabilities-title"
       >
         <div className="hx-section-inner">
@@ -418,18 +409,17 @@ function HomePage() {
             {CAPABILITIES.map(({ icon: Icon, title, description }) => (
               <li
                 key={title}
-                className="hx-capability group flex items-start gap-4 p-5 rounded-xl border border-white/10 bg-[#121214] transition-all duration-300 hover:border-teal-500/30 hover:bg-[#1a1a1e]"
-                style={{ backgroundColor: '#121214', color: '#ffffff' }}
+                className="hx-capability group flex items-start gap-4 p-5"
               >
                 <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-teal-500/20 bg-teal-500/10 text-teal-400"
+                  className="hx-capability-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
                   aria-hidden="true"
                 >
                   <Icon {...ICON_PROPS} />
                 </span>
                 <div>
-                  <h3 className="text-base font-medium text-white">{title}</h3>
-                  <p className="text-sm text-zinc-400 mt-1 leading-relaxed">
+                  <h3 className="text-base font-medium text-foreground">{title}</h3>
+                  <p className="text-sm text-[var(--ink-3)] mt-1 leading-relaxed">
                     {description}
                   </p>
                 </div>
@@ -441,22 +431,21 @@ function HomePage() {
 
       {/* Brand partners — unified monochrome tile grid */}
       <section
-        className="hx-brands bg-[#080808] text-white"
-        style={{ backgroundColor: '#080808', color: '#ffffff' }}
+        className="hx-brands"
         aria-labelledby="hx-brands-title"
       >
         <div className="hx-brands-inner">
           <header className="hx-brands-head text-center">
-            <span className="font-mono text-xs uppercase tracking-wider text-teal-400">
+            <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-bright)]">
               CURATED BRAND ECOSYSTEM
             </span>
             <h3
               id="hx-brands-title"
-              className="text-3xl md:text-4xl font-light text-white tracking-tight mt-1"
+              className="text-3xl md:text-4xl font-light text-foreground tracking-tight mt-1"
             >
               Premium Brands We Supply &amp; Support
             </h3>
-            <p className="text-zinc-400 text-sm max-w-2xl mx-auto text-center mt-2 mb-10">
+            <p className="text-[var(--ink-3)] text-sm max-w-2xl mx-auto text-center mt-2 mb-10">
               Supplying industry-benchmark culinary equipment, fine porcelain, glassware,
               and commercial machinery from leading global manufacturers.
             </p>
@@ -478,7 +467,7 @@ function HomePage() {
               {partnerBrands.map((brand) => (
                 <div
                   key={brand.name}
-                  className="group flex items-center justify-center p-4 rounded-xl bg-white shadow-sm border border-white/10 transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-black/60 h-20 sm:h-24"
+                  className="group flex items-center justify-center p-4 rounded-xl bg-[var(--brand-plate)] shadow-sm border border-border transition-all duration-300 hover:scale-[1.03] hover:shadow-lg h-20 sm:h-24"
                 >
                   <img
                     src={getAssetUrl(brand.logo)}
@@ -499,8 +488,7 @@ function HomePage() {
 
       {/* Contact CTA — deep petrol */}
       <section
-        className="hx-cta bg-[#121214] text-white"
-        style={{ backgroundColor: '#121214', color: '#ffffff' }}
+        className="hx-cta"
         aria-labelledby="hx-cta-title"
       >
         <div className="hx-cta-inner">

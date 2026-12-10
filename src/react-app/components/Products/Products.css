@@ -129,7 +129,7 @@
   aspect-ratio: var(--ed-ratio-portrait);
   padding: 0;
   border: 0;
-  background: #f3efe5;
+  background: var(--plate-ivory);
 }
 
 .px-collection-media > img {
@@ -220,7 +220,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: #0c0c0d;
+  background: var(--surface-deep);
   color: var(--ink);
   text-align: left;
   cursor: pointer;
@@ -271,7 +271,7 @@
   flex-shrink: 0;
   border: 1px solid rgba(243, 239, 229, 0.28);
   background: rgba(8, 8, 8, 0.45);
-  color: var(--foreground);
+  color: var(--on-media);
   transition: background-color var(--transition-base),
     border-color var(--transition-base);
 }
@@ -287,7 +287,7 @@
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--on-media);
   text-shadow: 0 1px 16px rgba(0, 0, 0, 0.55);
   overflow-wrap: anywhere;
 }
@@ -301,7 +301,7 @@
   top: 50%;
   right: -1rem;
   transform: translateY(-50%);
-  color: rgba(12, 153, 144, 0.3);
+  color: rgba(var(--accent-rgb), 0.3);
   pointer-events: none;
 }
 
@@ -311,6 +311,27 @@
     rgba(8, 8, 8, 0.05) 0%,
     rgba(8, 8, 8, 0.6) 100%
   );
+}
+
+/* Light theme: the glyph cards are graphic tiles, not photographs, so they
+   stay on the warm surface instead of carrying a dark scrim. */
+html[data-theme="light"] .px-category--type .px-category-shade {
+  background: none;
+}
+
+html[data-theme="light"] .px-category--type .px-category-title {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+html[data-theme="light"] .px-category--type .px-category-arrow {
+  border-color: var(--line-strong);
+  background: var(--surface-hover-2);
+  color: var(--ink);
+}
+
+html[data-theme="light"] .px-category--type .px-category-glyph {
+  color: rgba(var(--accent-rgb), 0.16);
 }
 
 .px-category.is-active {
@@ -477,7 +498,7 @@
 }
 
 .px-tab.is-active .px-tab-badge {
-  border-color: rgba(8, 8, 8, 0.28);
+  border-color: var(--tab-badge-border);
   background: transparent;
   color: var(--background);
 }
@@ -520,7 +541,7 @@
 }
 
 .px-index-item:hover {
-  background: rgba(243, 239, 229, 0.025);
+  background: var(--wash);
 }
 
 .px-index-media {
@@ -528,7 +549,7 @@
   aspect-ratio: var(--ed-ratio-editorial);
   padding: 0;
   border: 0;
-  background: #f3efe5;
+  background: var(--plate-ivory);
 }
 
 .px-index-media > img {
@@ -619,7 +640,7 @@
 
 .px-index-action:hover {
   border-color: var(--accent-hover);
-  background: rgba(12, 153, 144, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
   color: var(--foreground);
 }
 
@@ -670,7 +691,7 @@
   aspect-ratio: var(--ed-ratio-logo);
   padding: 0;
   border: 0;
-  background: #f3efe5;
+  background: var(--plate-ivory);
 }
 
 .px-brand-plate > img {
@@ -724,8 +745,8 @@
   gap: 1rem 2rem;
   margin-top: clamp(2rem, 4vw, 3rem);
   padding: clamp(1.25rem, 2.5vw, 1.75rem);
-  border: 1px solid rgba(12, 153, 144, 0.35);
-  background: #0b1c17;
+  border: 1px solid var(--callout-border);
+  background: var(--callout-surface);
 }
 
 .px-catalog-cta-copy {
@@ -740,14 +761,14 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #2dd4bf;
+  color: var(--callout-eyebrow);
 }
 
 .px-catalog-cta-text {
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.6;
-  color: #d4d4d8;
+  color: var(--callout-text);
 }
 
 .px-catalog-cta-button {
@@ -756,8 +777,8 @@
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.6rem 1.1rem;
-  background: #0c9990;
-  color: #080808;
+  background: var(--accent);
+  color: var(--on-accent-strong);
   font-family: var(--font-secondary);
   font-size: 0.9rem;
   font-weight: 700;
@@ -767,7 +788,7 @@
 
 .px-catalog-cta-button:hover,
 .px-catalog-cta-button:focus-visible {
-  background: #0b8f87;
+  background: var(--accent-pressed);
 }
 
 .px-sheet--motion {

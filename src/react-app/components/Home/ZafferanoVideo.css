@@ -3,7 +3,7 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #080808;
+  background: var(--surface-sunk);
 }
 
 .hx-feature-video-poster,
@@ -24,7 +24,7 @@
 
 .hx-feature-video-el {
   z-index: 1;
-  background: #080808;
+  background: var(--surface-sunk);
   transition: opacity 240ms ease;
 }
 
@@ -40,9 +40,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(243, 239, 229, 0.32);
-  background: rgba(8, 8, 8, 0.72);
-  color: #f3efe5;
+  border: 1px solid var(--line-strong);
+  background: var(--control-bg);
+  color: var(--foreground);
   cursor: pointer;
   backdrop-filter: blur(10px);
   transition: background-color var(--transition-base),
@@ -73,9 +73,9 @@
 
 .hx-feature-video-play:hover,
 .hx-feature-video-pause:hover {
-  border-color: rgba(12, 153, 144, 0.75);
-  background: rgba(12, 153, 144, 0.18);
-  color: #ffffff;
+  border-color: var(--accent-hover);
+  background: rgba(var(--accent-rgb), 0.22);
+  color: var(--foreground);
 }
 
 .hx-feature-video-play:focus-visible,
@@ -91,9 +91,9 @@
   bottom: 1rem;
   margin: 0;
   padding: 0.35rem 0.55rem;
-  border: 1px solid rgba(243, 239, 229, 0.22);
-  background: rgba(8, 8, 8, 0.72);
-  color: #c9d3d0;
+  border: 1px solid var(--line-strong);
+  background: var(--control-bg);
+  color: var(--ink-2);
   font-family: var(--font-secondary);
   font-size: 0.7rem;
   letter-spacing: 0.04em;

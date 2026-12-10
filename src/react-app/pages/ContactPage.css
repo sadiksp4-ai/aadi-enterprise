@@ -104,7 +104,7 @@
   min-height: 118px;
   padding: clamp(1.1rem, 2.4vw, 1.5rem);
   border: 1px solid var(--line);
-  background: #0d0d0e;
+  background: var(--surface-deep);
   color: var(--ink);
   text-align: left;
   cursor: pointer;
@@ -114,8 +114,8 @@
 }
 
 .cx-option:hover {
-  border-color: rgba(12, 153, 144, 0.55);
-  background: #101011;
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: var(--surface-hover-2);
 }
 
 .cx-option-icon {
@@ -123,7 +123,7 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  border: 1px solid rgba(12, 153, 144, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   color: var(--accent-hover);
 }
 
@@ -187,8 +187,8 @@
 .cx-form-card {
   padding: clamp(1.25rem, 2.7vw, 2.15rem);
   border: 1px solid var(--line);
-  background: #0c0c0d;
-  box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.85);
+  background: var(--surface-deep);
+  box-shadow: var(--shadow-lg);
 }
 
 .cx-form {
@@ -244,9 +244,9 @@
   width: 100%;
   min-height: 48px;
   padding: 0.8rem 0.95rem;
-  border: 1px solid #2a2a2e;
+  border: 1px solid var(--line-strong);
   border-radius: 2px;
-  background: #080808;
+  background: var(--surface-sunk);
   color: var(--ink);
   font-family: var(--font-secondary);
   font-size: 0.95rem;
@@ -270,13 +270,13 @@
 .cx-field select:focus,
 .cx-field textarea:focus {
   border-color: var(--accent);
-  background: #0a0a0b;
-  box-shadow: 0 0 0 3px rgba(12, 153, 144, 0.14);
+  background: var(--surface-sunk);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.14);
 }
 
 .cx-field input[aria-invalid="true"],
 .cx-field textarea[aria-invalid="true"] {
-  border-color: #d96b63;
+  border-color: var(--err-border);
 }
 
 .cx-field select {
@@ -290,7 +290,7 @@
 
 .cx-error {
   margin-top: 0.35rem;
-  color: #f2a6a0;
+  color: var(--err-text);
   font-size: 0.78rem;
   line-height: 1.5;
 }
@@ -314,15 +314,15 @@
 }
 
 .cx-status-success {
-  border-color: #0c9990;
-  background: #0b1c17;
-  color: #93d7d1;
+  border-color: var(--ok-border);
+  background: var(--ok-surface);
+  color: var(--ok-text);
 }
 
 .cx-status-error {
-  border-color: #d96b63;
-  background: #1c0b0b;
-  color: #f2a6a0;
+  border-color: var(--err-border);
+  background: var(--err-surface);
+  color: var(--err-text);
 }
 
 /* Pune map --------------------------------------------------------------- */
@@ -350,7 +350,16 @@
   width: 100%;
   height: clamp(21rem, 42vw, 31rem);
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, #0c0c0d 0%, #111113 100%);
+  background: linear-gradient(
+    180deg,
+    var(--surface-deep) 0%,
+    var(--surface-hover-2) 100%
+  );
+}
+
+/* Light theme select caret follows the red accent. */
+html[data-theme="light"] .cx-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23A52A2A' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
 }
 
 .cx-location-info {

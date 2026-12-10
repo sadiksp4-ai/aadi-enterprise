@@ -289,13 +289,13 @@
   background: var(--accent);
   border-color: var(--accent);
   /* Dark text keeps the filled CTA at 5.7:1 against the teal surface. */
-  color: var(--background);
+  color: var(--on-accent-strong);
 }
 
 .px-btn-primary:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
-  box-shadow: 0 12px 30px -18px rgba(12, 153, 144, 0.9);
+  box-shadow: 0 12px 30px -18px rgba(var(--accent-rgb), 0.9);
 }
 
 .px-btn-primary:hover svg {
@@ -311,7 +311,7 @@
 .px-btn-secondary:hover,
 .px-btn-outline:hover {
   border-color: var(--accent-hover);
-  background: rgba(12, 153, 144, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 /* Physical feedback only where hover and full motion are appropriate. */
@@ -362,8 +362,8 @@
   gap: 0.35rem;
   max-width: 100%;
   padding: 0.25rem 0.25rem 0.25rem 0.6rem;
-  border: 1px solid rgba(12, 153, 144, 0.45);
-  background: rgba(12, 153, 144, 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.08);
   font-size: 0.7rem;
   line-height: 1.4;
   color: var(--foreground);
@@ -428,11 +428,11 @@
 
 .px-search:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(8, 127, 120, 0.18);
+  box-shadow: 0 0 0 3px rgba(var(--accent-deep-rgb), 0.18);
 }
 
 .px-search:hover {
-  border-color: rgba(12, 153, 144, 0.4);
+  border-color: rgba(var(--accent-rgb), 0.4);
 }
 
 .px-search-icon {
@@ -534,7 +534,7 @@
   place-items: center;
   padding: clamp(0.75rem, 1.6vw, 1.1rem);
   border: 0;
-  background: #f3efe5;
+  background: var(--plate-ivory);
 }
 
 .px-media--logo > img {
@@ -779,7 +779,7 @@
   padding: 1.25rem;
   border: 1px solid var(--line);
   border-radius: 2px;
-  background: #f3efe5;
+  background: var(--plate-ivory);
   object-fit: contain;
   box-sizing: border-box;
 }

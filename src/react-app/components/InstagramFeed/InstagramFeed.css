@@ -1,5 +1,5 @@
 .hx-instagram {
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--line);
   background: var(--background);
 }
 
@@ -28,15 +28,15 @@
   display: block;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background: #121214;
+  background: var(--card);
   transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .hx-instagram-card:hover,
 .hx-instagram-card:focus-visible {
-  border-color: rgba(20, 184, 166, 0.4);
+  border-color: rgba(var(--accent-bright-rgb), 0.4);
 }
 
 .hx-instagram-card img {
@@ -58,7 +58,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #5eead4;
+  color: var(--accent-bright);
   background: rgba(0, 0, 0, 0);
   opacity: 0;
   transition: background-color 0.3s ease, opacity 0.3s ease;
@@ -88,7 +88,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--foreground);
-  background: rgba(5, 9, 9, 0.72);
+  background: var(--nav-bg);
 }
 
 .hx-instagram-note {
@@ -107,8 +107,13 @@
 .hx-instagram-skeleton {
   aspect-ratio: 1 / 1;
   border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: linear-gradient(100deg, #121214 40%, #1a1a1e 50%, #121214 60%);
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    100deg,
+    var(--card) 40%,
+    var(--surface-hover) 50%,
+    var(--card) 60%
+  );
   background-size: 200% 100%;
   animation: hx-instagram-shimmer 1.4s linear infinite;
 }

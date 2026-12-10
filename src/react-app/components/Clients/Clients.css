@@ -104,7 +104,7 @@
 .clients-filter-btn.active {
   background: var(--accent);
   border-color: transparent;
-  color: var(--ink);
+  color: var(--on-accent);
   font-weight: 700;
 }
 
@@ -198,7 +198,7 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  background: var(--foreground);
+  background: var(--plate-ivory);
   border-radius: 4px;
   padding: 0.5rem;
 }

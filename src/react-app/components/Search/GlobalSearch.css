@@ -1,6 +1,6 @@
 .gs-dialog {
-  background: #0c0c0d;
-  border-color: #2a2a2e;
+  background: var(--surface-deep);
+  border-color: var(--line-strong);
   border-radius: 12px;
 }
 
@@ -19,17 +19,17 @@
   align-items: center;
   gap: 0.75rem;
   padding: 1.05rem 1.15rem;
-  border-bottom: 1px solid #27272a;
+  border-bottom: 1px solid var(--border);
   transition: border-color 180ms ease;
 }
 
 .gs-input-row:focus-within {
-  border-color: rgba(12, 153, 144, 0.65);
+  border-color: rgba(var(--accent-rgb), 0.65);
 }
 
 .gs-input-icon {
   flex-shrink: 0;
-  color: #96a6a2;
+  color: var(--ink-3);
 }
 
 .gs-input {
@@ -38,14 +38,14 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: #f3efe5;
+  color: var(--foreground);
   font-family: var(--font-secondary);
   font-size: 1rem;
   line-height: 1.4;
 }
 
 .gs-input::placeholder {
-  color: #96a6a2;
+  color: var(--ink-3);
 }
 
 .gs-clear {
@@ -57,22 +57,22 @@
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: #96a6a2;
+  color: var(--ink-3);
   cursor: pointer;
   transition: color 160ms ease, background-color 160ms ease;
 }
 
 .gs-clear:hover {
-  color: #f3efe5;
-  background: #1a1a1c;
+  color: var(--foreground);
+  background: var(--surface-hover);
 }
 
 .gs-shortcut {
   flex-shrink: 0;
   padding: 0.2rem 0.45rem;
-  border: 1px solid #2a2a2e;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
-  color: #96a6a2;
+  color: var(--ink-3);
   font-family: var(--font-secondary);
   font-size: 0.66rem;
   font-weight: 600;
@@ -99,13 +99,13 @@
   font-size: 1.55rem;
   font-weight: 600;
   line-height: 1.2;
-  color: #f3efe5;
+  color: var(--foreground);
 }
 
 .gs-empty-text {
   margin: 0.45rem 0 1.1rem;
   font-size: 0.84rem;
-  color: #96a6a2;
+  color: var(--ink-3);
 }
 
 .gs-suggestions {
@@ -118,10 +118,10 @@
 .gs-suggestion {
   min-height: 36px;
   padding: 0.35rem 0.8rem;
-  border: 1px solid #2a2a2e;
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: transparent;
-  color: #c9d3d0;
+  color: var(--ink-2);
   font-family: var(--font-secondary);
   font-size: 0.76rem;
   font-weight: 500;
@@ -131,9 +131,9 @@
 }
 
 .gs-suggestion:hover {
-  border-color: rgba(12, 153, 144, 0.6);
-  background: rgba(12, 153, 144, 0.08);
-  color: #f3efe5;
+  border-color: rgba(var(--accent-rgb), 0.6);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--foreground);
 }
 
 .gs-group {
@@ -148,7 +148,7 @@
   letter-spacing: 0.15em;
   line-height: 1.4;
   text-transform: uppercase;
-  color: #96a6a2;
+  color: var(--ink-3);
 }
 
 .gs-item {
@@ -168,13 +168,13 @@
 }
 
 .gs-item.is-active {
-  border-left-color: #0c9990;
-  background: rgba(12, 153, 144, 0.1);
+  border-left-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
 }
 
 .gs-item-title {
   overflow: hidden;
-  color: #f3efe5;
+  color: var(--foreground);
   font-family: var(--font-secondary);
   font-size: 0.94rem;
   font-weight: 500;
@@ -185,7 +185,7 @@
 
 .gs-item-context {
   overflow: hidden;
-  color: #96a6a2;
+  color: var(--ink-3);
   font-family: var(--font-secondary);
   font-size: 0.7rem;
   line-height: 1.35;
@@ -198,8 +198,8 @@
   align-items: center;
   gap: 0.9rem;
   padding: 0.65rem 1rem;
-  border-top: 1px solid #27272a;
-  color: #96a6a2;
+  border-top: 1px solid var(--border);
+  color: var(--ink-3);
   font-family: var(--font-secondary);
   font-size: 0.68rem;
 }
@@ -213,7 +213,7 @@
 
 .gs-footer kbd {
   padding: 0.1rem 0.3rem;
-  border: 1px solid #2a2a2e;
+  border: 1px solid var(--line-strong);
   border-radius: 3px;
   font-size: 0.62rem;
 }
@@ -227,20 +227,20 @@
   border: 0;
   border-radius: 3px;
   background: transparent;
-  color: #96a6a2;
+  color: var(--ink-3);
   font: inherit;
   cursor: pointer;
   transition: color 160ms ease, background-color 160ms ease;
 }
 
 .gs-footer-close:hover {
-  color: #f3efe5;
-  background: #1a1a1c;
+  color: var(--foreground);
+  background: var(--surface-hover);
 }
 
 .gs-live {
   margin-left: auto;
-  color: #c9d3d0;
+  color: var(--ink-2);
 }
 
 @media (max-width: 520px) {

@@ -70,13 +70,13 @@
 }
 
 .fp-filter:hover {
-  border-color: rgba(12, 153, 144, 0.45);
+  border-color: rgba(var(--accent-rgb), 0.45);
   color: var(--foreground);
 }
 
 .fp-filter[aria-pressed="true"] {
   border-color: var(--accent);
-  background: rgba(8, 127, 120, 0.14);
+  background: rgba(var(--accent-deep-rgb), 0.14);
   color: var(--foreground);
 }
 
@@ -127,8 +127,8 @@
 }
 
 .fp-card:hover {
-  border-color: rgba(12, 153, 144, 0.5);
-  background: #101011;
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: var(--surface-hover-2);
 }
 
 .fp-card-media {
@@ -138,7 +138,7 @@
   aspect-ratio: 1 / 1;
   padding: 0.75rem;
   border-bottom: 1px solid var(--line);
-  background: #fff;
+  background: var(--brand-plate);
 }
 
 .fp-card-media img {
@@ -212,7 +212,7 @@
 }
 
 .fp-card-action:hover {
-  background: rgba(12, 153, 144, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent-hover);
 }
 
@@ -265,7 +265,7 @@
   margin: 0;
   padding: 0.75rem;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--brand-plate);
 }
 
 .fp-sheet-media img {

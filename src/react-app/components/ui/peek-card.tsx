@@ -147,7 +147,7 @@ export const PeekCard: React.FC<PeekCardProps> = ({
             }}
             transition={motionTransitions.springSnappy}
             className={cn(
-              'absolute left-1/2 -translate-x-1/2 z-50 w-72 sm:w-80 rounded-xl border border-border bg-surface-raised p-4 text-left shadow-[0_16px_40px_rgba(0,0,0,0.6)] cursor-default',
+              'absolute left-1/2 -translate-x-1/2 z-50 w-72 sm:w-80 rounded-xl border border-border bg-surface-raised p-4 text-left shadow-[var(--popover-shadow)] cursor-default',
               calculatedPlacement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'
             )}
             onClick={(e) => e.stopPropagation()}
@@ -156,20 +156,20 @@ export const PeekCard: React.FC<PeekCardProps> = ({
               renderContent()
             ) : isLoading ? (
               <div className="space-y-2.5 animate-pulse">
-                <div className="h-4 bg-[#141414] rounded w-2/3" />
-                <div className="h-10 bg-[#141414] rounded" />
-                <div className="h-4 bg-[#141414] rounded w-1/2" />
+                <div className="h-4 bg-[var(--card-raised)] rounded w-2/3" />
+                <div className="h-10 bg-[var(--card-raised)] rounded" />
+                <div className="h-4 bg-[var(--card-raised)] rounded w-1/2" />
               </div>
             ) : (
               <div className="space-y-3 text-xs">
                 {/* Header */}
-                <div className="flex items-start justify-between gap-2 border-b border-[#1F1F1F] pb-2.5">
+                <div className="flex items-start justify-between gap-2 border-b border-[var(--card-line)] pb-2.5">
                   <div>
-                    <p className="font-semibold text-sm text-[#FAFAFA]">{data.title}</p>
-                    {data.subtitle && <p className="text-[11px] text-[#6B6B6B]">{data.subtitle}</p>}
+                    <p className="font-semibold text-sm text-[var(--card-bright)]">{data.title}</p>
+                    {data.subtitle && <p className="text-[11px] text-[var(--card-muted)]">{data.subtitle}</p>}
                   </div>
                   {data.amount && (
-                    <span className="font-mono text-sm font-semibold text-[#FAFAFA] bg-[#141414] px-2 py-0.5 rounded border border-[#1F1F1F]">
+                    <span className="font-mono text-sm font-semibold text-[var(--card-bright)] bg-[var(--card-raised)] px-2 py-0.5 rounded border border-[var(--card-line)]">
                       {data.amount}
                     </span>
                   )}
@@ -177,21 +177,21 @@ export const PeekCard: React.FC<PeekCardProps> = ({
 
                 {/* Customer / Actor Profile */}
                 {data.customer && (
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-[#141414] border border-[#1F1F1F]">
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-[var(--card-raised)] border border-[var(--card-line)]">
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-6 h-6 rounded-full bg-[#0E0E0E] border border-[#1F1F1F] flex items-center justify-center text-[10px] text-[#FAFAFA]">
+                      <div className="w-6 h-6 rounded-full bg-[var(--card-soft)] border border-[var(--card-line)] flex items-center justify-center text-[10px] text-[var(--card-bright)]">
                         {data.customer.name.slice(0, 2).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[11px] font-medium text-[#FAFAFA] truncate">{data.customer.name}</p>
-                        <p className="text-[10px] text-[#6B6B6B] truncate">{data.customer.email}</p>
+                        <p className="text-[11px] font-medium text-[var(--card-bright)] truncate">{data.customer.name}</p>
+                        <p className="text-[10px] text-[var(--card-muted)] truncate">{data.customer.email}</p>
                       </div>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => handleCopyEmail(data.customer?.email)}
-                      className="p-1 rounded text-[#525252] hover:text-white hover:bg-[#0E0E0E] transition-colors cursor-pointer"
+                      className="p-1 rounded text-[var(--card-faint)] hover:text-[var(--card-bright)] hover:bg-[var(--card-soft)] transition-colors cursor-pointer"
                       title="Copy customer email"
                     >
                       {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
@@ -203,9 +203,9 @@ export const PeekCard: React.FC<PeekCardProps> = ({
                 {data.metadata && (
                   <div className="space-y-1.5 text-[11px]">
                     {data.metadata.map((item, idx) => (
-                      <div key={idx} className="flex justify-between text-[#A1A1A1]">
+                      <div key={idx} className="flex justify-between text-[var(--card-dim)]">
                         <span>{item.label}</span>
-                        <span className="font-mono text-[#FAFAFA]">{item.value}</span>
+                        <span className="font-mono text-[var(--card-bright)]">{item.value}</span>
                       </div>
                     ))}
                   </div>
@@ -213,7 +213,7 @@ export const PeekCard: React.FC<PeekCardProps> = ({
 
                 {/* Footer Timestamp */}
                 {data.timestamp && (
-                  <div className="pt-2 border-t border-[#1F1F1F] flex justify-between items-center text-[10px] text-[#6B6B6B] font-mono">
+                  <div className="pt-2 border-t border-[var(--card-line)] flex justify-between items-center text-[10px] text-[var(--card-muted)] font-mono">
                     <span>{data.timestamp}</span>
                     <span className="text-emerald-400 flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />

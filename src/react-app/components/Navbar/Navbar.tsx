@@ -7,6 +7,7 @@ import { EnquiryDrawer } from "../EnquiryDrawer";
 import GlobalSearch from "../Search/GlobalSearch";
 import { MorphingButton } from "../ui/morphing-button";
 import { DirectionalTooltip } from "../ui/directional-tooltip";
+import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
 
 const NAV_LINKS = [
   { to: "/about", label: "About" },
@@ -81,10 +82,8 @@ const Navbar: React.FC = () => {
 
   return (
     <nav
-      className={`navbar fixed top-0 left-0 z-[1000] flex w-full items-center justify-between border-b border-white/10 bg-[#080808]/90 text-white backdrop-blur-md transition-all duration-300 ${
-        isScrolled
-          ? "bg-[#080808]/95 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
-          : "py-4"
+      className={`navbar fixed top-0 left-0 z-[1000] flex w-full items-center justify-between border-b backdrop-blur-md transition-all duration-300 ${
+        isScrolled ? "navbar--scrolled py-3" : "py-4"
       }`}
     >
       <Link to="/" className="navbar-logo-link" onClick={closeMenu} aria-label="Aadi Enterprises — home">
@@ -97,7 +96,7 @@ const Navbar: React.FC = () => {
           decoding="async"
         />
         <span className="navbar-logo-text">
-          <span className="navbar-logo-name text-white">Aadi Enterprises</span>
+          <span className="navbar-logo-name">Aadi Enterprises</span>
           <span className="navbar-logo-tag">Hospitality Solutions</span>
         </span>
       </Link>
@@ -107,9 +106,7 @@ const Navbar: React.FC = () => {
             key={to}
             to={to}
             onClick={closeMenu}
-            className={`text-zinc-300 hover:text-teal-400 font-medium transition-colors ${
-              location.pathname === to ? "active text-white" : ""
-            }`}
+            className={`navbar-link font-medium ${location.pathname === to ? "active" : ""}`}
             aria-current={location.pathname === to ? "page" : undefined}
           >
             {label}
@@ -125,6 +122,12 @@ const Navbar: React.FC = () => {
           <Search size={18} aria-hidden="true" />
           <span className="navbar-search-label">Search</span>
         </button>
+        <div className="navbar-theme">
+          <span className="navbar-theme-label" aria-hidden="true">
+            Appearance
+          </span>
+          <ThemeToggle />
+        </div>
         <MorphingButton
           idleText="Request a Quote"
           variant="primary"

@@ -13,7 +13,7 @@ function NotFoundPage() {
   const whatsappUrl = getWhatsAppUrl(getGeneralEnquiryMessage());
 
   return (
-    <section className="nf" aria-label="Page not found">
+    <section className="nf visible" aria-label="Page not found">
       <div className="nf-inner">
         <p className="nf-eyebrow">404</p>
         <h1 className="nf-title">Page not found</h1>
