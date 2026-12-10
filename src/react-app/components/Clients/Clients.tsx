@@ -1,4 +1,17 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  AnimatePresence,
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "framer-motion";
+import { ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
 import "./Clients.css";
 import { getAssetUrl } from "../../utils";
 
@@ -19,7 +32,7 @@ interface ClientCategory {
 }
 
 /**
- * Clients V2 — organized by business type, mirroring the Partners page
+ * Clients — organised by business type, mirroring the Partners page
  * information architecture (filter bar + category sections + cards).
  *
  * Sourcing rules applied (per audit, no facts invented):
@@ -251,63 +264,619 @@ const filters = [
   ...clientCategories.map(({ id, filterLabel }) => ({ id, label: filterLabel })),
 ];
 
+/**
+ * The solution groups each sector buys, drawn from the footer's own taxonomy
+ * (`/products?group=…`). Editorial mapping for the owner to confirm; it adds
+ * no claim the site does not already make about what Aadi Enterprises supplies.
+ */
+const sectorSolutions: Record<string, { label: string; group: string }[]> = {
+  hotels: [
+    { label: "Professional Kitchen", group: "kitchen" },
+    { label: "Housekeeping & Hygiene", group: "hk" },
+    { label: "Guest Experience", group: "guest" },
+  ],
+  "food-beverage-manufacturing": [
+    { label: "Refrigeration & Cold Chain", group: "cold" },
+    { label: "Food & Beverage", group: "fnb" },
+  ],
+  restaurants: [
+    { label: "Professional Kitchen", group: "kitchen" },
+    { label: "Food & Beverage", group: "fnb" },
+  ],
+  healthcare: [
+    { label: "Housekeeping & Hygiene", group: "hk" },
+    { label: "Laundry", group: "laundry" },
+  ],
+  corporate: [
+    { label: "Food & Beverage", group: "fnb" },
+    { label: "Housekeeping & Hygiene", group: "hk" },
+  ],
+  institutions: [
+    { label: "Professional Kitchen", group: "kitchen" },
+    { label: "Housekeeping & Hygiene", group: "hk" },
+  ],
+  wellness: [
+    { label: "Laundry", group: "laundry" },
+    { label: "Guest Experience", group: "guest" },
+  ],
+  other: [
+    { label: "Professional Kitchen", group: "kitchen" },
+    { label: "Refrigeration & Cold Chain", group: "cold" },
+  ],
+};
+
+/** The twelve brand groups that lead the page. Paths taken from the data above. */
+const flagshipPaths = [
+  "new/clients/accor.png",
+  "clients/Marriott.png",
+  "clients/Hyatt.png",
+  "clients/Hilton Hotel.png",
+  "clients/Grand Hyatt.png",
+  "new/clients/ritz.png",
+  "clients/Westin Hotel.png",
+  "clients/LeMeridien.png",
+  "clients/W Hotels.png",
+  "clients/Conrad Hotel.png",
+  "new/clients/sheraton.png",
+  "new/clients/intercontentinal.png",
+];
+
+const hotelsCategory = clientCategories[0];
+const flagshipClients = flagshipPaths
+  .map((path) => hotelsCategory.clients.find((client) => `${client.folder}/${client.file}` === path))
+  .filter((client): client is ClientEntry => Boolean(client));
+
+const totalClients = clientCategories.reduce((sum, category) => sum + category.clients.length, 0);
+
+const metrics = [
+  { value: "200+", label: "active clients across India" },
+  { value: totalClients, label: "clients featured here" },
+  { value: hotelsCategory.clients.length, label: "hotel and resort partners" },
+  { value: clientCategories.length, label: "sectors" },
+];
+
+/** Cards shown before a long sector offers its drawer. */
+const FEATURED_COUNT = 8;
+
+/** Marquee wrap helper (Framer Motion's own example). */
+const wrap = (min: number, max: number, value: number) => {
+  const range = max - min;
+  return ((((value - min) % range) + range) % range) + min;
+};
+
+interface ClientMarkProps {
+  client: ClientEntry;
+  eager?: boolean;
+}
+
+const ClientMark: React.FC<ClientMarkProps> = ({ client, eager = false }) => (
+  <li className="cz-mark">
+    <img
+      src={getAssetUrl(`${client.folder}/${client.file}`)}
+      alt={`${client.name} logo`}
+      className="cz-mark-img"
+      width={168}
+      height={80}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  </li>
+);
+
+interface LogoRowProps {
+  clients: ClientEntry[];
+  direction: 1 | -1;
+  paused: boolean;
+  /** First row carries the page's first image, so it is not lazy. */
+  eager?: boolean;
+  label: string;
+}
+const LogoRow: React.FC<LogoRowProps> = ({ clients, direction, paused, eager = false, label }) => {
+  const reduce = useReducedMotion();
+  const baseX = useMotionValue(0);
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothedVelocity = useSpring(scrollVelocity, { damping: 42, stiffness: 320, mass: 0.6 });
+  const scrollBoost = useTransform(smoothedVelocity, (velocity) =>
+    Math.min(Math.abs(velocity) / 850, 3.2)
+  );
+  const pausedRef = useRef(paused);
+  const visibleRef = useRef(true);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
+
+  const rowRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = rowRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = entry.isIntersecting;
+      },
+      { rootMargin: "120px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useAnimationFrame((_time, delta) => {
+    if (reduce || pausedRef.current || !visibleRef.current) return;
+    const step = Math.min(delta, 48) / 1000;
+    baseX.set(baseX.get() + direction * 2.6 * step * (1 + scrollBoost.get()));
+  });
+
+  const x = useTransform(baseX, (value) => `${wrap(-50, -25, value)}%`);
+
+  return (
+    <div className="cz-marquee" ref={rowRef} aria-label={label} role="group">
+      <motion.div className="cz-marquee-track" style={{ x }}>
+        {[0, 1, 2, 3].map((copy) => (
+          <ul className="cz-marquee-set" key={copy} aria-hidden={copy > 0 ? "true" : undefined}>
+            {clients.map((client) => (
+              <ClientMark key={`${copy}-${client.folder}/${client.file}`} client={client} eager={eager && copy === 0} />
+            ))}
+          </ul>
+        ))}
+      </motion.div>
+    </div>
+  );
+};
+
+interface ClientCardProps {
+  client: ClientEntry;
+  index: number;
+  sector: string;
+  /** The sector sub-label only earns its line where no section head names it. */
+  showSector?: boolean;
+  hidden?: boolean;
+}
+
+const ClientCard: React.FC<ClientCardProps> = ({
+  client,
+  index,
+  sector,
+  showSector = false,
+  hidden = false,
+}) => (
+  <li
+    className="cz-card"
+    hidden={hidden}
+    style={{ "--cz-i": Math.min(index, 9) } as React.CSSProperties}
+  >
+    <span className="cz-card-badge">{client.descriptor ?? sector}</span>
+    <span className="cz-card-stage">
+      <img
+        src={getAssetUrl(`${client.folder}/${client.file}`)}
+        alt={`${client.name} logo`}
+        className="cz-card-logo"
+        width={140}
+        height={48}
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+    <span className="cz-card-rule" aria-hidden="true" />
+    <span className="cz-card-text">
+      <span className="cz-card-name">{client.name}</span>
+      {showSector && <span className="cz-card-tag">{sector}</span>}
+    </span>
+    <ArrowUpRight className="cz-card-arrow" size={15} aria-hidden="true" />
+  </li>
+);
+
 const Clients: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>("all");
+  const [query, setQuery] = useState("");
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [userPaused, setUserPaused] = useState(false);
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const marqueePaused = userPaused || hoverPaused;
+
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const searchResults = useMemo(() => {
+    if (!normalizedQuery) return [];
+    const pool =
+      activeFilter === "all"
+        ? clientCategories
+        : clientCategories.filter((category) => category.id === activeFilter);
+    return pool.flatMap((category) =>
+      category.clients
+        .filter((client) =>
+          `${client.name} ${client.descriptor ?? ""} ${category.title} ${category.filterLabel}`
+            .toLowerCase()
+            .includes(normalizedQuery)
+        )
+        .map((client) => ({ client, category }))
+    );
+  }, [normalizedQuery, activeFilter]);
 
   const visibleCategories =
     activeFilter === "all"
       ? clientCategories
       : clientCategories.filter((category) => category.id === activeFilter);
 
-  return (
-    <section className="clients-page-section">
-      <div className="clients-header">
-        <p className="clients-eyebrow">Clients</p>
-        <h1 className="section-title">Our Valued Clients</h1>
-        <p className="section-subtitle">Trusted by industry leaders in hospitality and beyond.</p>
-        <div className="section-divider"></div>
-      </div>
+  const searching = normalizedQuery.length > 0;
+  const resultCount = searching
+    ? searchResults.length
+    : visibleCategories.reduce((sum, category) => sum + category.clients.length, 0);
 
-      <div className="clients-filter-bar" role="group" aria-label="Filter clients by category">
-        {filters.map((filter) => (
-          <button
-            key={filter.id}
-            type="button"
-            className={`clients-filter-btn${activeFilter === filter.id ? " active" : ""}`}
-            aria-pressed={activeFilter === filter.id}
-            onClick={() => setActiveFilter(filter.id)}
-          >
-            {filter.label}
-          </button>
-        ))}
-      </div>
+  useEffect(() => {
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "/" && document.activeElement?.tagName !== "INPUT") {
+        event.preventDefault();
+        searchRef.current?.focus({ preventScroll: true });
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
 
-      {visibleCategories.map((category) => (
-        <div key={category.id} className="clients-category">
-          <h3 className="clients-category-title">{category.title}</h3>
-          <p className="clients-category-descriptor">{category.descriptor}</p>
-          <div className="clients-grid-container">
-            {category.clients.map((client) => (
-              <div key={`${client.folder}/${client.file}`} className="client-card">
-                <div className="client-logo-area">
-                  <img
-                    src={getAssetUrl(`${client.folder}/${client.file}`)}
-                    alt={`${client.name} logo`}
-                    className="client-logo-img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <p className="client-name">{client.name}</p>
-                {client.descriptor && (
-                  <p className="client-descriptor">{client.descriptor}</p>
-                )}
-              </div>
+  // Keep the ledger's sticky offset clear of the dock at every width.
+  useEffect(() => {
+    const dock = dockRef.current;
+    const page = rootRef.current;
+    if (!dock || !page || typeof ResizeObserver === "undefined") return;
+    const apply = () => {
+      const dockTop = parseFloat(getComputedStyle(dock).top) || 80;
+      page.style.setProperty("--cz-dock-offset", `${dockTop + dock.offsetHeight + 16}px`);
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(dock);
+    window.addEventListener("resize", apply);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", apply);
+    };
+  }, []);
+
+  // Scroll reveal. The hidden start state lives behind .js, so the page
+  // is fully visible with scripting off or reduced motion requested.
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    document.documentElement.classList.add("js");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.04 }
+    );
+
+    node.querySelectorAll<HTMLElement>("[data-cz-reveal]").forEach((element) => {
+      // Anything already in view, or scrolled past, shows at once: a filter
+      // change deep in the page must never leave an invisible ledger behind.
+      if (element.getBoundingClientRect().top < window.innerHeight) {
+        element.classList.add("is-in");
+      }
+      observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, [activeFilter, searching]);
+
+  const toggleExpanded = (categoryId: string) => {
+    setExpanded((current) => ({ ...current, [categoryId]: !current[categoryId] }));
+  };
+
+  const metricsMarkup = (
+    <figure className="cz-figure">
+      <table className="cz-metrics">
+        <caption className="cz-sr-only">Clients on file, by measure</caption>
+        <tbody>
+          <tr>
+            {metrics.map((metric) => (
+              <td className="cz-metric" key={metric.label}>
+                <span className="cz-metric-value">{metric.value}</span>
+                <span className="cz-metric-label">{metric.label}</span>
+              </td>
             ))}
+          </tr>
+        </tbody>
+      </table>
+      <figcaption className="cz-figure-note">
+        Featuring 113+ key partners from our 200+ client network across hospitality &amp; allied
+        industries.
+      </figcaption>
+    </figure>
+  );
+
+  const firstRow = flagshipClients.slice(0, 6);
+  const secondRow = flagshipClients.slice(6, 12);
+
+  return (
+    <div className="cz-page" ref={rootRef}>
+      <header className="cz-hero">
+        <div className="cz-shell">
+          <nav className="cz-crumb" aria-label="Breadcrumb">
+            <Link to="/partners">Partnerships</Link>
+            <span className="cz-crumb-sep" aria-hidden="true">
+              /
+            </span>
+            <span aria-current="page">Clients</span>
+          </nav>
+
+          <div className="cz-hero-grid">
+            <h1 className="cz-title">Our Valued Clients</h1>
+            <p className="cz-lede">
+              Trusted by industry leaders in hospitality and beyond.
+            </p>
+          </div>
+
+          {metricsMarkup}
+        </div>
+      </header>
+
+      <section className="cz-band" aria-label="Hotel and resort groups we serve">
+        <div className="cz-shell cz-band-head">
+          <p className="cz-band-title">Hotel and resort groups we serve</p>
+          <button
+            type="button"
+            className="cz-pause"
+            onClick={() => setUserPaused((current) => !current)}
+            aria-pressed={userPaused}
+          >
+            {userPaused ? "Play" : "Pause"}
+          </button>
+        </div>
+
+        <div
+          className={`cz-band-rows${marqueePaused ? " is-paused" : ""}`}
+          onPointerEnter={() => setHoverPaused(true)}
+          onPointerLeave={() => setHoverPaused(false)}
+          onFocus={() => setHoverPaused(true)}
+          onBlur={() => setHoverPaused(false)}
+        >
+          <LogoRow
+            clients={firstRow}
+            direction={1}
+            paused={marqueePaused}
+            eager
+            label="Hotel and resort groups, first row"
+          />
+          <LogoRow
+            clients={secondRow}
+            direction={-1}
+            paused={marqueePaused}
+            label="Hotel and resort groups, second row"
+          />
+        </div>
+      </section>
+
+      <div className="cz-dock-wrap">
+        <div className="cz-shell">
+          <div className="cz-dock" ref={dockRef}>
+            <div className="cz-search" role="search">
+              <Search className="cz-search-icon" size={17} aria-hidden="true" />
+              <input
+                ref={searchRef}
+                type="search"
+                className="cz-search-input"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search clients"
+                aria-label="Search clients and sectors"
+                autoComplete="off"
+                spellCheck={false}
+              />
+              {query && (
+                <button
+                  type="button"
+                  className="cz-search-clear"
+                  onClick={() => {
+                    setQuery("");
+                    searchRef.current?.focus({ preventScroll: true });
+                  }}
+                  aria-label="Clear the search"
+                >
+                  <X size={15} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            <div className="cz-chips" role="group" aria-label="Filter clients by category">
+              {filters.map((filter) => (
+                <button
+                  key={filter.id}
+                  type="button"
+                  className={`cz-chip${activeFilter === filter.id ? " is-active" : ""}`}
+                  aria-pressed={activeFilter === filter.id}
+                  onClick={() => setActiveFilter(filter.id)}
+                >
+                  {activeFilter === filter.id && (
+                    <motion.span
+                      className="cz-chip-bg"
+                      layoutId="cz-active-chip"
+                      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 34 }}
+                    />
+                  )}
+                  <span className="cz-chip-label">{filter.label}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-      ))}
-    </section>
+      </div>
+
+      <div className="cz-results">
+        <div className="cz-shell">
+          <p className="cz-status" role="status" aria-live="polite">
+            {searching
+              ? `${resultCount} ${resultCount === 1 ? "match" : "matches"} for "${query.trim()}"`
+              : activeFilter !== "all"
+                ? `${resultCount} ${resultCount === 1 ? "partner" : "partners"} in this sector`
+                : ""}
+          </p>
+
+          <AnimatePresence initial={false}>
+            {searching ? (
+              <motion.section
+                key="search"
+                className="cz-sector cz-sector--search"
+                aria-label="Search results"
+                data-cz-reveal
+                initial={reduce ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={reduce ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {searchResults.length === 0 ? (
+                  <div className="cz-empty">
+                    <p className="cz-empty-title">Nothing matches that yet.</p>
+                    <p className="cz-empty-body">
+                      Try a hotel group, a city, or one of the sector names above.
+                    </p>
+                  </div>
+                ) : (
+                  <ul className="cz-cards cz-cards--flat">
+                    {searchResults.map(({ client, category }, index) => (
+                      <ClientCard
+                        key={`${category.id}-${client.folder}/${client.file}`}
+                        client={client}
+                        index={index}
+                        sector={category.filterLabel}
+                        showSector
+                      />
+                    ))}
+                  </ul>
+                )}
+              </motion.section>
+            ) : (
+              <motion.div
+                key={activeFilter}
+                initial={reduce ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {visibleCategories.map((category, categoryIndex) => {
+                  const total = category.clients.length;
+                  const isOpen = Boolean(expanded[category.id]);
+                  const collapsible = total > FEATURED_COUNT;
+                  const shown = collapsible && !isOpen ? FEATURED_COUNT : total;
+                  const solutions = sectorSolutions[category.id] ?? [];
+
+                  return (
+                    <section
+                      key={category.id}
+                      id={`sector-${category.id}`}
+                      className={`cz-sector${categoryIndex % 3 === 1 ? " cz-sector--wide" : ""}`}
+                      aria-labelledby={`sector-${category.id}-title`}
+                      data-count={total}
+                      data-cz-reveal
+                    >
+                      <div className="cz-sector-grid">
+                        <aside className="cz-sector-aside">
+                          <div className="cz-sector-card">
+                            <h2 className="cz-sector-title" id={`sector-${category.id}-title`}>
+                              {category.title}
+                            </h2>
+                            <p className="cz-sector-desc">{category.descriptor}</p>
+
+                            <div className="cz-sector-count">
+                              <span className="cz-sector-number">{total}</span>
+                              <span className="cz-sector-unit">
+                                {total === 1 ? "partner" : "partners"}
+                              </span>
+                            </div>
+
+                            {collapsible && (
+                              <div
+                                className="cz-meter"
+                                role="progressbar"
+                                aria-label={`${shown} of ${total} partners shown`}
+                                aria-valuemin={0}
+                                aria-valuemax={total}
+                                aria-valuenow={shown}
+                              >
+                                <span
+                                  className="cz-meter-track"
+                                  aria-hidden="true"
+                                >
+                                  <span
+                                    className="cz-meter-fill"
+                                    style={{ transform: `scaleX(${shown / total})` }}
+                                  />
+                                </span>
+                                <span className="cz-meter-label">
+                                  {shown} of {total} shown
+                                </span>
+                              </div>
+                            )}
+                            {solutions.length > 0 && (
+                              <div className="cz-sector-solutions">
+                                <p className="cz-sector-solutions-label">Solutions here</p>
+                                <ul className="cz-sector-solutions-list">
+                                  {solutions.map((solution) => (
+                                    <li key={solution.group}>
+                                      <Link to={`/products?group=${solution.group}`}>
+                                        {solution.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </div>
+                        </aside>
+
+                        <div className="cz-sector-body">
+                          <ul className="cz-cards">
+                            {category.clients.map((client, index) => (
+                              <ClientCard
+                                key={`${client.folder}/${client.file}`}
+                                client={client}
+                                index={index}
+                                sector={category.filterLabel}
+                                hidden={index >= shown}
+                              />
+                            ))}
+                          </ul>
+
+                          {collapsible && (
+                            <button
+                              type="button"
+                              className="cz-more"
+                              onClick={() => toggleExpanded(category.id)}
+                              aria-expanded={isOpen}
+                              aria-controls={`sector-${category.id}`}
+                            >
+                              <span>{isOpen ? "Show fewer" : `View all ${total} partners`}</span>
+                              <motion.span
+                                className="cz-more-chevron"
+                                aria-hidden="true"
+                                animate={{ rotate: isOpen ? 180 : 0 }}
+                                transition={reduce ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                              >
+                                <ChevronDown size={16} />
+                              </motion.span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </section>
+                  );
+                })}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+    </div>
   );
 };
 

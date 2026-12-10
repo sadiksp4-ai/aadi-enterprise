@@ -354,6 +354,12 @@ body {
     letter-spacing: 0.01em;
 }
 
+/* `clip` keeps position: sticky working where `hidden` silently breaks it. */
+html,
+body {
+    overflow-x: clip;
+}
+
 /* -------------------------------------------------------------------------
    Theme switch transition.
    Only applied for ~360ms while the palette changes, so normal hover and
@@ -445,8 +451,7 @@ html.theme-animating canvas {
 
     /* Prevent horizontal scroll */
     html, body {
-        overflow-x: hidden;
-        max-width: 100vw;
+        overflow-x: clip;
     }
 
     /* Better touch targets */
