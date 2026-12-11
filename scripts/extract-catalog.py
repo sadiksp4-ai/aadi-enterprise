@@ -18,6 +18,9 @@ Usage:
         --title "Some Catalogue" \
         --subtitle "Season 2026"
 
+    # Tune output size (defaults: cap width 1960px, WebP quality 75)
+    python scripts/extract-catalog.py --slug some-catalogue --max-width 1920 --quality 76
+
     # Rebuild index.json only (keeps existing page images)
     python scripts/extract-catalog.py --slug tramontina --reuse-images
 
@@ -36,7 +39,10 @@ from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DPI = 150
-WEBP_QUALITY = 82
+# Widescreen slides are rendered above this width so they stay crisp at 2x zoom,
+# then capped here to keep each WebP page small enough for fast page turns.
+MAX_PAGE_WIDTH = 1960
+WEBP_QUALITY = 75
 
 # Catalogue defaults. Adding a catalogue is one entry here, then:
 #   python scripts/extract-catalog.py --slug <slug>
@@ -50,6 +56,18 @@ CONFIGS = {
         "pdf": "../gitignore/Aadi Enterprises Facility & Workplace Solution.pdf.pdf",
         "title": "Aadi Enterprises — Corporate Facility & Workplace Solutions",
         "subtitle": "From Entrance to Employee Experience – One Partner",
+    },
+    "executive-business-deck-2026": {
+        "pdf": "../gitignore/Aadi Executive Business Deck 26.pdf",
+        "title": "Aadi Enterprises — Executive Business Deck 2026",
+        "subtitle": "Hospitality Solutions. Thoughtfully Delivered.",
+    },
+    "hospitality-product-catalogue-2026": {
+        "pdf": "../gitignore/Aadi Enterprises Product Catalogue Dec 26.pdf",
+        "title": "Aadi Enterprises — Complete Hospitality Solutions",
+        "subtitle": "Your Single Sourcing Partner for Hotels, Restaurants, Cafés, Banquets & Resorts",
+        # Dense product grids: render at 120 DPI so the seven pages total under 1 MB.
+        "dpi": 120,
     },
 }
 
@@ -71,7 +89,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--slug", help="Output folder name under public/catalogs/")
     parser.add_argument("--title", help="Catalogue title stored in index.json")
     parser.add_argument("--subtitle", default="", help="Catalogue subtitle stored in index.json")
-    parser.add_argument("--dpi", type=int, default=DPI, help=f"Render DPI (default: {DPI})")
+    parser.add_argument(
+        "--dpi",
+        type=int,
+        default=None,
+        help=f"Render DPI (default: catalogue config, else {DPI})",
+    )
+    parser.add_argument(
+        "--max-width",
+        type=int,
+        default=MAX_PAGE_WIDTH,
+        help=f"Downscale pages wider than this many pixels (default: {MAX_PAGE_WIDTH})",
+    )
+    parser.add_argument(
+        "--quality",
+        type=int,
+        default=WEBP_QUALITY,
+        help=f"WebP quality, 0-100 (default: {WEBP_QUALITY})",
+    )
     parser.add_argument(
         "--reuse-images",
         action="store_true",
@@ -111,6 +146,8 @@ def extract_catalog(
     title: str,
     subtitle: str,
     dpi: int,
+    max_width: int,
+    quality: int,
     reuse_images: bool,
 ) -> None:
     pdf_path = resolve_pdf(pdf_arg)
@@ -140,17 +177,19 @@ def extract_catalog(
             name = f"page-{number:03d}.webp"
             image_path = pages_dir / name
 
-            rect = page.rect
-            width = round(rect.width * scale)
-            height = round(rect.height * scale)
-            orientation = "landscape" if rect.width > rect.height else "portrait"
-            orientations.add(orientation)
-
-            if not (reuse_images and image_path.exists()):
+            if reuse_images and image_path.exists():
+                with Image.open(image_path) as existing:
+                    width, height = existing.size
+            else:
                 pix = page.get_pixmap(matrix=matrix, alpha=False)
-                width, height = pix.width, pix.height
                 img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-                img.save(image_path, "WEBP", quality=WEBP_QUALITY, method=6)
+                if img.width > max_width:
+                    capped_height = round(img.height * max_width / img.width)
+                    img = img.resize((max_width, capped_height), Image.LANCZOS)
+                width, height = img.size
+                img.save(image_path, "WEBP", quality=quality, method=6)
+            orientation = "landscape" if width > height else "portrait"
+            orientations.add(orientation)
 
             text = page.get_text("text")
             clean_text = re.sub(r"[ \t]+", " ", text).strip()
@@ -195,18 +234,17 @@ def extract_catalog(
 
 def resolve_config(args: argparse.Namespace) -> list[dict]:
     """Expand CLI arguments into one job per catalogue."""
+    def job_for(slug: str, config: dict) -> dict:
+        return {
+            "pdf_arg": (None if args.all else args.pdf) or config["pdf"],
+            "slug": slug,
+            "title": args.title or config.get("title") or slug_to_title(slug),
+            "subtitle": args.subtitle or config.get("subtitle", ""),
+            "dpi": args.dpi or config.get("dpi") or DPI,
+        }
+
     if args.all:
-        jobs = []
-        for slug, config in CONFIGS.items():
-            jobs.append(
-                {
-                    "pdf_arg": config["pdf"],
-                    "slug": slug,
-                    "title": config.get("title") or slug_to_title(slug),
-                    "subtitle": config.get("subtitle", ""),
-                }
-            )
-        return jobs
+        return [job_for(slug, config) for slug, config in CONFIGS.items()]
 
     if args.pdf:
         if not args.slug:
@@ -217,6 +255,7 @@ def resolve_config(args: argparse.Namespace) -> list[dict]:
                 "slug": args.slug,
                 "title": args.title or slug_to_title(args.slug),
                 "subtitle": args.subtitle,
+                "dpi": args.dpi or DPI,
             }
         ]
 
@@ -225,26 +264,12 @@ def resolve_config(args: argparse.Namespace) -> list[dict]:
         if config is None:
             known = ", ".join(CONFIGS)
             raise SystemExit(f"Unknown catalogue slug '{args.slug}'. Known: {known}")
-        return [
-            {
-                "pdf_arg": args.pdf or config["pdf"],
-                "slug": args.slug,
-                "title": args.title or config.get("title") or slug_to_title(args.slug),
-                "subtitle": args.subtitle or config.get("subtitle", ""),
-            }
-        ]
+        return [job_for(args.slug, config)]
 
     # No arguments: render the first configured catalogue (Tramontina), keeping
     # the original single-catalogue behaviour.
     slug, config = next(iter(CONFIGS.items()))
-    return [
-        {
-            "pdf_arg": config["pdf"],
-            "slug": slug,
-            "title": config.get("title") or slug_to_title(slug),
-            "subtitle": config.get("subtitle", ""),
-        }
-    ]
+    return [job_for(slug, config)]
 
 
 def main() -> None:
@@ -256,7 +281,9 @@ def main() -> None:
             slug=job["slug"],
             title=job["title"],
             subtitle=job["subtitle"],
-            dpi=args.dpi,
+            dpi=job["dpi"],
+            max_width=args.max_width,
+            quality=args.quality,
             reuse_images=args.reuse_images,
         )
 

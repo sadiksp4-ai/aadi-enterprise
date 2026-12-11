@@ -425,6 +425,79 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Executive Business Deck interactive catalogue */}
+      <section
+        className="hx-feature"
+        aria-labelledby="hx-executive-catalog-title"
+      >
+        <div className="hx-feature-inner">
+          <div className="hx-feature-media hx-feature-media--wide">
+            <img
+              src={getAssetUrl('/catalogs/executive-business-deck-2026/pages/page-001.webp')}
+              alt="Cover of the Aadi Enterprises Executive Business Deck 2026"
+              width={1960}
+              height={1103}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="hx-feature-copy">
+            <p className="hx-eyebrow">Executive Business Deck · 2026</p>
+            <h2 id="hx-executive-catalog-title" className="hx-feature-title">
+              Executive Business Deck 2026
+            </h2>
+            <p className="hx-feature-text">
+              Six slides that tell the Aadi story — hospitality solutions across tableware,
+              buffet, housekeeping and commercial laundry, backed by the brands we represent.
+            </p>
+            <MagneticCTA
+              type="button"
+              onClick={() => navigate('/catalog/executive-business-deck-2026')}
+            >
+              View Interactive Deck
+              <ArrowRight size={20} aria-hidden="true" />
+            </MagneticCTA>
+          </div>
+        </div>
+      </section>
+
+      {/* Complete Hospitality Solutions interactive catalogue */}
+      <section
+        className="hx-feature hx-feature--reverse"
+        aria-labelledby="hx-hospitality-catalog-title"
+      >
+        <div className="hx-feature-inner">
+          <div className="hx-feature-media hx-feature-media--wide">
+            <img
+              src={getAssetUrl('/catalogs/hospitality-product-catalogue-2026/pages/page-001.webp')}
+              alt="Cover of the Aadi Enterprises Complete Hospitality Solutions catalogue"
+              width={1755}
+              height={1241}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="hx-feature-copy">
+            <p className="hx-eyebrow">Complete Hospitality Solutions · 7 pages</p>
+            <h2 id="hx-hospitality-catalog-title" className="hx-feature-title">
+              Complete Hospitality Solutions
+            </h2>
+            <p className="hx-feature-text">
+              Your single sourcing partner for hotels, restaurants, cafés, banquets and resorts —
+              accommodation, front office, housekeeping, F&amp;B, professional kitchens and
+              laundry.
+            </p>
+            <MagneticCTA
+              type="button"
+              onClick={() => navigate('/catalog/hospitality-product-catalogue-2026')}
+            >
+              View Interactive Catalogue
+              <ArrowRight size={20} aria-hidden="true" />
+            </MagneticCTA>
+          </div>
+        </div>
+      </section>
+
       {/* Capabilities — editorial layout */}
       <section
         className="hx-capabilities"
