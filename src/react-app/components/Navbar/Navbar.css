@@ -222,21 +222,24 @@
 @media (max-width: 1080px) and (min-width: 875px) {
     .navbar-links a,
     .navbar-link {
-        margin-left: 0.75rem;
+        margin-left: 0.55rem;
+        font-size: 0.86rem;
     }
 
     .navbar-links a.navbar-cta {
-        margin-left: 0.75rem;
-        padding: 0.68rem 0.8rem;
-        font-size: 0.78rem;
+        margin-left: 0.55rem;
+        padding: 0.65rem 0.72rem;
+        font-size: 0.76rem;
     }
 
     .navbar-links button.navbar-cta {
-        margin-left: 0.75rem;
+        margin-left: 0.55rem;
+        padding: 0.65rem 0.72rem;
+        font-size: 0.76rem;
     }
 
     .navbar-search-trigger {
-        margin-left: 0.45rem;
+        margin-left: 0.2rem;
     }
 
     .navbar-theme {

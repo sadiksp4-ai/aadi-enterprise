@@ -12,6 +12,7 @@ import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
 const NAV_LINKS = [
   { to: "/about", label: "About" },
   { to: "/products", label: "Products" },
+  { to: "/catalogs", label: "Catalogues" },
   { to: "/clients", label: "Clients" },
   { to: "/partners", label: "Partners" },
   { to: "/contact", label: "Contact" },
@@ -101,17 +102,22 @@ const Navbar: React.FC = () => {
         </span>
       </Link>
       <div className={`navbar-links${isMenuOpen ? " active" : ""}`} id="primary-navigation">
-        {NAV_LINKS.map(({ to, label }) => (
-          <Link
-            key={to}
-            to={to}
-            onClick={closeMenu}
-            className={`navbar-link font-medium ${location.pathname === to ? "active" : ""}`}
-            aria-current={location.pathname === to ? "page" : undefined}
-          >
-            {label}
-          </Link>
-        ))}
+        {NAV_LINKS.map(({ to, label }) => {
+          const isActive =
+            location.pathname === to ||
+            (to === "/catalogs" && location.pathname.startsWith("/catalog/"));
+          return (
+            <Link
+              key={to}
+              to={to}
+              onClick={closeMenu}
+              className={`navbar-link font-medium ${isActive ? "active" : ""}`}
+              aria-current={isActive ? "page" : undefined}
+            >
+              {label}
+            </Link>
+          );
+        })}
         <button
           type="button"
           className="navbar-search-trigger"

@@ -42,6 +42,11 @@ const ROUTE_META: Record<string, PageMeta> = {
       "Learn about Aadi Enterprises, a hospitality solutions company providing professional kitchen, F&B, housekeeping, laundry, cold chain and guest experience solutions across India.",
   },
   "/products": PRODUCTS_META,
+  "/catalogs": {
+    title: "Interactive Catalogues | Aadi Enterprises",
+    description:
+      "Browse Aadi Enterprises' interactive catalogues page by page — hospitality tableware, corporate facility, workplace and kitchen solutions. Search by product code and enquire on WhatsApp.",
+  },
   "/products/brands": {
     title: "Brand Directory | Hospitality Equipment Brands | Aadi Enterprises",
     description:

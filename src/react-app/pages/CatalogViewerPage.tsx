@@ -18,15 +18,17 @@ import WhatsAppIcon from "../components/WhatsAppIcon";
 import { getWhatsAppUrl } from "../utils/whatsapp";
 import { useIsMobileViewport } from "../lib/use-media-query";
 import {
-  CATALOG_INDEX_URL,
-  CATALOG_TITLE,
+  catalogIndexUrl,
   catalogPagePath,
+  catalogPageRatio,
   catalogPageUrl,
   clampPage,
+  isLandscapeCatalog,
   searchCatalog,
   spreadLeftPage,
-} from "../lib/tramontina-catalog";
-import type { CatalogIndex } from "../lib/tramontina-catalog";
+} from "../lib/catalog";
+import type { CatalogIndex } from "../lib/catalog";
+import { getCatalog } from "../data/catalogs";
 import "./CatalogViewerPage.css";
 
 type ZoomLevel = 1 | 1.5 | 2;
@@ -42,7 +44,12 @@ function parsePageParam(value: string | null | undefined): number | null {
 }
 
 export default function CatalogViewerPage() {
-  const { pageNumber } = useParams();
+  const { slug: slugParam, pageNumber } = useParams<{
+    slug: string;
+    pageNumber?: string;
+  }>();
+  const slug = slugParam ?? "";
+  const meta = getCatalog(slug);
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const isMobile = useIsMobileViewport();
@@ -74,6 +81,11 @@ export default function CatalogViewerPage() {
 
   const pages = catalog?.pages;
   const total = catalog?.totalPages ?? 0;
+  const catalogTitle = meta?.title ?? catalog?.title ?? "Interactive Catalogue";
+  const shortTitle = meta?.shortTitle ?? catalogTitle;
+  const isLandscape = isLandscapeCatalog(catalog);
+  /** Landscape slides and mobile portrait catalogues show one page at a time. */
+  const singlePage = isMobile || isLandscape;
 
   const commitPage = useCallback((page: number) => {
     currentRef.current = page;
@@ -81,13 +93,36 @@ export default function CatalogViewerPage() {
   }, []);
 
   const pageFromIndex = useCallback(
-    (index: number) => (isMobile ? index + 1 : spreadLeftPage(index)),
-    [isMobile],
+    (index: number) => (singlePage ? index + 1 : spreadLeftPage(index)),
+    [singlePage],
   );
 
+  // Reset the surface when the route slug changes.
   useEffect(() => {
+    setCatalog(null);
+    setLoadFailed(false);
+    setPageRatio(DEFAULT_PAGE_RATIO);
+    setThumbsOpen(false);
+    setInquiryOpen(false);
+    setQuery("");
+    setSearchOpen(false);
+    setZoom(1);
+    setInquirySku("");
+    setInquiryNote("");
+    const initial = requestedPage ?? 1;
+    currentRef.current = initial;
+    setCurrent(initial);
+    // requestedPage is intentionally read only for the new slug's initial page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug]);
+
+  useEffect(() => {
+    if (!meta) {
+      setLoadFailed(true);
+      return;
+    }
     let cancelled = false;
-    fetch(CATALOG_INDEX_URL)
+    fetch(catalogIndexUrl(slug))
       .then((response) => {
         if (!response.ok) throw new Error(`Catalogue index HTTP ${response.status}`);
         return response.json() as Promise<CatalogIndex>;
@@ -101,16 +136,21 @@ export default function CatalogViewerPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [slug, meta]);
 
   useEffect(() => {
+    const fromIndex = catalogPageRatio(catalog);
+    if (fromIndex) {
+      setPageRatio(fromIndex);
+      return;
+    }
     if (!pages?.length) return;
     const probe = new Image();
     probe.onload = () => {
       if (probe.naturalWidth > 0) setPageRatio(probe.naturalHeight / probe.naturalWidth);
     };
     probe.src = pages[0].image;
-  }, [pages]);
+  }, [catalog, pages]);
 
   useEffect(() => {
     const el = stageRef.current;
@@ -132,7 +172,7 @@ export default function CatalogViewerPage() {
   const layout = useMemo(() => {
     const availableWidth = Math.max(stageSize.width - 32, 0);
     const availableHeight = Math.max(stageSize.height - 24, 0);
-    const basePageWidth = isMobile
+    const basePageWidth = singlePage
       ? Math.min(availableWidth, availableHeight / pageRatio)
       : Math.min(availableWidth / 2, availableHeight / pageRatio);
     const pageWidth = Math.floor(basePageWidth * zoom);
@@ -140,13 +180,18 @@ export default function CatalogViewerPage() {
     return {
       pageWidth,
       pageHeight,
-      bookWidth: isMobile ? pageWidth : pageWidth * 2,
+      bookWidth: singlePage ? pageWidth : pageWidth * 2,
     };
-  }, [stageSize, isMobile, pageRatio, zoom]);
+  }, [stageSize, singlePage, pageRatio, zoom]);
 
   const ready =
     !!pages?.length && stageSize.width > 0 && stageSize.height > 0 && layout.pageWidth > 0;
 
+  // Both orientations use the page-flip engine. Landscape catalogue slides run
+  // in portrait (single-page) mode by sizing the book to one page, so each wide
+  // 16:9 slide gets the same curl, corner fold and shadow as a Tramontina page.
+  // Portrait catalogues keep two-page spreads on desktop and single pages on
+  // mobile.
   useEffect(() => {
     const host = bookHostRef.current;
     if (!ready || !host || !pages) return;
@@ -162,7 +207,7 @@ export default function CatalogViewerPage() {
       node.className = "cv-page";
       const img = document.createElement("img");
       img.src = entry.image;
-      img.alt = `${CATALOG_TITLE}, page ${entry.page}`;
+      img.alt = `${catalogTitle}, page ${entry.page}`;
       img.loading = "lazy";
       img.decoding = "async";
       img.draggable = false;
@@ -174,7 +219,7 @@ export default function CatalogViewerPage() {
       width: layout.pageWidth,
       height: layout.pageHeight,
       size: "fixed",
-      showCover: true,
+      showCover: !isLandscape,
       usePortrait: true,
       autoSize: false,
       startPage: Math.max(0, currentRef.current - 1),
@@ -202,16 +247,24 @@ export default function CatalogViewerPage() {
       flipRef.current = null;
       book.remove();
     };
-  }, [ready, pages, layout, pageFromIndex, commitPage]);
+  }, [ready, isLandscape, pages, layout, pageFromIndex, commitPage, catalogTitle]);
 
   const goToPage = useCallback(
     (requested: number) => {
       if (!total) return;
       const page = clampPage(requested, total);
-      flipRef.current?.turnToPage(page - 1);
-      commitPage(isMobile ? page : spreadLeftPage(page - 1));
+      const flip = flipRef.current;
+      if (!flip) {
+        commitPage(singlePage ? page : spreadLeftPage(page - 1));
+        return;
+      }
+      const targetIndex = singlePage ? page - 1 : spreadLeftPage(page - 1) - 1;
+      if (flip.getCurrentPageIndex() === targetIndex) return;
+      // flip() animates to the requested spread; the 'flip' event commits the
+      // final page and syncs the URL once the animation finishes.
+      flip.flip(targetIndex);
     },
-    [total, isMobile, commitPage],
+    [total, singlePage, commitPage],
   );
 
   useEffect(() => {
@@ -223,13 +276,13 @@ export default function CatalogViewerPage() {
   }, [requestedPage, total]);
 
   useEffect(() => {
-    if (!total) return;
+    if (!total || !slug) return;
     const expected = requestedPage ?? 1;
     if (current !== expected) {
-      navigate(catalogPagePath(current), { replace: true });
+      navigate(catalogPagePath(slug, current), { replace: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [current, total]);
+  }, [current, total, slug]);
 
   useEffect(() => {
     if (!current) return;
@@ -240,7 +293,12 @@ export default function CatalogViewerPage() {
     });
   }, [current, pages]);
 
-  const rightPage = !isMobile && current > 1 && current + 1 <= total ? current + 1 : null;
+  useEffect(() => {
+    // A SKU chosen on one page must not follow the reader to the next page.
+    setInquirySku("");
+  }, [current]);
+
+  const rightPage = !singlePage && current > 1 && current + 1 <= total ? current + 1 : null;
   const spreadPages = rightPage ? [current, rightPage] : [current];
   const spreadSkus = useMemo(() => {
     if (!pages) return [];
@@ -251,11 +309,18 @@ export default function CatalogViewerPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pages, current, rightPage]);
 
-  const pageUrl = catalogPageUrl(current);
+  const pageEntry = pages?.[current - 1];
+  const pageLabel = pageEntry?.label?.trim() || "";
   const indicator = rightPage ? `${current}–${rightPage}` : `${current}`;
-  const seoTitle = `${CATALOG_TITLE} – Page ${indicator} | Aadi Enterprises`;
+  const pageReference = pageLabel
+    ? `${catalogTitle} — ${pageLabel} (page ${indicator})`
+    : `${catalogTitle} — page ${indicator}`;
+
+  const pageUrl = catalogPageUrl(slug, current);
+  const seoTitle = `${catalogTitle} – Page ${indicator} | Aadi Enterprises`;
   const seoDescription = [
-    `Browse page ${indicator} of the ${CATALOG_TITLE} for professional cookware, knives and kitchen utensils.`,
+    `Browse page ${indicator} of the ${catalogTitle}.`,
+    pageLabel ? `${pageLabel}.` : null,
     spreadSkus.length ? `Product codes: ${spreadSkus.slice(0, 6).join(", ")}.` : null,
     "Search by SKU and enquire on WhatsApp.",
   ]
@@ -263,20 +328,22 @@ export default function CatalogViewerPage() {
     .join(" ");
 
   const flipNext = useCallback(() => {
+    if (current >= total) return;
     if (flipRef.current) {
       flipRef.current.flipNext("top");
     } else {
-      goToPage(isMobile ? current + 1 : current === 1 ? 2 : current + 2);
+      goToPage(current + 1);
     }
-  }, [current, goToPage, isMobile]);
+  }, [current, total, goToPage]);
 
   const flipPrev = useCallback(() => {
+    if (current <= 1) return;
     if (flipRef.current) {
       flipRef.current.flipPrev("top");
     } else {
-      goToPage(isMobile ? current - 1 : current <= 2 ? 1 : current - 2);
+      goToPage(current - 1);
     }
-  }, [current, goToPage, isMobile]);
+  }, [current, goToPage]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -339,20 +406,24 @@ export default function CatalogViewerPage() {
   };
 
   const shareWhatsAppUrl = getWhatsAppUrl(
-    `Tramontina Hospitality Catalogue, page ${indicator}: ${pageUrl}`,
+    `${catalogTitle}, page ${indicator}: ${pageUrl}`,
   );
 
   const enquiryMessage = [
-    `Hello Aadi Enterprises! I'm looking at the ${CATALOG_TITLE}, page ${indicator}.`,
+    `Hello Aadi Enterprises! I'm looking at ${pageReference}.`,
     `Link: ${pageUrl}`,
-    inquirySku === "other"
-      ? "SKU: not listed on this page (see note)"
-      : inquirySku
-        ? `SKU: ${inquirySku}`
-        : null,
-    `Quantity: ${inquiryQty || "1"}`,
+    spreadSkus.length
+      ? inquirySku === "other"
+        ? "SKU: not listed on this page (see note)"
+        : inquirySku
+          ? `SKU: ${inquirySku}`
+          : null
+      : "No product code on this page — please advise on this solution.",
+    spreadSkus.length ? `Quantity: ${inquiryQty || "1"}` : null,
     inquiryNote.trim() ? `Note: ${inquiryNote.trim()}` : null,
-    "Please share pricing and availability.",
+    spreadSkus.length
+      ? "Please share pricing and availability."
+      : "Please share details and availability for this solution.",
   ]
     .filter(Boolean)
     .join("\n");
@@ -398,13 +469,44 @@ export default function CatalogViewerPage() {
   const bookWrapWidth = Math.max(stageSize.width, layout.bookWidth);
   const bookWrapHeight = Math.max(stageSize.height, layout.pageHeight);
 
+  if (!meta) {
+    return (
+      <section className="cv-root cv-root--missing" aria-label="Catalogue not found">
+        <div className="cv-missing">
+          <p className="cv-missing-kicker">Catalogue not found</p>
+          <h1 className="cv-missing-title">This catalogue is not published yet.</h1>
+          <p className="cv-missing-text">
+            Browse the interactive catalogues that are currently available, or ask us for a
+            copy on WhatsApp.
+          </p>
+          <div className="cv-missing-actions">
+            <Link to="/catalogs" className="cv-wa-primary">
+              Browse catalogues
+            </Link>
+            <a
+              className="cv-wa-secondary"
+              href={getWhatsAppUrl("Hello Aadi Enterprises! I'm looking for a catalogue.")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon size={16} />
+              Ask on WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       ref={rootRef}
-      className={`cv-root${isFullscreen ? " is-fullscreen" : ""}${zoom > 1 ? " is-zoomed" : ""}`}
-      aria-label={CATALOG_TITLE}
+      className={`cv-root${isFullscreen ? " is-fullscreen" : ""}${zoom > 1 ? " is-zoomed" : ""}${
+        isLandscape ? " cv-slide-mode" : ""
+      }`}
+      aria-label={catalogTitle}
     >
-      <Seo title={seoTitle} description={seoDescription} canonicalPath={catalogPagePath(current)} />
+      <Seo title={seoTitle} description={seoDescription} canonicalPath={catalogPagePath(slug, current)} />
       <header className="cv-bar">
         <div className="cv-bar-group cv-bar-brand">
           <Link to="/" className="cv-back">
@@ -412,11 +514,11 @@ export default function CatalogViewerPage() {
             Back to website
           </Link>
           <nav className="cv-crumbs" aria-label="Breadcrumb">
-            <Link to="/products">Catalogs</Link>
+            <Link to="/catalogs">Catalogues</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Tramontina</span>
+            <span aria-current="page">{shortTitle}</span>
           </nav>
-          <h1 className="cv-title">{CATALOG_TITLE}</h1>
+          <h1 className="cv-title">{catalogTitle}</h1>
         </div>
 
         <div className="cv-bar-group cv-bar-search">
@@ -471,7 +573,7 @@ export default function CatalogViewerPage() {
                   {result.matchedSkus.length > 0 && (
                     <span className="cv-result-skus">{result.matchedSkus.join(", ")}</span>
                   )}
-                  <span className="cv-result-snippet">{result.snippet}</span>
+                  <span className="cv-result-snippet">{result.label ?? result.snippet}</span>
                 </button>
               ))}
             </div>
@@ -546,7 +648,7 @@ export default function CatalogViewerPage() {
         {loadFailed && (
           <p className="cv-status">
             The catalogue could not be loaded. Please{" "}
-            <a href={getWhatsAppUrl("Hello Aadi Enterprises! I need the Tramontina catalogue.")} target="_blank" rel="noopener noreferrer">
+            <a href={getWhatsAppUrl(`Hello Aadi Enterprises! I need the ${catalogTitle}.`)} target="_blank" rel="noopener noreferrer">
               message us on WhatsApp
             </a>{" "}
             for a copy.
@@ -563,7 +665,11 @@ export default function CatalogViewerPage() {
           >
             <div
               className="cv-book-wrap"
-              style={{ width: bookWrapWidth, height: bookWrapHeight }}
+              style={
+                zoom > 1
+                  ? { width: bookWrapWidth, height: bookWrapHeight }
+                  : undefined
+              }
             >
               <div ref={bookHostRef} className="cv-book-host" />
             </div>
@@ -617,7 +723,14 @@ export default function CatalogViewerPage() {
                     aria-current={active ? "page" : undefined}
                     onClick={() => goToPage(entry.page)}
                   >
-                    <img src={entry.image} alt="" loading="lazy" decoding="async" draggable={false} />
+                    <img
+                      src={entry.image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                      style={{ aspectRatio: `1 / ${pageRatio}` }}
+                    />
                     <span>{entry.page}</span>
                   </button>
                 );
@@ -629,7 +742,9 @@ export default function CatalogViewerPage() {
         {inquiryOpen && catalog && (
           <div className="cv-inquiry" role="dialog" aria-label="Enquire about this page">
             <div className="cv-inquiry-head">
-              <h2>Enquire about page {indicator}</h2>
+              <h2>
+                Enquire about {pageLabel ? `“${pageLabel}”` : `page ${indicator}`}
+              </h2>
               <button
                 type="button"
                 className="cv-icon-btn"
@@ -640,60 +755,84 @@ export default function CatalogViewerPage() {
               </button>
             </div>
 
-            <label className="cv-field">
-              <span>Product SKU</span>
-              <select value={inquirySku} onChange={(event) => setInquirySku(event.target.value)}>
-                <option value="">
-                  {spreadSkus.length ? "Select a SKU on this page" : "No product codes on this page"}
-                </option>
-                {spreadSkus.map((sku) => (
-                  <option key={sku} value={sku}>
-                    {sku}
-                  </option>
-                ))}
-                <option value="other">Not listed / other</option>
-              </select>
-            </label>
+            <div className="cv-inquiry-body">
+              {spreadSkus.length > 0 ? (
+                <>
+                  <label className="cv-field">
+                    <span>Product SKU</span>
+                    <select value={inquirySku} onChange={(event) => setInquirySku(event.target.value)}>
+                      <option value="">Select a SKU on this page</option>
+                      {spreadSkus.map((sku) => (
+                        <option key={sku} value={sku}>
+                          {sku}
+                        </option>
+                      ))}
+                      <option value="other">Not listed / other</option>
+                    </select>
+                  </label>
 
-            <label className="cv-field">
-              <span>Quantity</span>
-              <input
-                type="number"
-                min={1}
-                value={inquiryQty}
-                onChange={(event) => setInquiryQty(event.target.value)}
-              />
-            </label>
+                  <label className="cv-field">
+                    <span>Quantity</span>
+                    <input
+                      type="number"
+                      min={1}
+                      value={inquiryQty}
+                      onChange={(event) => setInquiryQty(event.target.value)}
+                    />
+                  </label>
+                </>
+              ) : (
+                <div className="cv-page-ref">
+                  <span className="cv-page-ref-label">Enquiring about</span>
+                  <strong className="cv-page-ref-title">
+                    {pageLabel || catalogTitle}
+                  </strong>
+                  <span className="cv-page-ref-page">
+                    Page {indicator} of {total || "—"}
+                  </span>
+                  <p className="cv-page-ref-note">
+                    This page has no product codes. Your WhatsApp message will name this exact
+                    page so our team can respond with the right solution.
+                  </p>
+                </div>
+              )}
 
-            <label className="cv-field">
-              <span>Note (optional)</span>
-              <textarea
-                rows={3}
-                value={inquiryNote}
-                onChange={(event) => setInquiryNote(event.target.value)}
-                placeholder="Product name, size, or any other detail"
-              />
-            </label>
+              <label className="cv-field">
+                <span>Note (optional)</span>
+                <textarea
+                  rows={3}
+                  value={inquiryNote}
+                  onChange={(event) => setInquiryNote(event.target.value)}
+                  placeholder={
+                    spreadSkus.length
+                      ? "Product name, size, or any other detail"
+                      : "Site, capacity, quantity or any requirement detail"
+                  }
+                />
+              </label>
+            </div>
 
-            <a
-              className="cv-wa-primary"
-              href={enquiryWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <WhatsAppIcon size={16} />
-              Send enquiry on WhatsApp
-            </a>
-
-            <div className="cv-inquiry-actions">
-              <a className="cv-wa-secondary" href={shareWhatsAppUrl} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon size={14} />
-                Share page
+            <div className="cv-inquiry-footer">
+              <a
+                className="cv-wa-primary"
+                href={enquiryWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon size={16} />
+                Send enquiry on WhatsApp
               </a>
-              <button type="button" className="cv-wa-secondary" onClick={copyPageLink}>
-                {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-                {copied ? "Link copied" : "Copy page link"}
-              </button>
+
+              <div className="cv-inquiry-actions">
+                <a className="cv-wa-secondary" href={shareWhatsAppUrl} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon size={14} />
+                  Share page
+                </a>
+                <button type="button" className="cv-wa-secondary" onClick={copyPageLink}>
+                  {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                  {copied ? "Link copied" : "Copy page link"}
+                </button>
+              </div>
             </div>
           </div>
         )}

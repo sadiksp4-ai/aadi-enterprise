@@ -1,57 +1,97 @@
 {
+  "slug": "tramontina",
+  "title": "Tramontina Hospitality Catalogue",
+  "subtitle": "Cookware & Knives – May 2026",
   "totalPages": 72,
+  "orientation": "portrait",
   "pages": [
     {
       "page": 1,
       "image": "/catalogs/tramontina/pages/page-001.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "2026\nExclusive material for legal entities/corporate clients.\nCookware\n& Knives\nMay 2026\nUpdate on 27-05-2026"
     },
     {
       "page": 2,
       "image": "/catalogs/tramontina/pages/page-002.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": ""
     },
     {
       "page": 3,
       "image": "/catalogs/tramontina/pages/page-003.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "The company\nFrom the south of Brazil to the wide world.\nOur story begins in 1911, when Valentin Tramontina, the \nson of Italian immigrants, founded a small blacksmith‘s \nworkshop with his wife in the small town of Carlos \nBarbosa in the southernmost Brazilian state of \nRioGrande do Sul.\nHe soon made a name for himself for high-quality and \ndurable knives.\nThe small family business ﬂourished and, over the course \nof a good century, developed into an internationally \nactive group of companies with a total of 8 factories \nthroughout Brazil, its own stores, distribution and \nsubsidiary companies around the globe and well over \n10,000 employees. \nAnd to this day, our history is in family hands - now in its \nthird generation. Today, Tramontina exports to over 120 \ncountries and and uses state-of the-art manufacturing \ntechnologies to produce a wide range of over 22000 \nproducts - including household appliances, kitchen \nutensils, tableware, furniture and tools.\n1"
     },
     {
       "page": 4,
       "image": "/catalogs/tramontina/pages/page-004.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "Argentina\n2"
     },
     {
       "page": 5,
       "image": "/catalogs/tramontina/pages/page-005.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "3"
     },
     {
       "page": 6,
       "image": "/catalogs/tramontina/pages/page-006.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "4\nExclusive material for legal entities/corporate clients."
     },
     {
       "page": 7,
       "image": "/catalogs/tramontina/pages/page-007.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "Exclusive material for legal entities/corporate clients.\n5\nTRAMONTINA INDIA | 2026\nINDEX"
     },
     {
       "page": 8,
       "image": "/catalogs/tramontina/pages/page-008.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nCOOKWARE\nExclusive material for legal entities/corporate clients.\n6\nIndia’s 1st Ceramic coated\ntri-ply cookware\nHealthy, natural ceramic coating\nAdvanced non-stick performance\n1mm thick (SS 304) lid helps faster cooking"
     },
     {
       "page": 9,
       "image": "/catalogs/tramontina/pages/page-009.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98051029",
         "98051030",
@@ -76,6 +116,10 @@
     {
       "page": 10,
       "image": "/catalogs/tramontina/pages/page-010.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98051026",
         "98051027",
@@ -97,18 +141,30 @@
     {
       "page": 11,
       "image": "/catalogs/tramontina/pages/page-011.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nCOOKWARE\nExclusive material for legal entities/corporate clients.\n9"
     },
     {
       "page": 12,
       "image": "/catalogs/tramontina/pages/page-012.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nCOOKWARE\n10\nIndia’s 1st NSF certiﬁed home cookware\nTri-ply construction ensures even cooking\nSS 304 handle \n1 mm thick (SS 304) lid helps with faster cooking\nDishwasher safe\nExclusive material for legal entities/corporate clients."
     },
     {
       "page": 13,
       "image": "/catalogs/tramontina/pages/page-013.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98050000",
         "98050001",
@@ -138,6 +194,10 @@
     {
       "page": 14,
       "image": "/catalogs/tramontina/pages/page-014.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98050004",
         "98050005",
@@ -165,6 +225,10 @@
     {
       "page": 15,
       "image": "/catalogs/tramontina/pages/page-015.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98050041",
         "98050042",
@@ -181,12 +245,20 @@
     {
       "page": 16,
       "image": "/catalogs/tramontina/pages/page-016.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nCOOKWARE\n14\nIndia’s 1st smooth stone ﬁnish\ncast iron\nPre-seasoned cast iron cookware\nSmooth textured surface\nSecured silicone grips for safety\nTempered glass lid\nErgonomic handle design\nEasy to clean\nExclusive material for legal entities/corporate clients."
     },
     {
       "page": 17,
       "image": "/catalogs/tramontina/pages/page-017.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98052000",
         "98052001",
@@ -205,6 +277,10 @@
     {
       "page": 18,
       "image": "/catalogs/tramontina/pages/page-018.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98052007",
         "98052008",
@@ -220,18 +296,30 @@
     {
       "page": 19,
       "image": "/catalogs/tramontina/pages/page-019.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nCOOKWARE\nExclusive material for legal entities/corporate clients.\n17"
     },
     {
       "page": 20,
       "image": "/catalogs/tramontina/pages/page-020.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nCOOKWARE\n18\nEnameled cast iron cookware\nDurable porcelain enamel coated\nSuperior heat retention\nStrong cast stainless steel knob\nOven-safe upto 232 C / 450 F\nWorks on gas, electric & creamic cooktops\neasy to clean & maintain\nExclusive material for legal entities/corporate clients.\nE N A M E L E D C A S T I R O N"
     },
     {
       "page": 21,
       "image": "/catalogs/tramontina/pages/page-021.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98052017",
         "98052018",
@@ -254,6 +342,10 @@
     {
       "page": 22,
       "image": "/catalogs/tramontina/pages/page-022.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98052020",
         "98052023",
@@ -270,18 +362,30 @@
     {
       "page": 23,
       "image": "/catalogs/tramontina/pages/page-023.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nCOOKWARE\nExclusive material for legal entities/corporate clients.\n21"
     },
     {
       "page": 24,
       "image": "/catalogs/tramontina/pages/page-024.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nCOOKWARE\n22\nCookware that makes\nyou want to host\nForged aluminium ensures even cooking\nCeramic reinforced (non-stick interior)\nDurable, high abrasion resistant cookware\nRust proof glass lid rim\nSS 304 handle with silicone grip\nFlat tempered glass lid\nExclusive material for legal entities/corporate clients."
     },
     {
       "page": 25,
       "image": "/catalogs/tramontina/pages/page-025.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98053003",
         "98053004",
@@ -311,6 +415,10 @@
     {
       "page": 26,
       "image": "/catalogs/tramontina/pages/page-026.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98050023",
         "98053006",
@@ -326,18 +434,30 @@
     {
       "page": 27,
       "image": "/catalogs/tramontina/pages/page-027.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nCOOKWARE\nExclusive material for legal entities/corporate clients.\n25"
     },
     {
       "page": 28,
       "image": "/catalogs/tramontina/pages/page-028.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nCOOKWARE\nExclusive material for legal entities/corporate clients.\n26\nTri-ply pressure cooker with\n3 layers of safety locking system\nTri-ply clad construction for better heat distribution\nfood grade silicone gasket\nErgonomic handle that operates smoothly\nAll cooktop friendly"
     },
     {
       "page": 29,
       "image": "/catalogs/tramontina/pages/page-029.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98052500",
         "98052501",
@@ -362,12 +482,20 @@
     {
       "page": 30,
       "image": "/catalogs/tramontina/pages/page-030.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nCOOKWARE\n28\nExclusive material for legal entities/corporate clients.\nTri-ply pressure cooker\nTri-ply clad construction for better heat distribution\nFood grade silicone gasket\nErgonomic handle that operates smoothly\nAll cooktop friendly"
     },
     {
       "page": 31,
       "image": "/catalogs/tramontina/pages/page-031.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98052521",
         "98052522",
@@ -392,6 +520,10 @@
     {
       "page": 32,
       "image": "/catalogs/tramontina/pages/page-032.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98053027",
         "98053028",
@@ -405,6 +537,10 @@
     {
       "page": 33,
       "image": "/catalogs/tramontina/pages/page-033.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98054508",
         "98054509"
@@ -414,12 +550,20 @@
     {
       "page": 34,
       "image": "/catalogs/tramontina/pages/page-034.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "19\nTRAMONTINA INDIA | 2026\nKNIVES\n32\nNSF Certiﬁcation: \nProducts in the Master Professional line are certiﬁed\nby the National Sanitation Foundation (NSF),\nan organization recognized as the international authority\non food safety and hygiene practices.\nExclusive material for legal entities/corporate clients."
     },
     {
       "page": 35,
       "image": "/catalogs/tramontina/pages/page-035.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "24000103",
         "24001103",
@@ -436,12 +580,20 @@
     {
       "page": 36,
       "image": "/catalogs/tramontina/pages/page-036.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nKNIVES\n34\nAmalgamation of premium SS with\nthe Polywood handle\nMade of treated wood, this ergonomic handle lends\na secure and sturdy grip. With increased durability,\nthe Tramontina Polywood knives are not just a culinary tool;\nit's a stylish addition to your kitchen. \nExclusive material for legal entities/corporate clients.\nPolywood"
     },
     {
       "page": 37,
       "image": "/catalogs/tramontina/pages/page-037.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "21118173",
         "21122175",
@@ -458,12 +610,20 @@
     {
       "page": 38,
       "image": "/catalogs/tramontina/pages/page-038.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nKNIVES\n36\nPrecision & Versatility for\nEveryday Cooking\nNatural wood handle designed for a comfortable,\nsecure grip with a classic look.\nExclusive material for legal entities/corporate clients.\nDynamic"
     },
     {
       "page": 39,
       "image": "/catalogs/tramontina/pages/page-039.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "22310103",
         "22311204",
@@ -480,12 +640,20 @@
     {
       "page": 40,
       "image": "/catalogs/tramontina/pages/page-040.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nKNIVES\n38\nPrecision Cutting for\nEveryday cooking\na natural wood handle with aluminum rivets and\na stainless steel blade, it's a piece that provides high\ncutting power, a durable edge, and a rustic touch\nto your kitchen.\nExclusive material for legal entities/corporate clients.\nTradicional"
     },
     {
       "page": 41,
       "image": "/catalogs/tramontina/pages/page-041.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "22210103",
         "22211204",
@@ -503,12 +671,20 @@
     {
       "page": 42,
       "image": "/catalogs/tramontina/pages/page-042.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nKNIVES\n40\nPrecision & Hygiene for\nEveryday Kitchen Tasks\ncrafted for smooth chopping, slicing, and dicing of\nvegetables, herbs, and produce.\nDurable construction allows easy cleaning while\nmaintaining long-lasting performance.\nExclusive material for legal entities/corporate clients.\nUltracorte"
     },
     {
       "page": 43,
       "image": "/catalogs/tramontina/pages/page-043.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "23850103",
         "23851103",
@@ -525,6 +701,10 @@
     {
       "page": 44,
       "image": "/catalogs/tramontina/pages/page-044.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "10558/089",
         "23850/003",
@@ -541,18 +721,30 @@
     {
       "page": 45,
       "image": "/catalogs/tramontina/pages/page-045.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nKNIVES\nExclusive material for legal entities/corporate clients.\n43"
     },
     {
       "page": 46,
       "image": "/catalogs/tramontina/pages/page-046.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nKNIVES\n44\nClean, Precise Cutting for\nEveryday Cooking\nMade in Brazil with trusted Tramontina quality\nand durability. Durable materials allow convenient\nand easy cleaning after use.\nExclusive material for legal entities/corporate clients.\nPlenus"
     },
     {
       "page": 47,
       "image": "/catalogs/tramontina/pages/page-047.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "22923905",
         "23419103",
@@ -573,6 +765,10 @@
     {
       "page": 48,
       "image": "/catalogs/tramontina/pages/page-048.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "23422107",
         "23423106",
@@ -594,6 +790,10 @@
     {
       "page": 49,
       "image": "/catalogs/tramontina/pages/page-049.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "22969108",
         "23498013",
@@ -607,12 +807,20 @@
     {
       "page": 50,
       "image": "/catalogs/tramontina/pages/page-050.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nKNIVES\nEssential Knives for Everyday\nKitchen Prep\nEnsures smooth and consistent results across\nvarious kitchen tasks. Strong, comfortable grip with\nbalanced handling for easy use.\nExclusive material for legal entities/corporate clients.\nFelice\n48"
     },
     {
       "page": 51,
       "image": "/catalogs/tramontina/pages/page-051.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "23490/013",
         "23490/213",
@@ -629,12 +837,20 @@
     {
       "page": 52,
       "image": "/catalogs/tramontina/pages/page-052.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nKNIVES\n50\nExclusive material for legal entities/corporate clients.\nAthus\nEssential Knives for Everyday\nKitchen Prep\nEnsures smooth and consistent results across\nvarious kitchen tasks. Strong, comfortable grip with\nbalanced handling for easy use."
     },
     {
       "page": 53,
       "image": "/catalogs/tramontina/pages/page-053.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "23080923",
         "23080973",
@@ -650,12 +866,20 @@
     {
       "page": 54,
       "image": "/catalogs/tramontina/pages/page-054.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nUTENSILS\n52\nPractical, Durable & Easy to Use\nThe ergonomic polypropylene handle provides a\ncomfortable, slip-resistant grip for better control\nduring use. Designed with a convenient hanging hole for\neasy storage and quick access, it keeps your\nkitchen organized.\nExclusive material for legal entities/corporate clients.\nUtilita"
     },
     {
       "page": 55,
       "image": "/catalogs/tramontina/pages/page-055.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "25057170",
         "25607170",
@@ -671,6 +895,10 @@
     {
       "page": 56,
       "image": "/catalogs/tramontina/pages/page-056.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "25110180",
         "25623100",
@@ -689,6 +917,10 @@
     {
       "page": 57,
       "image": "/catalogs/tramontina/pages/page-057.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "25621100",
         "25621170",
@@ -702,12 +934,20 @@
     {
       "page": 58,
       "image": "/catalogs/tramontina/pages/page-058.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nUTENSILS\n56\nSilicone tool with Heat-Resistant\n& Cookware Friendly\nMade from high-quality silicone that withstands\ntemperatures up to 210°C (410°F), perfect for safe cooking\nExclusive material for legal entities/corporate clients.\nSoftta"
     },
     {
       "page": 59,
       "image": "/catalogs/tramontina/pages/page-059.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "25850/160",
         "25850/170",
@@ -721,6 +961,10 @@
     {
       "page": 60,
       "image": "/catalogs/tramontina/pages/page-060.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "25851/160",
         "25851/170",
@@ -737,6 +981,10 @@
     {
       "page": 61,
       "image": "/catalogs/tramontina/pages/page-061.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98056026",
         "98056027"
@@ -746,12 +994,20 @@
     {
       "page": 62,
       "image": "/catalogs/tramontina/pages/page-062.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nTABLEWARE\n60\nPerfect Cuts for Every Barbecue\nThe Tramontina Churrasco line offers the right knives for\nthe occasion, allowing for a perfect cut of roasted meats.\nMade with treated Polywood handles, they are resistant\nto impacts and high temperatures, with high-quality\nstainless steel blades.\nExclusive material for legal entities/corporate clients.\nChurrasco"
     },
     {
       "page": 63,
       "image": "/catalogs/tramontina/pages/page-063.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "21100675",
         "21102670",
@@ -763,12 +1019,20 @@
     {
       "page": 64,
       "image": "/catalogs/tramontina/pages/page-064.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "TRAMONTINA INDIA | 2026\nHOME IMPROVEMENT\n62\nTrash cans are an often overlooked yet indispensable\npart of modern spaces. \nOver time, they have evolved far beyond their purely\nfunctional use becoming thoughtfully designed pieces\nthat blend seamlessly into reﬁned interiors.\nAvailable in capacities from 5L to 50L,\nthey blend seamlessly into every space while\nmaintaining discretion and hygiene.\nExclusive material for legal entities/corporate clients.\nStep bin"
     },
     {
       "page": 65,
       "image": "/catalogs/tramontina/pages/page-065.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [
         "98055000",
         "98055001",
@@ -784,42 +1048,70 @@
     {
       "page": 66,
       "image": "/catalogs/tramontina/pages/page-066.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "64\nTRAMONTINA INDIA | 2026\nHOME IMPROVEMENT"
     },
     {
       "page": 67,
       "image": "/catalogs/tramontina/pages/page-067.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "Exclusive material for legal entities/corporate clients.\nProduct Image\nProduct modiﬁcations\nItems canceled or discontinued\nMeasurements and weights\nCertiﬁcate of origin\nGENERAL INFORMATION\nTRAMONTINA INDIA | 2026\nINFORMATION\n65"
     },
     {
       "page": 68,
       "image": "/catalogs/tramontina/pages/page-068.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "Exclusive material for legal entities/corporate clients.\nTRAMONTINA INDIA | 2026\nINFORMATION\n66"
     },
     {
       "page": 69,
       "image": "/catalogs/tramontina/pages/page-069.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "Exclusive material for legal entities/corporate clients.\nTRAMONTINA INDIA | 2026\nINFORMATION\n67"
     },
     {
       "page": 70,
       "image": "/catalogs/tramontina/pages/page-070.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "Exclusive material for legal entities/corporate clients.\nTRAMONTINA INDIA | 2026\nINFORMATION\n68"
     },
     {
       "page": 71,
       "image": "/catalogs/tramontina/pages/page-071.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": ""
     },
     {
       "page": 72,
       "image": "/catalogs/tramontina/pages/page-072.webp",
+      "width": 1240,
+      "height": 1754,
+      "orientation": "portrait",
+      "label": "",
       "skus": [],
       "text": "Tramontina India Pvt Ltd\n9th Floor Part (B) of ABR Emerald,\nMIDC, Andheri (E), Mumbai,\nMaharashtra – 400 093, India\n help.tindia@tramontina.com\n www.tramontina.in\ntramontina.in\n@TramontinaIndia\n@tramontinaindia"
     }

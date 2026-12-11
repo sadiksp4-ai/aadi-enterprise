@@ -516,6 +516,19 @@ html[data-theme="light"] .hx-hero-title {
   object-position: center top;
 }
 
+/* Widescreen brochure covers: show the whole slide instead of cropping it. */
+.hx-feature-media--wide img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--hx-line);
+}
+
+@media (min-width: 901px) {
+  .hx-feature--reverse .hx-feature-media {
+    order: 2;
+  }
+}
+
 .hx-feature-copy {
   display: flex;
   flex-direction: column;

@@ -389,6 +389,42 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Corporate Facility & Workplace Solutions interactive catalogue */}
+      <section
+        className="hx-feature hx-feature--reverse"
+        aria-labelledby="hx-corporate-catalog-title"
+      >
+        <div className="hx-feature-inner">
+          <div className="hx-feature-media hx-feature-media--wide">
+            <img
+              src={getAssetUrl('/catalogs/corporate-facility-solutions/pages/page-001.webp')}
+              alt="Cover of the Aadi Enterprises Corporate Facility & Workplace Solutions catalogue"
+              width={2866}
+              height={1600}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="hx-feature-copy">
+            <p className="hx-eyebrow">Corporate &amp; Facility · 26 pages</p>
+            <h2 id="hx-corporate-catalog-title" className="hx-feature-title">
+              Corporate Facility &amp; Workplace Solutions
+            </h2>
+            <p className="hx-feature-text">
+              From entrance to employee experience — smart pantry, office dining, advanced
+              cooking, housekeeping, access equipment and cost efficiency in one brochure.
+            </p>
+            <MagneticCTA
+              type="button"
+              onClick={() => navigate('/catalog/corporate-facility-solutions')}
+            >
+              View Interactive Catalogue
+              <ArrowRight size={20} aria-hidden="true" />
+            </MagneticCTA>
+          </div>
+        </div>
+      </section>
+
       {/* Capabilities — editorial layout */}
       <section
         className="hx-capabilities"

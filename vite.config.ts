@@ -18,11 +18,33 @@ function spaRouteFallbacks(): Plugin {
 		apply: "build",
 		async writeBundle(options) {
 			const dir = options.dir ?? "dist";
-			const { readFile, writeFile, mkdir } = await import("node:fs/promises");
+			const { readdir, readFile, writeFile, mkdir } = await import("node:fs/promises");
 			const shell = await readFile(`${dir}/index.html`, "utf8");
-			for (const route of ["about", "products", "brands", "clients", "partners", "contact"]) {
+			for (const route of ["about", "products", "catalogs", "brands", "clients", "partners", "contact"]) {
 				await mkdir(`${dir}/${route}`, { recursive: true });
 				await writeFile(`${dir}/${route}/index.html`, shell);
+			}
+
+			// Catalogue viewer links are shared page by page, so give every
+			// extracted catalogue and page its own HTTP 200 app shell too.
+			try {
+				const catalogsDir = `${dir}/catalogs`;
+				const entries = await readdir(catalogsDir, { withFileTypes: true });
+				for (const entry of entries) {
+					if (!entry.isDirectory()) continue;
+					const index = JSON.parse(
+						await readFile(`${catalogsDir}/${entry.name}/index.json`, "utf8"),
+					) as { pages?: Array<{ page: number }> };
+					await mkdir(`${dir}/catalog/${entry.name}`, { recursive: true });
+					await writeFile(`${dir}/catalog/${entry.name}/index.html`, shell);
+					for (const page of index.pages ?? []) {
+						const pageDir = `${dir}/catalog/${entry.name}/page/${page.page}`;
+						await mkdir(pageDir, { recursive: true });
+						await writeFile(`${pageDir}/index.html`, shell);
+					}
+				}
+			} catch (error) {
+				console.warn("[spa-route-fallbacks] Skipped catalogue routes:", error);
 			}
 		},
 	};

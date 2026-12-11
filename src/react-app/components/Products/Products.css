@@ -791,6 +791,55 @@ html[data-theme="light"] .px-category--type .px-category-glyph {
   background: var(--accent-pressed);
 }
 
+.px-catalog-cta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.px-catalog-cta-grid .px-catalog-cta {
+  height: 100%;
+  margin-top: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.px-catalog-cta-grid .px-catalog-cta-copy {
+  max-width: none;
+}
+
+.px-catalog-cta-grid .px-catalog-cta-button {
+  margin-top: auto;
+}
+
+.px-catalog-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  font-family: var(--font-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-bright);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+.px-catalog-all:hover,
+.px-catalog-all:focus-visible {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .px-catalog-cta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .px-sheet--motion {
   animation: none;
   box-shadow: none;

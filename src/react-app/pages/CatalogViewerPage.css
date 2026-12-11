@@ -399,7 +399,7 @@ html[data-theme="light"] .cv-root {
 .cv-scroll {
   position: absolute;
   inset: 0;
-  overflow: auto;
+  overflow: hidden;
   overscroll-behavior: contain;
 }
 
@@ -414,6 +414,7 @@ html[data-theme="light"] .cv-root {
 }
 
 .cv-root.is-zoomed .cv-scroll {
+  overflow: auto;
   touch-action: pan-x pan-y;
   cursor: grab;
   overscroll-behavior: contain;
@@ -428,6 +429,8 @@ html[data-theme="light"] .cv-root {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: 100%;
 }
 
 .cv-book-host {
@@ -446,6 +449,11 @@ html[data-theme="light"] .cv-root {
   overflow: hidden;
 }
 
+/* Landscape catalogue slides are full-bleed dark artwork. */
+.cv-root.cv-slide-mode .cv-page {
+  background: #0a0a0a;
+}
+
 .cv-page img {
   display: block;
   width: 100%;
@@ -453,6 +461,96 @@ html[data-theme="light"] .cv-root {
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.cv-page-ref {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--cv-line);
+  border-radius: 8px;
+  background: var(--cv-panel-2);
+}
+
+.cv-page-ref-label {
+  color: var(--cv-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cv-page-ref-title {
+  color: var(--cv-text);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.cv-page-ref-page {
+  color: var(--cv-accent-bright);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.cv-page-ref-note {
+  margin: 0.35rem 0 0;
+  color: var(--cv-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+/* Unknown / unpublished catalogue slug. */
+.cv-root--missing {
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.cv-missing {
+  width: min(32rem, 100%);
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  border: 1px solid var(--cv-line);
+  border-radius: 14px;
+  background: var(--cv-panel);
+  box-shadow: var(--cv-shadow);
+}
+
+.cv-missing-kicker {
+  margin: 0 0 0.6rem;
+  color: var(--cv-accent-bright);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cv-missing-title {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cv-text);
+}
+
+.cv-missing-text {
+  margin: 0.85rem 0 0;
+  color: var(--cv-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.cv-missing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.35rem;
+}
+
+.cv-missing-actions .cv-wa-primary,
+.cv-missing-actions .cv-wa-secondary {
+  flex: 1 1 10rem;
 }
 
 .cv-status {
@@ -592,6 +690,8 @@ html[data-theme="light"] .cv-root {
   top: 0.75rem;
   right: 0.75rem;
   width: min(22rem, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -602,6 +702,30 @@ html[data-theme="light"] .cv-root {
   background: var(--cv-panel);
   box-shadow: var(--cv-shadow);
   z-index: 16;
+}
+
+/*
+ * Keep the WhatsApp CTA visible on short viewports: only the form fields
+ * scroll, while the send/share footer stays pinned inside the panel.
+ */
+.cv-inquiry-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 0;
+  overflow-y: auto;
+  margin-right: -0.4rem;
+  padding: 0.1rem 0.4rem 0.1rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cv-hover-line) transparent;
+}
+
+.cv-inquiry-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--cv-line);
 }
 
 .cv-inquiry-head {
@@ -741,6 +865,22 @@ html[data-theme="light"] .cv-root {
 
   .cv-nav {
     display: none;
+  }
+
+  /* Widescreen slides need their arrows on touch screens: there is no
+     two-page spread to swipe through. */
+  .cv-root.cv-slide-mode .cv-nav {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+  }
+
+  .cv-root.cv-slide-mode .cv-nav-prev {
+    left: 0.4rem;
+  }
+
+  .cv-root.cv-slide-mode .cv-nav-next {
+    right: 0.4rem;
   }
 
   .cv-thumbs,

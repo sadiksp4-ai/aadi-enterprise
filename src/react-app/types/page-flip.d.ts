@@ -8,6 +8,7 @@ declare module "page-flip" {
     loadFromHTML(items: HTMLElement[] | NodeListOf<HTMLElement>): void;
     on(event: string, callback: (event: PageFlipEvent) => void): void;
     turnToPage(page: number): void;
+    flip(page: number, corner?: "top" | "bottom"): void;
     flipNext(corner?: "top" | "bottom"): void;
     flipPrev(corner?: "top" | "bottom"): void;
     getCurrentPageIndex(): number;
