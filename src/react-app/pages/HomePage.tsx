@@ -1,5 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionProps,
+} from 'framer-motion';
 import {
   ArrowRight,
   ClipboardList,
@@ -156,12 +163,116 @@ const partnerBrandTiles = partnerBrands.map((brand) => ({
 
 const ICON_PROPS = { size: 24, strokeWidth: 1.5 } as const;
 
+/* Hallmark 10a/11/62-safe motion vocabulary for the homepage.
+   Everything below animates only `opacity` and `transform`, the reveal
+   start state is skipped when the observer is unavailable or the visitor
+   asked for reduced motion, and tiles lift their container — never the
+   image — by 4px. */
+const REVEAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const canObserveViewport =
+  typeof window !== 'undefined' && 'IntersectionObserver' in window;
+
+/**
+ * Staggered entrance for a single element. Falls back to a visible rest
+ * state when the browser has no IntersectionObserver or reduced motion is
+ * requested, so no content can be stranded at opacity 0.
+ */
+function getRevealProps(
+  index: number,
+  reduceMotion: boolean,
+  distance = 22
+): MotionProps {
+  if (reduceMotion || !canObserveViewport) {
+    return { initial: false };
+  }
+
+  return {
+    initial: { opacity: 0, y: distance },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.15 },
+    transition: {
+      duration: 0.7,
+      ease: REVEAL_EASE,
+      delay: Math.min(index, 6) * 0.06,
+    },
+  };
+}
+
+/** 1px teal rule that draws itself in as the section arrives. */
+function FeatureEyebrow({ children }: { children: ReactNode }) {
+  const reduceMotion = usePrefersReducedMotion();
+
+  return (
+    <p className="hx-eyebrow hx-eyebrow--draw">
+      <motion.span
+        className="hx-eyebrow-line"
+        aria-hidden="true"
+        initial={reduceMotion ? false : { scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.9, ease: REVEAL_EASE }}
+      />
+      {children}
+    </p>
+  );
+}
+
+/**
+ * Subtle opposing scroll parallax for a split-layout column. The range is
+ * intentionally small (about 20px) so layout, spacing and reading position
+ * stay untouched; `strength` flips the direction between media and copy.
+ */
+function ParallaxColumn({
+  className,
+  strength = 1,
+  children,
+}: {
+  className: string;
+  strength?: number;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduceMotion = usePrefersReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [18 * strength, -18 * strength]);
+
+  return (
+    <motion.div
+      ref={ref}
+      className={className}
+      style={reduceMotion ? undefined : { y }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 function HomePage() {
   const navigate = useNavigate();
   const whatsappUrl = getWhatsAppUrl(getGeneralEnquiryMessage());
   const isMobileViewport = useIsMobileViewport();
   const prefersReducedMotion = usePrefersReducedMotion();
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+
+  /* Page-wide reading progress (2px teal hairline, spring-smoothed). */
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 40,
+    mass: 0.6,
+  });
+
+  /* Hero depth: the footage drifts slower than the page while the hero
+     scrolls away. The section height and text alignment are untouched. */
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroMediaY = useTransform(heroScrollProgress, [0, 1], [0, 72]);
 
   useEffect(() => {
     const video = heroVideoRef.current;
@@ -180,30 +291,44 @@ function HomePage() {
 
   return (
     <div className="hx bg-background text-foreground">
+      <motion.div
+        className="hx-progress"
+        style={{
+          scaleX: prefersReducedMotion ? scrollYProgress : progress,
+        }}
+        aria-hidden="true"
+      />
+
       {/* Cinematic hero */}
       <section
+        ref={heroRef}
         className="hx-hero"
         aria-label="Aadi Enterprises hospitality solutions"
       >
         <div className="absolute inset-0 -z-10 overflow-hidden">
-          <video
-            ref={heroVideoRef}
-            autoPlay={!prefersReducedMotion}
-            loop
-            muted
-            playsInline
-            preload={prefersReducedMotion ? "none" : "auto"}
-            className="h-full w-full object-cover"
-            poster="/images/hero-fallback.jpg"
-            aria-hidden="true"
+          <motion.div
+            className="hx-hero-media-layer"
+            style={prefersReducedMotion ? undefined : { y: heroMediaY }}
           >
-            <source src="/Videos/hero-hospitality.mp4" type="video/mp4" />
-            {/* Fallback if folder was renamed to lowercase */}
-            <source src="/videos/hero-hospitality.mp4" type="video/mp4" />
-          </video>
-          {/* Subtle cinematic overlay keeps the ivory headline legible while
-              leaving the hospitality footage dominant. */}
-          <div className="hx-hero-overlay" aria-hidden="true" />
+            <video
+              ref={heroVideoRef}
+              autoPlay={!prefersReducedMotion}
+              loop
+              muted
+              playsInline
+              preload={prefersReducedMotion ? "none" : "auto"}
+              className="h-full w-full object-cover"
+              poster="/images/hero-fallback.jpg"
+              aria-hidden="true"
+            >
+              <source src="/Videos/hero-hospitality.mp4" type="video/mp4" />
+              {/* Fallback if folder was renamed to lowercase */}
+              <source src="/videos/hero-hospitality.mp4" type="video/mp4" />
+            </video>
+            {/* Subtle cinematic overlay keeps the ivory headline legible while
+                leaving the hospitality footage dominant. */}
+            <div className="hx-hero-overlay" aria-hidden="true" />
+          </motion.div>
         </div>
         <div className="hx-hero-inner">
           <div className="hx-hero-copy">
@@ -237,10 +362,12 @@ function HomePage() {
             </p>
           </header>
           <ul className="hx-solutions-grid">
-            {solutionsData.map((solution) => (
-              <li
+            {solutionsData.map((solution, index) => (
+              <motion.li
                 key={solution.id}
                 className="hx-solution-card bg-card text-foreground border border-border"
+                data-hx-reveal
+                {...getRevealProps(index, prefersReducedMotion)}
               >
                 {/* EasyUI spotlight: cursor-following border illumination.
                     Visuals stay on the approved .hx-solution-link below —
@@ -318,7 +445,7 @@ function HomePage() {
                     </div>
                   </Link>
                 </SpotlightCard>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </div>
@@ -333,11 +460,11 @@ function HomePage() {
         aria-labelledby="hx-feature-title"
       >
         <div className="hx-feature-inner">
-          <div className="hx-feature-media">
+          <ParallaxColumn className="hx-feature-media" strength={1.15}>
             <ZafferanoVideo />
-          </div>
-          <div className="hx-feature-copy">
-            <p className="hx-eyebrow">Featured</p>
+          </ParallaxColumn>
+          <ParallaxColumn className="hx-feature-copy" strength={-0.65}>
+            <FeatureEyebrow>Featured</FeatureEyebrow>
             <h2 id="hx-feature-title" className="hx-feature-title">
               Zafferano — Designed for Hospitality
             </h2>
@@ -352,7 +479,7 @@ function HomePage() {
               Explore Tabletop Lighting
               <ArrowRight size={20} aria-hidden="true" />
             </MagneticCTA>
-          </div>
+          </ParallaxColumn>
         </div>
       </section>
 
@@ -362,7 +489,7 @@ function HomePage() {
         aria-labelledby="hx-catalog-title"
       >
         <div className="hx-feature-inner">
-          <div className="hx-feature-media">
+          <ParallaxColumn className="hx-feature-media" strength={1.15}>
             <img
               src={getAssetUrl('catalogue-heroes/aadi-tramontina-cookware-catalogue-hero.webp')}
               alt="Aadi Enterprises and Tramontina professional cookware collection"
@@ -371,9 +498,9 @@ function HomePage() {
               loading="lazy"
               decoding="async"
             />
-          </div>
-          <div className="hx-feature-copy">
-            <p className="hx-eyebrow">Tramontina · May 2026</p>
+          </ParallaxColumn>
+          <ParallaxColumn className="hx-feature-copy" strength={-0.65}>
+            <FeatureEyebrow>Tramontina · May 2026</FeatureEyebrow>
             <h2 id="hx-catalog-title" className="hx-feature-title">
               Tramontina Hospitality Catalogue
             </h2>
@@ -385,7 +512,7 @@ function HomePage() {
               View Interactive Catalogue
               <ArrowRight size={20} aria-hidden="true" />
             </MagneticCTA>
-          </div>
+          </ParallaxColumn>
         </div>
       </section>
 
@@ -515,10 +642,12 @@ function HomePage() {
             </p>
           </div>
           <ul className="hx-capabilities-list">
-            {CAPABILITIES.map(({ icon: Icon, title, description }) => (
-              <li
+            {CAPABILITIES.map(({ icon: Icon, title, description }, index) => (
+              <motion.li
                 key={title}
                 className="hx-capability group flex items-start gap-4 p-5"
+                data-hx-reveal
+                {...getRevealProps(index, prefersReducedMotion, 18)}
               >
                 <span
                   className="hx-capability-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
@@ -532,7 +661,7 @@ function HomePage() {
                     {description}
                   </p>
                 </div>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </div>
@@ -573,19 +702,22 @@ function HomePage() {
             />
           ) : (
             <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6">
-              {partnerBrands.map((brand) => (
-                <div
+              {partnerBrands.map((brand, index) => (
+                <motion.div
                   key={brand.name}
-                  className="group flex items-center justify-center p-4 rounded-xl bg-[var(--brand-plate)] shadow-sm border border-border transition-all duration-300 hover:scale-[1.03] hover:shadow-lg h-20 sm:h-24"
+                  data-hx-reveal
+                  {...getRevealProps(index, prefersReducedMotion, 14)}
                 >
-                  <img
-                    src={getAssetUrl(brand.logo)}
-                    alt={brand.name}
-                    className="max-h-10 sm:max-h-12 w-auto max-w-[85%] object-contain transition-transform duration-300 group-hover:scale-105"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                  <div className="hx-brand-tile group">
+                    <img
+                      src={getAssetUrl(brand.logo)}
+                      alt={brand.name}
+                      className="max-h-10 sm:max-h-12 w-auto max-w-[85%] object-contain"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </motion.div>
               ))}
             </div>
           )}

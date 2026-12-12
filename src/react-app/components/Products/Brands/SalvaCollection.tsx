@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -64,11 +64,47 @@ const SALVA_SEO_DESCRIPTION =
   "Verified Salva bakery equipment: modular deck ovens, planetary and spiral mixers, divider rounders, sheeters, retarder proofers and fermentation cabinets.";
 
 /* -------------------------------------------------------------------------
+ * Collection choreography
+ *
+ * The collection is the page's own scroll story: nine machines, numbered
+ * 01–09, each one a snap point. The frame-level `scroll-snap-type` below is
+ * only switched on while the collection is in view (see the effect in the
+ * page component), so the hero, introduction and footer keep a completely
+ * normal scroll. A nested scroller would have trapped the wheel inside the
+ * collection, which the brief rules out.
+ * ---------------------------------------------------------------------- */
+
+const SALVA_PRODUCT_INDEX = new Map(
+  SALVA_PRODUCTS.map((product, index) => [product.id, index] as const)
+);
+
+interface SalvaPlateMeta {
+  /** Spec row that carries the plate's headline capacity metric. */
+  readonly specLabel: string;
+  /** Sheet number used in the plate header. */
+  readonly sheet: string;
+}
+
+/* The three records whose source cut-outs leave the stage looking empty get a
+   drafting plate behind (and a small annotation layer over) the photograph. */
+const SALVA_PLATE_META: Partial<Record<string, SalvaPlateMeta>> = {
+  "db-divider-rounder": { specLabel: "Hourly capacity", sheet: "05" },
+  "l500-dough-sheeter": { specLabel: "Mat width", sheet: "06" },
+  "ar-22": { specLabel: "Tray capacity", sheet: "09" },
+};
+
+/* -------------------------------------------------------------------------
  * Page
  * ---------------------------------------------------------------------- */
 
 const SalvaCollection: React.FC = () => {
   const prefersReducedMotion = usePrefersReducedMotion();
+
+  const collectionRef = useRef<HTMLElement | null>(null);
+  const categoryListRef = useRef<HTMLUListElement | null>(null);
+  const [collectionInView, setCollectionInView] = useState(false);
+  const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
+  const [activeMachineIndex, setActiveMachineIndex] = useState(0);
 
   const brandWhatsApp = getWhatsAppUrl(
     getSalvaEnquiryMessage("bakery and pastry equipment")
@@ -157,6 +193,164 @@ const SalvaCollection: React.FC = () => {
     };
   }, [structuredData]);
 
+  /* Snap is scoped to the collection's lifetime in the viewport. The nearest
+     scrollport is the document, so the flag lives on <html>; enabling it only
+     while the collection is on screen leaves the hero, introduction and the
+     closing sections scrolling exactly as before. */
+  useEffect(() => {
+    const section = collectionRef.current;
+    if (!section) return;
+
+    const root = document.documentElement;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    let inView = false;
+
+    const sync = () => {
+      setCollectionInView(inView);
+      root.classList.toggle("salva-snap-on", inView && desktop.matches);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
+
+    observer.observe(section);
+    desktop.addEventListener("change", sync);
+
+    return () => {
+      observer.disconnect();
+      desktop.removeEventListener("change", sync);
+      root.classList.remove("salva-snap-on");
+    };
+  }, []);
+
+  /* Sticky category bar: whichever category crosses the middle of the
+     viewport is the current one. The collection header counts as "All", so
+     the overview state is reachable by scrolling as well as by the chip. */
+  useEffect(() => {
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>(".salva-category")
+    );
+    const header = document.querySelector<HTMLElement>(".salva-collection-head");
+    if (sections.length === 0) return;
+
+    let headerHit = false;
+    const hits = new Map<Element, boolean>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        /* Several targets can cross the band during one programmatic scroll.
+           Remember all of them, then let the collection header win so the
+           overview state ("All") survives the jump. */
+        for (const entry of entries) {
+          if (entry.target === header) headerHit = entry.isIntersecting;
+          else hits.set(entry.target, entry.isIntersecting);
+        }
+
+        if (headerHit) {
+          setActiveCategoryId(null);
+          return;
+        }
+
+        const visible = sections.filter((section) => hits.get(section));
+        if (visible.length > 0) setActiveCategoryId(visible[0].id);
+      },
+      { rootMargin: "-22% 0px -70% 0px", threshold: 0 }
+    );
+
+    if (header) observer.observe(header);
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  /* Keep the current category visible inside the horizontally scrolling bar,
+     especially on narrow screens where the row is wider than the viewport. */
+  useEffect(() => {
+    const list = categoryListRef.current;
+    if (!list) return;
+    const active = list.querySelector<HTMLElement>(".salva-cat-link.is-active");
+    if (!active) return;
+
+    const listRect = list.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    const overflowLeft = activeRect.left - listRect.left - 12;
+    const overflowRight = activeRect.right - listRect.right + 12;
+    const delta = overflowLeft < 0 ? overflowLeft : overflowRight > 0 ? overflowRight : 0;
+    if (delta === 0) return;
+
+    list.scrollBy({
+      left: delta,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  }, [activeCategoryId, prefersReducedMotion]);
+
+  /* Jump rail: the machine block crossing the centre line is the active one. */
+  useEffect(() => {
+    const blocks = Array.from(
+      document.querySelectorAll<HTMLElement>(".salva-snap-block")
+    );
+    if (blocks.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const index = Number(
+            (entry.target as HTMLElement).dataset.machineIndex
+          );
+          if (Number.isFinite(index)) setActiveMachineIndex(index);
+        }
+      },
+      { rootMargin: "-48% 0px -48% 0px", threshold: 0 }
+    );
+
+    blocks.forEach((block) => observer.observe(block));
+    return () => observer.disconnect();
+  }, []);
+
+  const jumpToMachine = (index: number) => {
+    const product = SALVA_PRODUCTS[index];
+    if (!product) return;
+    const target = document.getElementById(product.id);
+    if (!target) return;
+
+    /* Matches the snap rule: short desktop viewports align the card's top so
+       its heading stays under the sticky bar, taller ones centre it. */
+    const shortViewport = window.matchMedia(
+      "(min-width: 1024px) and (max-height: 860px)"
+    ).matches;
+
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: shortViewport ? "start" : "center",
+    });
+    setActiveMachineIndex(index);
+  };
+
+  /* Anchor jumps land on a section heading, not on a machine centre. Pause
+     snapping for that navigation and re-arm it on the next user scroll, so
+     the heading is not dragged back under the sticky bar. */
+  const pauseSnapForAnchor = () => {
+    document.documentElement.classList.add("salva-snap-paused");
+  };
+
+  useEffect(() => {
+    const resume = () =>
+      document.documentElement.classList.remove("salva-snap-paused");
+
+    window.addEventListener("wheel", resume, { passive: true });
+    window.addEventListener("touchstart", resume, { passive: true });
+    window.addEventListener("keydown", resume);
+
+    return () => {
+      window.removeEventListener("wheel", resume);
+      window.removeEventListener("touchstart", resume);
+      window.removeEventListener("keydown", resume);
+      document.documentElement.classList.remove("salva-snap-paused");
+    };
+  }, []);
+
   const heroImage = SALVA_PRODUCTS[0].image;
 
   return (
@@ -210,7 +404,7 @@ const SalvaCollection: React.FC = () => {
                 {...heroReveal(0.2, prefersReducedMotion)}
               >
                 Deck ovens, planetary and spiral mixers, divider rounders,
-                sheeters, retarder proofers and fermentation cabinets —
+                sheeters, retarder proofers and fermentation cabinets,
                 documented from nine official Salva datasheets.
               </motion.p>
 
@@ -342,65 +536,141 @@ const SalvaCollection: React.FC = () => {
         </div>
       </section>
 
-      {/* C — Category navigation ------------------------------------------- */}
-      <nav
-        className="salva-cat-nav"
-        aria-label="Salva equipment categories"
-      >
-        <div className="px-shell salva-cat-nav-inner">
-          <p className="salva-cat-nav-label">Jump to</p>
-          <ul>
-            {categoryCounts.map((category, index) => (
-              <li key={category.id}>
-                <a href={`#${category.id}`} className="salva-cat-link">
-                  <span className="salva-cat-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span>{category.name}</span>
-                  <span className="salva-cat-count">{category.models}</span>
+      {/* C — Sticky category bar + D — Collection -------------------------- */}
+      <div className="salva-zone">
+        <nav
+          className="salva-cat-nav"
+          aria-label="Salva equipment categories"
+        >
+          <div className="px-shell salva-cat-nav-inner">
+            <p className="salva-cat-nav-label">Jump to</p>
+            <ul ref={categoryListRef}>
+              <li>
+                <a
+                  href="#collection"
+                  className={`salva-cat-link salva-cat-link--all${
+                    activeCategoryId === null ? " is-active" : ""
+                  }`}
+                  aria-current={activeCategoryId === null ? "true" : undefined}
+                  onClick={(event) => {
+                    if (
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.shiftKey ||
+                      event.altKey
+                    ) {
+                      return;
+                    }
+                    pauseSnapForAnchor();
+                    setActiveCategoryId(null);
+                  }}
+                >
+                  <span>All</span>
+                  <span className="salva-cat-count">{SALVA_MODEL_COUNT}</span>
                 </a>
               </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
+              {categoryCounts.map((category, index) => {
+                const isActive = activeCategoryId === category.id;
+                return (
+                  <li key={category.id}>
+                    <a
+                      href={`#${category.id}`}
+                      className={`salva-cat-link${isActive ? " is-active" : ""}`}
+                      aria-current={isActive ? "true" : undefined}
+                      onClick={(event) => {
+                        if (
+                          event.metaKey ||
+                          event.ctrlKey ||
+                          event.shiftKey ||
+                          event.altKey
+                        ) {
+                          return;
+                        }
+                        pauseSnapForAnchor();
+                        setActiveCategoryId(category.id);
+                      }}
+                    >
+                      <span className="salva-cat-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span>{category.name}</span>
+                      <span className="salva-cat-count">{category.models}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </nav>
 
-      {/* D — Collection and product details -------------------------------- */}
-      <section
-        id="collection"
-        className="salva-collection"
-        aria-labelledby="salva-collection-title"
-      >
-        <div className="px-shell">
-          <motion.header
-            className="salva-collection-head"
-            variants={sectionHeadVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={SECTION_VIEWPORT}
-          >
-            <div>
-              <p className="px-eyebrow">Product collection</p>
-              <h2 id="salva-collection-title" className="px-section-title">
-                The collection.
-              </h2>
-            </div>
-            <p className="px-lead">
-              Select a model to update its specification. Each record keeps the
-              manufacturer's model code, dimensions and electrical data.
-            </p>
-          </motion.header>
-        </div>
+        <section
+          id="collection"
+          ref={collectionRef}
+          className="salva-collection"
+          aria-labelledby="salva-collection-title"
+        >
+          <div className="px-shell">
+            <motion.header
+              className="salva-collection-head"
+              variants={sectionHeadVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={SECTION_VIEWPORT}
+            >
+              <div>
+                <p className="px-eyebrow">Product collection</p>
+                <h2 id="salva-collection-title" className="px-section-title">
+                  The collection.
+                </h2>
+              </div>
+              <p className="px-lead">
+                Select a model to update its specification. Each record keeps the
+                manufacturer's model code, dimensions and electrical data.
+              </p>
+            </motion.header>
+          </div>
 
-        {SALVA_CATEGORIES.map((category, categoryIndex) => (
-          <CategoryBlock
-            key={category.id}
-            category={category}
-            index={categoryIndex}
-            prefersReducedMotion={prefersReducedMotion}
-          />
-        ))}
-      </section>
+          {SALVA_CATEGORIES.map((category, categoryIndex) => (
+            <CategoryBlock
+              key={category.id}
+              category={category}
+              index={categoryIndex}
+              prefersReducedMotion={prefersReducedMotion}
+            />
+          ))}
+        </section>
+
+        {/* Floating machine rail — a minimal index of the nine records. */}
+        {collectionInView ? (
+          <nav className="salva-rail" aria-label="Jump to a machine">
+            <p className="salva-rail-title">Machines</p>
+            <ol>
+              {SALVA_PRODUCTS.map((product, index) => {
+                const isActive = index === activeMachineIndex;
+                return (
+                  <li key={product.id}>
+                    <button
+                      type="button"
+                      className={`salva-rail-btn${
+                        isActive ? " is-active" : ""
+                      }`}
+                      aria-current={isActive ? "true" : undefined}
+                      aria-label={`${String(index + 1).padStart(2, "0")}, ${
+                        product.name
+                      }`}
+                      onClick={() => jumpToMachine(index)}
+                    >
+                      <span className="salva-rail-index">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+        ) : null}
+      </div>
 
       {/* E — Why source Salva through Aadi --------------------------------- */}
       <section
@@ -539,12 +809,11 @@ const CategoryBlock: React.FC<CategoryBlockProps> = ({
         </motion.header>
 
         <div className="salva-category-products">
-          {category.products.map((product, productIndex) => (
+          {category.products.map((product) => (
             <SalvaProductRow
               key={product.id}
               product={product}
               categoryName={category.name}
-              productIndex={productIndex}
               prefersReducedMotion={prefersReducedMotion}
             />
           ))}
@@ -561,14 +830,12 @@ const CategoryBlock: React.FC<CategoryBlockProps> = ({
 interface SalvaProductRowProps {
   product: SalvaProduct;
   categoryName: string;
-  productIndex: number;
   prefersReducedMotion: boolean;
 }
 
 const SalvaProductRow: React.FC<SalvaProductRowProps> = ({
   product,
   categoryName,
-  productIndex,
   prefersReducedMotion,
 }) => {
   const [selectedId, setSelectedId] = useState(product.variants[0].id);
@@ -584,35 +851,120 @@ const SalvaProductRow: React.FC<SalvaProductRowProps> = ({
     getSalvaEnquiryMessage(categoryName, selected.model)
   );
 
+  const snapRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: snapRef,
+    offset: ["start end", "end start"],
+  });
+
+  /* Incoming: lift 40px and settle from 96%. Departing: ease back to 96%.
+     Both halves run through the same spring so the card feels weighted. */
+  const scaleSource = useTransform(
+    scrollYProgress,
+    [0, 0.16, 0.84, 1],
+    [0.96, 1, 1, 0.96]
+  );
+  const ySource = useTransform(
+    scrollYProgress,
+    [0, 0.16, 1],
+    [40, 0, 0]
+  );
+  const cardScale = useSpring(scaleSource, {
+    stiffness: 260,
+    damping: 26,
+    mass: 0.9,
+  });
+  const cardY = useSpring(ySource, {
+    stiffness: 260,
+    damping: 26,
+    mass: 0.9,
+  });
+
+  const plateMeta = SALVA_PLATE_META[product.id];
+  const plateMetric = plateMeta
+    ? selected.specs.find((spec) => spec.label === plateMeta.specLabel)?.value
+    : undefined;
+  const machineIndex = SALVA_PRODUCT_INDEX.get(product.id) ?? 0;
+
   return (
-    <motion.article
+    <div
       id={product.id}
-      className={`salva-product${productIndex > 0 ? " salva-product--following" : ""}`}
-      aria-labelledby={titleId}
-      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: prefersReducedMotion ? 0.2 : 0.6, ease: EASE_OUT }}
+      ref={snapRef}
+      className="salva-snap-block"
+      data-machine-index={machineIndex}
     >
-      <figure className="salva-product-media">
-        <div
-          className={`salva-stage ${stageClass} salva-stage--${product.image.background}`}
-        >
-          <img
-            src={product.image.src}
-            srcSet={product.image.srcSet}
-            sizes="(max-width: 767px) 92vw, (max-width: 1023px) 86vw, 44vw"
-            alt={product.image.alt}
-            width={product.image.width}
-            height={product.image.height}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <figcaption className="salva-product-caption">
-          {product.imageCaption}
-        </figcaption>
-      </figure>
+      <motion.article
+        className="salva-product"
+        aria-labelledby={titleId}
+        style={
+          prefersReducedMotion ? undefined : { scale: cardScale, y: cardY }
+        }
+      >
+        <figure className="salva-product-media">
+          <div
+            className={`salva-stage ${stageClass} salva-stage--${
+              product.image.background
+            }${plateMeta ? " salva-stage--plate" : ""}`}
+          >
+            <img
+              src={product.image.src}
+              srcSet={product.image.srcSet}
+              sizes="(max-width: 767px) 92vw, (max-width: 1023px) 86vw, 44vw"
+              alt={product.image.alt}
+              width={product.image.width}
+              height={product.image.height}
+              loading="lazy"
+              decoding="async"
+            />
+            {plateMeta ? (
+              <div className="salva-plate">
+                <div className="salva-plate-head">
+                  <img
+                    className="salva-plate-badge"
+                    src="/assets/brands/salva.png"
+                    alt="Salva"
+                    width={1020}
+                    height={275}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="salva-plate-sheet">
+                    Technical plate · {plateMeta.sheet}/09
+                  </span>
+                </div>
+                <dl className="salva-plate-foot">
+                  <div>
+                    <dt>Model</dt>
+                    <dd>{selected.model}</dd>
+                  </div>
+                  <div>
+                    <dt>{plateMeta.specLabel}</dt>
+                    <dd>{plateMetric ?? "Not stated"}</dd>
+                  </div>
+                </dl>
+                <span
+                  className="salva-plate-corner salva-plate-corner--tl"
+                  aria-hidden="true"
+                />
+                <span
+                  className="salva-plate-corner salva-plate-corner--tr"
+                  aria-hidden="true"
+                />
+                <span
+                  className="salva-plate-corner salva-plate-corner--bl"
+                  aria-hidden="true"
+                />
+                <span
+                  className="salva-plate-corner salva-plate-corner--br"
+                  aria-hidden="true"
+                />
+              </div>
+            ) : null}
+          </div>
+          <figcaption className="salva-product-caption">
+            {product.imageCaption}
+          </figcaption>
+        </figure>
 
       <div className="salva-product-body">
         <div className="salva-product-kicker">
@@ -677,7 +1029,21 @@ const SalvaProductRow: React.FC<SalvaProductRowProps> = ({
           )}
         </div>
 
-        <div className="salva-spec-panel" id={specsId}>
+        <motion.div
+          key={selected.id}
+          className="salva-spec-panel"
+          id={specsId}
+          initial={
+            prefersReducedMotion ? false : { scale: 0.995, y: 10 }
+          }
+          animate={{ scale: 1, y: 0 }}
+          transition={{
+            type: "spring",
+            stiffness: 380,
+            damping: 30,
+            mass: 0.7,
+          }}
+        >
           <dl className="salva-key-specs">
             {selected.specs.slice(0, 4).map((spec) => (
               <div key={spec.label} className="salva-key-spec">
@@ -720,7 +1086,7 @@ const SalvaProductRow: React.FC<SalvaProductRowProps> = ({
               ) : null}
             </div>
           </details>
-        </div>
+        </motion.div>
 
         <div className="salva-product-actions">
           <a
@@ -738,7 +1104,8 @@ const SalvaProductRow: React.FC<SalvaProductRowProps> = ({
           </Link>
         </div>
       </div>
-    </motion.article>
+      </motion.article>
+    </div>
   );
 };
 

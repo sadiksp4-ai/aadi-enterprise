@@ -4,13 +4,23 @@
    Namespaced `.salva-*`; colour and type tokens come from the site palette.
    ========================================================================= */
 
-.salva {
+:root {
   --salva-stage: #0d0d0f;
-  --salva-stage-pad: clamp(1rem, 3vw, 2.5rem);
+  --salva-plate-line: rgba(243, 239, 229, 0.1);
+  --salva-plate-line-strong: rgba(243, 239, 229, 0.14);
+  --salva-plate-line-light: rgba(126, 32, 37, 0.14);
+  --salva-plate-ink-dark: #f3efe5;
+  --salva-plate-muted-dark: rgba(243, 239, 229, 0.66);
+  --salva-mask-solid: #0a0a0c;
 }
 
-html[data-theme="light"] .salva {
-  --salva-stage: #F3EFE5;
+html[data-theme="light"] {
+  --salva-stage: #f3efe5;
+  --salva-plate-line: var(--salva-plate-line-light);
+}
+
+.salva {
+  --salva-stage-pad: clamp(1rem, 3vw, 2.5rem);
 }
 
 /* A — Hero ---------------------------------------------------------------- */
@@ -141,9 +151,10 @@ html[data-theme="light"] .salva {
 /* The stage has a fixed height, so the image is absolutely placed inside the
    content box: a percentage height on an in-flow grid item does not resolve
    against that fixed height, which let tall cut-outs overflow and clip. */
-.salva-stage img {
+.salva-stage > img {
   position: absolute;
   inset: var(--salva-stage-pad);
+  z-index: 1;
   display: block;
   width: calc(100% - var(--salva-stage-pad) * 2);
   height: calc(100% - var(--salva-stage-pad) * 2);
@@ -155,9 +166,9 @@ html[data-theme="light"] .salva {
 }
 
 .salva-stage--black {
-  /* The source photographs for these models are shot on pure black. Matching
-     the stage to #000 lets the studio plate blend into the frame instead of
-     showing a darker rectangle inside it. */
+  /* The source photographs for these models are shot on black. Matching the
+     stage keeps the studio plate blending into the frame rather than showing
+     a rectangle inside it. */
   background: #000;
 }
 
@@ -251,6 +262,9 @@ html[data-theme="light"] .salva {
 /* C — Category navigation ------------------------------------------------- */
 
 .salva-cat-nav {
+  position: sticky;
+  top: 4.25rem;
+  z-index: 30;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background: var(--background-secondary);
@@ -275,7 +289,7 @@ html[data-theme="light"] .salva {
 
 .salva-cat-nav ul {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.15rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -290,9 +304,9 @@ html[data-theme="light"] .salva {
 .salva-cat-link {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   min-height: 44px;
-  padding: 0.55rem 0.8rem;
+  padding: 0.55rem 0.62rem;
   border: 1px solid transparent;
   color: var(--ink-2);
   font-family: var(--font-secondary);
@@ -308,6 +322,25 @@ html[data-theme="light"] .salva {
 .salva-cat-link:hover {
   border-color: var(--line);
   color: var(--ink);
+}
+
+.salva-cat-link.is-active {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--ink);
+}
+
+.salva-cat-link.is-active .salva-cat-number {
+  color: var(--accent-hover);
+}
+
+.salva-cat-link.is-active .salva-cat-count {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+.salva-cat-link--all {
+  font-weight: 700;
 }
 
 .salva-cat-number {
@@ -396,12 +429,6 @@ html[data-theme="light"] .salva {
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: start;
   gap: clamp(2rem, 4.5vw, 4.5rem);
-}
-
-.salva-product--following {
-  margin-top: clamp(3rem, 6vw, 5rem);
-  padding-top: clamp(3rem, 6vw, 5rem);
-  border-top: 1px solid var(--line);
 }
 
 .salva-product-media {
@@ -787,6 +814,403 @@ html[data-theme="light"] .salva {
 }
 
 /* -------------------------------------------------------------------------
+   Collection choreography — snap, jump rail and drafting plates
+   ---------------------------------------------------------------------- */
+
+.salva-zone {
+  position: relative;
+}
+
+/* A snap point per machine. The transform film runs on the inner article, so
+   the spring never shifts the snap target itself. The shared page layer gives
+   every [id] the navbar offset; snap blocks opt out so "center" means centre. */
+.salva-snap-block {
+  display: flex;
+  align-items: center;
+}
+
+.px .salva-snap-block[id] {
+  scroll-margin-top: 0;
+}
+
+/* The space between machines is a block margin, outside the snap area, so
+   "center" always means the centre of the card itself. The rule sits halfway
+   up that gap instead of riding on the next card's heading. */
+.salva-snap-block + .salva-snap-block {
+  position: relative;
+  margin-top: clamp(6rem, 12vw, 10rem);
+}
+
+.salva-snap-block + .salva-snap-block::before {
+  content: "";
+  position: absolute;
+  top: calc(clamp(6rem, 12vw, 10rem) / -2);
+  right: 0;
+  left: 0;
+  border-top: 1px solid var(--line);
+}
+
+.salva-snap-block > .salva-product {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  /* The document is the only non-trapping scrollport here. The class is added
+     by the component while #collection is on screen, so the rest of the page
+     scrolls without snap. */
+  html.salva-snap-on {
+    scroll-snap-type: y proximity;
+  }
+
+  /* Snap centring has to account for the fixed navbar and the sticky bar,
+     otherwise a full-height card centres its own title behind them. */
+  html.salva-snap-on:not(.salva-snap-paused) {
+    scroll-padding-top: 9rem;
+  }
+
+  /* Anchor navigation asks for a heading, not a machine centre. */
+  html.salva-snap-on.salva-snap-paused {
+    scroll-snap-type: none;
+  }
+
+  .salva-snap-block {
+    min-height: calc(100svh - 10rem);
+    scroll-snap-align: center;
+  }
+
+  /* Below this height the cards are taller than the usable area, so centre
+     alignment would hide their headings. Start alignment keeps them visible. */
+  @media (max-height: 860px) {
+    .salva-snap-block {
+      scroll-snap-align: start;
+    }
+  }
+
+  /* A snapped card has to fit the space under the two bars, or its actions
+     land below the fold. This is the desktop density, mobile keeps the air. */
+  .salva-product-desc {
+    margin-bottom: 1.15rem;
+    line-height: 1.65;
+  }
+
+  .salva-features {
+    margin-bottom: 1.25rem;
+  }
+
+  .salva-features li {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .salva-model-block {
+    margin-bottom: 1.1rem;
+  }
+
+  .salva-key-spec {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .salva-details summary {
+    min-height: 44px;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .salva-product-actions {
+    margin-top: 1.1rem;
+  }
+
+  .salva-stage--standard {
+    height: clamp(420px, 42vw, 560px);
+  }
+
+  .salva-stage--tall {
+    height: clamp(520px, 50vw, 660px);
+  }
+
+  .salva-stage--wide {
+    height: clamp(300px, 27vw, 380px);
+  }
+}
+
+/* Sticky category links meet the sticky bar, not the fixed navbar. */
+.px .salva-category[id],
+#collection {
+  scroll-margin-top: 9rem;
+}
+
+/* Jump rail ---------------------------------------------------------------- */
+
+.salva-rail {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .salva-rail {
+    position: fixed;
+    top: 50%;
+    right: max(0.5rem, min(2rem, calc((100vw - var(--content-max)) / 2 - 4.5rem)));
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.7rem 0.35rem;
+    border: 1px solid var(--line);
+    background: rgba(var(--ivory-rgb), 0.02);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transform: translateY(-50%);
+  }
+
+  .salva-rail-title {
+    margin: 0;
+    font-family: var(--font-secondary);
+    font-size: 0.62rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--ink-3);
+  }
+
+  .salva-rail ol {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .salva-rail ol::before {
+    content: "";
+    position: absolute;
+    top: 0.9rem;
+    bottom: 0.9rem;
+    left: 0.4rem;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .salva-rail li {
+    display: flex;
+  }
+
+  .salva-rail-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 2.5rem;
+    min-height: 2rem;
+    padding: 0.25rem 0.2rem 0.25rem 0.85rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink-3);
+    font-family: var(--font-secondary);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    cursor: pointer;
+    transition: color var(--transition-base);
+  }
+
+  .salva-rail-btn::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.4rem;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+    transition: transform var(--transition-base);
+  }
+
+  .salva-rail-btn:hover,
+  .salva-rail-btn:focus-visible {
+    color: var(--ink);
+  }
+
+  .salva-rail-btn:focus-visible {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 1px;
+    border-radius: 2px;
+  }
+
+  .salva-rail-btn.is-active {
+    color: var(--accent-hover);
+  }
+
+  .salva-rail-btn.is-active::before {
+    background: var(--accent-hover);
+    transform: translate(-50%, -50%) scale(1.9);
+  }
+
+  .salva-rail-btn:active::before {
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+}
+
+/* Drafting plates --------------------------------------------------------- */
+
+.salva-stage--plate {
+  --salva-plate-ink: var(--ink);
+  --salva-plate-muted: var(--ink-3);
+}
+
+.salva-stage--black.salva-stage--plate {
+  --salva-plate-line: var(--salva-plate-line-strong);
+  --salva-plate-ink: var(--salva-plate-ink-dark);
+  --salva-plate-muted: var(--salva-plate-muted-dark);
+}
+
+.salva-stage--plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: linear-gradient(
+      to right,
+      var(--salva-plate-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--salva-plate-line) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 42%,
+    transparent 26%,
+    var(--salva-mask-solid) 84%
+  );
+  mask-image: radial-gradient(
+    ellipse at 50% 42%,
+    transparent 26%,
+    var(--salva-mask-solid) 84%
+  );
+  pointer-events: none;
+}
+
+.salva-plate {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  color: var(--salva-plate-ink);
+  pointer-events: none;
+}
+
+.salva-plate-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.salva-plate-badge {
+  display: block;
+  width: clamp(52px, 6vw, 70px);
+  height: auto;
+}
+
+.salva-plate-sheet {
+  font-family: var(--font-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-align: right;
+  color: var(--salva-plate-muted);
+}
+
+.salva-plate-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+}
+
+.salva-plate-foot > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.salva-plate-foot > div:last-child {
+  text-align: right;
+}
+
+.salva-plate-foot dt {
+  margin: 0;
+  font-family: var(--font-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  color: var(--salva-plate-muted);
+}
+
+.salva-plate-foot dd {
+  margin: 0;
+  font-family: var(--font-secondary);
+  font-size: clamp(0.72rem, 1vw, 0.86rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--salva-plate-ink);
+}
+
+.salva-plate-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 0 solid var(--salva-plate-line);
+}
+
+.salva-plate-corner--tl {
+  top: 0.45rem;
+  left: 0.45rem;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.salva-plate-corner--tr {
+  top: 0.45rem;
+  right: 0.45rem;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.salva-plate-corner--bl {
+  bottom: 0.45rem;
+  left: 0.45rem;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.salva-plate-corner--br {
+  right: 0.45rem;
+  bottom: 0.45rem;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.salva-snap-on {
+    scroll-snap-type: none;
+  }
+
+  .salva-rail-btn,
+  .salva-rail-btn::before {
+    transition: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
    Tablet
    ---------------------------------------------------------------------- */
 
@@ -795,7 +1219,7 @@ html[data-theme="light"] .salva {
   .salva-intro-grid,
   .salva-collection-head,
   .salva-why-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 
@@ -935,11 +1359,31 @@ html[data-theme="light"] .salva {
     grid-template-columns: 2rem minmax(0, 1fr);
     gap: 1rem;
   }
+
+  .salva-plate {
+    padding: 0.6rem 0.7rem;
+  }
+
+  .salva-plate-badge {
+    width: 46px;
+  }
+
+  .salva-plate-sheet {
+    font-size: 0.62rem;
+  }
+
+  .salva-plate-foot dd {
+    font-size: 0.72rem;
+  }
 }
 
 @media (max-width: 559px) {
   .salva-hero-brand {
     gap: 0.75rem;
+  }
+
+  .salva-plate-sheet {
+    display: none;
   }
 
   .salva-hero-brand span {
