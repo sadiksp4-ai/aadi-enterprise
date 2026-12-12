@@ -10,10 +10,24 @@ import { SITE_URL } from "../components/Seo/Seo";
 
 export type CatalogOrientation = "landscape" | "portrait";
 
+/**
+ * A named product or cutlery series printed on a page, optionally with its
+ * item code. Used by the Enquire panel alongside the page's `skus`, so buyers
+ * can pick uncoded items like "ALASKA – Titanium Gold Finish" or
+ * "3 Tier Risers" that have no code to search for.
+ */
+export type CatalogItem = {
+  label: string;
+  sku?: string;
+  kind?: "series" | "product";
+};
+
 export type CatalogPage = {
   page: number;
   image: string;
   skus: string[];
+  /** Named products/series extracted from the page text layer. */
+  items?: CatalogItem[];
   text: string;
   /** Rendered image width in pixels, when the index provides it. */
   width?: number;
@@ -29,6 +43,8 @@ export type CatalogIndex = {
   subtitle?: string;
   slug?: string;
   orientation?: CatalogOrientation;
+  /** Optional hub-card cover thumbnail (e.g. a front-cover crop of page 1). */
+  cover?: string;
   pages: CatalogPage[];
 };
 

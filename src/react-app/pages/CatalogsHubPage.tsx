@@ -102,14 +102,23 @@ export default function CatalogsHubPage() {
                     <img
                       src={getAssetUrl(catalog.coverImage)}
                       alt={`Cover of the ${catalog.title}`}
-                      width={catalog.orientation === "landscape" ? 1600 : 1240}
-                      height={catalog.orientation === "landscape" ? 894 : 1754}
+                      width={
+                        catalog.coverWidth ??
+                        (catalog.orientation === "landscape" ? 1600 : 1240)
+                      }
+                      height={
+                        catalog.coverHeight ??
+                        (catalog.orientation === "landscape" ? 894 : 1754)
+                      }
                       loading="lazy"
                       decoding="async"
                     />
                     <span className="ch-cover-badge">{catalog.pageCount} pages</span>
                     <span className="ch-cover-format">
-                      {catalog.orientation === "landscape" ? "Widescreen slides" : "Portrait spreads"}
+                      {catalog.formatLabel ??
+                        (catalog.orientation === "landscape"
+                          ? "Widescreen slides"
+                          : "Portrait spreads")}
                     </span>
                   </Link>
 

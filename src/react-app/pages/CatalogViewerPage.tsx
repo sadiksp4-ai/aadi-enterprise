@@ -33,6 +33,14 @@ import "./CatalogViewerPage.css";
 
 type ZoomLevel = 1 | 1.5 | 2;
 
+/** One row in the Enquire dropdown: a named item/series or a bare item code. */
+type EnquiryChoice = {
+  value: string;
+  label: string;
+  kind: "series" | "product" | "sku";
+  sku?: string;
+};
+
 const ZOOM_LEVELS: ZoomLevel[] = [1, 1.5, 2];
 const DEFAULT_PAGE_RATIO = 1.414;
 const FLIP_DURATION_MS = 700;
@@ -70,7 +78,7 @@ export default function CatalogViewerPage() {
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [jumpValue, setJumpValue] = useState("");
-  const [inquirySku, setInquirySku] = useState("");
+  const [inquiryChoice, setInquiryChoice] = useState("");
   const [inquiryQty, setInquiryQty] = useState("1");
   const [inquiryNote, setInquiryNote] = useState("");
 
@@ -107,7 +115,7 @@ export default function CatalogViewerPage() {
     setQuery("");
     setSearchOpen(false);
     setZoom(1);
-    setInquirySku("");
+    setInquiryChoice("");
     setInquiryNote("");
     const initial = requestedPage ?? 1;
     currentRef.current = initial;
@@ -294,12 +302,53 @@ export default function CatalogViewerPage() {
   }, [current, pages]);
 
   useEffect(() => {
-    // A SKU chosen on one page must not follow the reader to the next page.
-    setInquirySku("");
+    // A product chosen on one page must not follow the reader to the next page.
+    setInquiryChoice("");
   }, [current]);
 
   const rightPage = !singlePage && current > 1 && current + 1 <= total ? current + 1 : null;
   const spreadPages = rightPage ? [current, rightPage] : [current];
+
+  /**
+   * Everything a buyer can enquire about on the visible spread: named products
+   * and cutlery series first, then any item codes that are not already covered
+   * by a named item. Pages with neither fall back to a page-level enquiry.
+   */
+  const enquiryChoices = useMemo<EnquiryChoice[]>(() => {
+    if (!pages) return [];
+    const choices: EnquiryChoice[] = [];
+    const seen = new Set<string>();
+    const coveredSkus = new Set<string>();
+
+    const add = (label: string, kind: EnquiryChoice["kind"], sku?: string) => {
+      const clean = label.trim();
+      const key = clean.toLowerCase();
+      if (!clean || seen.has(key)) return;
+      seen.add(key);
+      choices.push({ value: `choice-${choices.length}`, label: clean, kind, sku });
+      if (sku) coveredSkus.add(sku.toLowerCase());
+    };
+
+    spreadPages.forEach((page) => {
+      pages[page - 1]?.items?.forEach((item) =>
+        add(item.label, item.kind ?? "product", item.sku),
+      );
+    });
+    spreadPages.forEach((page) => {
+      pages[page - 1]?.skus?.forEach((sku) => {
+        if (!coveredSkus.has(sku.toLowerCase())) add(sku, "sku", sku);
+      });
+    });
+
+    return choices;
+    // spreadPages is derived from current/rightPage
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pages, current, rightPage]);
+
+  const hasEnquiryChoices = enquiryChoices.length > 0;
+  const selectedChoice =
+    enquiryChoices.find((choice) => choice.value === inquiryChoice) ?? null;
+
   const spreadSkus = useMemo(() => {
     if (!pages) return [];
     const set = new Set<string>();
@@ -308,6 +357,14 @@ export default function CatalogViewerPage() {
     // spreadPages is derived from current/rightPage
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pages, current, rightPage]);
+
+  const spreadItemLabels = useMemo(
+    () =>
+      enquiryChoices
+        .filter((choice) => choice.kind !== "sku")
+        .map((choice) => choice.label),
+    [enquiryChoices],
+  );
 
   const pageEntry = pages?.[current - 1];
   const pageLabel = pageEntry?.label?.trim() || "";
@@ -322,7 +379,10 @@ export default function CatalogViewerPage() {
     `Browse page ${indicator} of the ${catalogTitle}.`,
     pageLabel ? `${pageLabel}.` : null,
     spreadSkus.length ? `Product codes: ${spreadSkus.slice(0, 6).join(", ")}.` : null,
-    "Search by SKU and enquire on WhatsApp.",
+    !spreadSkus.length && spreadItemLabels.length
+      ? `Products: ${spreadItemLabels.slice(0, 4).join(", ")}.`
+      : null,
+    "Search by product, series or code, and enquire on WhatsApp.",
   ]
     .filter(Boolean)
     .join(" ");
@@ -412,16 +472,18 @@ export default function CatalogViewerPage() {
   const enquiryMessage = [
     `Hello Aadi Enterprises! I'm looking at ${pageReference}.`,
     `Link: ${pageUrl}`,
-    spreadSkus.length
-      ? inquirySku === "other"
-        ? "SKU: not listed on this page (see note)"
-        : inquirySku
-          ? `SKU: ${inquirySku}`
-          : null
-      : "No product code on this page — please advise on this solution.",
-    spreadSkus.length ? `Quantity: ${inquiryQty || "1"}` : null,
+    hasEnquiryChoices
+      ? selectedChoice
+        ? `Product / Series: ${selectedChoice.label}`
+        : "Product / Series: see note"
+      : "No product code or product name on this page — please advise on this solution.",
+    selectedChoice?.sku &&
+    !selectedChoice.label.toLowerCase().includes(selectedChoice.sku.toLowerCase())
+      ? `SKU: ${selectedChoice.sku}`
+      : null,
+    hasEnquiryChoices ? `Quantity: ${inquiryQty || "1"}` : null,
     inquiryNote.trim() ? `Note: ${inquiryNote.trim()}` : null,
-    spreadSkus.length
+    hasEnquiryChoices
       ? "Please share pricing and availability."
       : "Please share details and availability for this solution.",
   ]
@@ -756,15 +818,18 @@ export default function CatalogViewerPage() {
             </div>
 
             <div className="cv-inquiry-body">
-              {spreadSkus.length > 0 ? (
+              {hasEnquiryChoices ? (
                 <>
                   <label className="cv-field">
-                    <span>Product SKU</span>
-                    <select value={inquirySku} onChange={(event) => setInquirySku(event.target.value)}>
-                      <option value="">Select a SKU on this page</option>
-                      {spreadSkus.map((sku) => (
-                        <option key={sku} value={sku}>
-                          {sku}
+                    <span>Product / Series</span>
+                    <select
+                      value={inquiryChoice}
+                      onChange={(event) => setInquiryChoice(event.target.value)}
+                    >
+                      <option value="">Select a product or SKU on this page</option>
+                      {enquiryChoices.map((choice) => (
+                        <option key={choice.value} value={choice.value}>
+                          {choice.label}
                         </option>
                       ))}
                       <option value="other">Not listed / other</option>
@@ -791,8 +856,8 @@ export default function CatalogViewerPage() {
                     Page {indicator} of {total || "—"}
                   </span>
                   <p className="cv-page-ref-note">
-                    This page has no product codes. Your WhatsApp message will name this exact
-                    page so our team can respond with the right solution.
+                    This cover or intro page lists no products. Your WhatsApp message will name
+                    this exact page so our team can respond with the right solution.
                   </p>
                 </div>
               )}
@@ -804,8 +869,8 @@ export default function CatalogViewerPage() {
                   value={inquiryNote}
                   onChange={(event) => setInquiryNote(event.target.value)}
                   placeholder={
-                    spreadSkus.length
-                      ? "Product name, size, or any other detail"
+                    hasEnquiryChoices
+                      ? "Finish, size, or any other detail"
                       : "Site, capacity, quantity or any requirement detail"
                   }
                 />

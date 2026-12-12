@@ -11,8 +11,13 @@ export type CatalogEntry = {
   subtitle: string;
   category: CatalogCategory;
   pageCount: number;
-  /** Always the first rendered page of the catalogue. */
+  /** Cover thumbnail shown on `/catalogs`; usually the first rendered page. */
   coverImage: string;
+  /** Intrinsic size of `coverImage`, so the card reserves the right box. */
+  coverWidth?: number;
+  coverHeight?: number;
+  /** Overrides the hub-card format caption (defaults to orientation wording). */
+  formatLabel?: string;
   orientation: CatalogOrientation;
   description: string;
 };
@@ -24,7 +29,7 @@ export type CatalogEntry = {
  *   1. `python scripts/extract-catalog.py --slug <slug>` (or `--all`)
  *   2. Add one entry below.
  */
-export const CATALOGS = [
+export const CATALOGS: readonly CatalogEntry[] = [
   {
     slug: "tramontina",
     title: "Tramontina Hospitality Catalogue",
@@ -74,7 +79,24 @@ export const CATALOGS = [
     description:
       "A seven-page sourcing guide across accommodation, front office, housekeeping, food and beverage, professional kitchens, banquet operations and commercial laundry.",
   },
-] as const satisfies readonly CatalogEntry[];
+  {
+    slug: "shapes-cutlery-2026",
+    title: "Shapes Cutlery — Product Catalogue 2026",
+    shortTitle: "Shapes Cutlery",
+    subtitle: "Because Every Table Makes a Statement",
+    category: "Hospitality & Tableware",
+    pageCount: 108,
+    // Page 1 is a back + front cover spread; the extractor crops the front
+    // cover for the card while the viewer keeps the full spread.
+    coverImage: "/catalogs/shapes-cutlery-2026/cover.webp",
+    coverWidth: 720,
+    coverHeight: 1024,
+    formatLabel: "Landscape spreads",
+    orientation: "landscape",
+    description:
+      "The complete Shapes 2026 cutlery and tabletop range: Oraya fine-dining collections, everyday stainless steel, buffet and serving ware, plus the KOKO housekeeping line. Search 450+ item codes and enquire from any page.",
+  },
+] satisfies readonly CatalogEntry[];
 
 export const CATALOG_CATEGORIES: readonly CatalogCategory[] = [
   "Hospitality & Tableware",

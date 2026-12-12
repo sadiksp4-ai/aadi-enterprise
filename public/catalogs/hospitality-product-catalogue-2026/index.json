@@ -13,6 +13,7 @@
       "orientation": "landscape",
       "label": "AADI",
       "skus": [],
+      "items": [],
       "text": "AADI\nENTERPRISES"
     },
     {
@@ -23,6 +24,72 @@
       "orientation": "landscape",
       "label": "",
       "skus": [],
+      "items": [
+        {
+          "label": "Faux Leather Products",
+          "kind": "product"
+        },
+        {
+          "label": "Garland Stands",
+          "kind": "product"
+        },
+        {
+          "label": "Baggage Nets",
+          "kind": "product"
+        },
+        {
+          "label": "Queue Managers",
+          "kind": "product"
+        },
+        {
+          "label": "Magazine Racks",
+          "kind": "product"
+        },
+        {
+          "label": "Newspapers Stands",
+          "kind": "product"
+        },
+        {
+          "label": "Portable Scanners",
+          "kind": "product"
+        },
+        {
+          "label": "Counterfeit Currency",
+          "kind": "product"
+        },
+        {
+          "label": "Lobby Phones",
+          "kind": "product"
+        },
+        {
+          "label": "Commercial Monitor",
+          "kind": "product"
+        },
+        {
+          "label": "Signage Stands",
+          "kind": "product"
+        },
+        {
+          "label": "Bell Desk Items",
+          "kind": "product"
+        },
+        {
+          "label": "Umbrella Stand",
+          "kind": "product"
+        },
+        {
+          "label": "Information Display",
+          "kind": "product"
+        },
+        {
+          "label": "Luggage Trolley",
+          "kind": "product"
+        },
+        {
+          "label": "First Aid/Emergency",
+          "kind": "product"
+        }
+      ],
       "text": "AADI\nENTERPRISES \nFaux Leather Products\nWheel Chairs &\nStretchers\nGarland Stands\nBaggage Nets\nQueue Managers\nMagazine Racks\nNewspapers Stands\nPortable Scanners\nCounterfeit Currency\nMachines\nLobby Phones\nCommercial Monitor\nSignage Stands\nBell Desk Items\nUmbrella Stand\nInformation Display\nLuggage Trolley \nFirst Aid/Emergency\nMattress Topper &\nProtector\nBed Skirting\nBedsheets\nDuvet & Duvet Cover\nPillow & Pillow Cover\nBolster & Bolster\nCover\nBed Throw\nCushion Cover\nBlanket.\nGood Night Mat\nTowels Assortment\nPillow Protector\nBedroom Slippers\nBath Robe\nBath Mat\nFace Towel\nHand Towel\nBath Towel\nMinibar\nDigital Safe\nTea Kettle\nCofee Machine\nTray Sets\nWireless Station\nWeighing Scale\nLuggage Rack\nCoat Hangers\nShirt Hangers\nShoe Horn\nSkirt Hangers\nCoat Brush\nShoe Tree\nCoaster\nNotepad Holder\nLaundry Basket\nShoe Basket\nTerry Basket\nRemote Holder\nTissue Box Holder\nSoap Dish\nCotton Jar\nAmenity Tray\nBath Salt Jar\nComplementary Items\nBath Tub Caddy\nStationery Box\nIn-Room Dining Folder \nUmbrella\nStationery Box\nCofee & Tea\nAccessories\nTissue Dispenser\nDocking Station\nDefogger\nHair Dryer\nHot Water\nDispenser\nAlarm Clock\nIron & Iron Board\nEmergency Torch\nShaving Mirror\nWheel Chairs (Foldable)\nMinbar Price\nHolder"
     },
     {
@@ -33,6 +100,72 @@
       "orientation": "landscape",
       "label": "",
       "skus": [],
+      "items": [
+        {
+          "label": "CLEANING SOLUTIONS",
+          "kind": "product"
+        },
+        {
+          "label": "Electronic Sweeper",
+          "kind": "product"
+        },
+        {
+          "label": "Electrostatic Sprayer",
+          "kind": "product"
+        },
+        {
+          "label": "Floor Cleaning",
+          "kind": "product"
+        },
+        {
+          "label": "Cleaning Caddy",
+          "kind": "product"
+        },
+        {
+          "label": "Micro Fibre Products",
+          "kind": "product"
+        },
+        {
+          "label": "High Pressure",
+          "kind": "product"
+        },
+        {
+          "label": "Steam Pressure Cleaner",
+          "kind": "product"
+        },
+        {
+          "label": "Carpet Blower",
+          "kind": "product"
+        },
+        {
+          "label": "Minibar Trolley",
+          "kind": "product"
+        },
+        {
+          "label": "Linen Cart",
+          "kind": "product"
+        },
+        {
+          "label": "Rail Linen Trolley",
+          "kind": "product"
+        },
+        {
+          "label": "Janitor Cart",
+          "kind": "product"
+        },
+        {
+          "label": "Hand Truck",
+          "kind": "product"
+        },
+        {
+          "label": "Hand Dryer",
+          "kind": "product"
+        },
+        {
+          "label": "Baby Changing",
+          "kind": "product"
+        }
+      ],
       "text": "HOUSEKEEPING &\nCLEANING SOLUTIONS\nClean Spaces. Better Experiences.\nAADI\nENTERPRISES \nElectronic Sweeper\nElectrostatic Sprayer\nFloor Cleaning \nChemicals\nCleaning Caddy\nMicro Fibre Products\nHigh Pressure \nCleaner\nSteam Pressure Cleaner\nCarpet Blower\nHousekeeping\nTrolley\nMinibar Trolley \nLinen Cart\nRail Linen Trolley\nJanitor Cart\nHand Truck\nHand Dryer\nSignage.\nBaby Changing \nStation\nDispensers\nUmbrella Stand\nInfant bathtubs\nBaby Crib\nShoe Shine Machine\nJiffy Steamer\nRollaway Bed\nCoat Stand\nBaby Chair\nScrubbing Machine\nBaby Booster\nBaby Accessories\nRoom Heater\nDifuser\nCoat Rack\nYoga Mat\nMosquito\nRepellent\nHumidifier\nAir Purifier\nDehumidifier\nRecycling Bin\nLinen Bin\nWaste segregation \nbins\nMedical\nWaste Bin\nIndustrial\nDustbin\nAsh Um\nSmoke Tray\nPublic Area Dustbin\nBathroom \nDustbin\nDustbin\nCarpet Extraction Machine\nFloor Cleaner\nWet & Dry\nVacuum Cleaner\nWindow Cleaning Tools\nOutdoor Cleaning Tools\nScrubbing Tools\nMops & Micro Fibre\nFloor Signs\nBucket Wringer\nLaundry Trolley"
     },
     {
@@ -43,6 +176,72 @@
       "orientation": "landscape",
       "label": "",
       "skus": [],
+      "items": [
+        {
+          "label": "Table Lamps",
+          "kind": "product"
+        },
+        {
+          "label": "Candle Holders",
+          "kind": "product"
+        },
+        {
+          "label": "Salt & Pepper Mills",
+          "kind": "product"
+        },
+        {
+          "label": "Serving Cutlery",
+          "kind": "product"
+        },
+        {
+          "label": "Center Pieces",
+          "kind": "product"
+        },
+        {
+          "label": "Ice Buckets",
+          "kind": "product"
+        },
+        {
+          "label": "Bitters Bottles",
+          "kind": "product"
+        },
+        {
+          "label": "Bar Spoons & Stirrers",
+          "kind": "product"
+        },
+        {
+          "label": "Mixing Glasses",
+          "kind": "product"
+        },
+        {
+          "label": "Chafing Dish",
+          "kind": "product"
+        },
+        {
+          "label": "Coffee & Tea Urns",
+          "kind": "product"
+        },
+        {
+          "label": "Cake Stands",
+          "kind": "product"
+        },
+        {
+          "label": "Metal Props",
+          "kind": "product"
+        },
+        {
+          "label": "Cast Ironware",
+          "kind": "product"
+        },
+        {
+          "label": "Serving Trays",
+          "kind": "product"
+        },
+        {
+          "label": "Bread Baskets",
+          "kind": "product"
+        }
+      ],
       "text": "AADI\nENTERPRISES \nCutlery\nCrockery\nGlassware\nTable Lamps\nCandle Holders\nSalt & Pepper Mills\nServing Cutlery\nVases &\nCenter Pieces\nBar Tools &\nAccessories\nIce Buckets\nDrinkware\nBitters Bottles\n& Bottle Tops\nStrainers\nBar Spoons & Stirrers\nJiggers\nMixing Glasses\nShakers\nChafing Dish\nCoffee & Tea Urns\nCake Stands\nWooden &\n Metal Props\nCast Ironware\nRisers\nServing Trays\nDispensers\nBread Baskets\nSnack Warmers\n& Dusters\nWiping Sheets\nTable Runners\nWaiters Cloths\n& Underlays\nMolton Overlays\nTable Mats\nFrills\nTablecloths\nAssorted Napkins\nChair Bows\nChair Half Covers\nChair Covers"
     },
     {
@@ -53,6 +252,72 @@
       "orientation": "landscape",
       "label": "",
       "skus": [],
+      "items": [
+        {
+          "label": "Induction Cooking",
+          "kind": "product"
+        },
+        {
+          "label": "Griddles & Fryers",
+          "kind": "product"
+        },
+        {
+          "label": "Cooking Ranges",
+          "kind": "product"
+        },
+        {
+          "label": "Combi Ovens",
+          "kind": "product"
+        },
+        {
+          "label": "Tilting Bratt Pans",
+          "kind": "product"
+        },
+        {
+          "label": "Boiling Pans",
+          "kind": "product"
+        },
+        {
+          "label": "Food Processors",
+          "kind": "product"
+        },
+        {
+          "label": "Planetary Mixers",
+          "kind": "product"
+        },
+        {
+          "label": "Preparation Machines",
+          "kind": "product"
+        },
+        {
+          "label": "Dish Racks",
+          "kind": "product"
+        },
+        {
+          "label": "Soil Scrapping Tables Glass",
+          "kind": "product"
+        },
+        {
+          "label": "Utensil Washers",
+          "kind": "product"
+        },
+        {
+          "label": "Hood Type Rack",
+          "kind": "product"
+        },
+        {
+          "label": "Type Rack",
+          "kind": "product"
+        },
+        {
+          "label": "Conveyor Type",
+          "kind": "product"
+        },
+        {
+          "label": "Pass Through",
+          "kind": "product"
+        }
+      ],
       "text": "AADI\nENTERPRISES \nInduction Cooking\nGriddles & Fryers\nCooking Ranges\nCombi Ovens\nSalamanders\nTilting Bratt Pans\nBoiling Pans\nFood Processors\nPlanetary Mixers\nSlicers\nVegetable\nPreparation Machines\nDish Racks\n& Accessories\nSoil Scrapping Tables\n& Pre-Rinse Units\nGlass Washers\nUtensil Washers\nHood Type\nDishwashers\nRack Type\nDishwashers\nConveyor Type\nDishwashers\nDishwashers\nPass Through\nUndercounter\nDishwashers\nUpright Chillers\n& Freezers\nUnder Counter Units\nPrep Tables\nSalad Counters\nDisplay Chillers\nIce Machines\nRefrigerated Counters\nCold Rooms\nWine Coolers\nBlast Chillers\nWork Tables\nWall Shelves\nStorage Racks\nPot Racks\nTrolleys\nSinks & Sink Units\nExhaust Hoods\nDucting & Ventilation\nCustom Fabrication\nPots & Pans\nChef Knives\nPrep Tools\nGastronorm Pans\nColanders & Strainers\nMeasuring Tools\nBakeware\nKitchen Accessories\nStorage Containers\nSafety Accessories\nAccessories\nPest Control\nHand Wash \nStations \nService Trolleys\nInsulated Cariers\nRacks & Shelving\nFood Storage\nContainers\nFood Bins \nUtensils\nIngredient Trolleys \nStackable Crates\nSanitizing \nSolutions \nDrainage Systems"
     },
     {
@@ -63,6 +328,72 @@
       "orientation": "landscape",
       "label": "",
       "skus": [],
+      "items": [
+        {
+          "label": "Washer-Extractors",
+          "kind": "product"
+        },
+        {
+          "label": "Front-Load & Top-Load",
+          "kind": "product"
+        },
+        {
+          "label": "Washing Machines",
+          "kind": "product"
+        },
+        {
+          "label": "Tunnel Washers",
+          "kind": "product"
+        },
+        {
+          "label": "Water-Softening",
+          "kind": "product"
+        },
+        {
+          "label": "Chemical Dosing",
+          "kind": "product"
+        },
+        {
+          "label": "Sorting Tables",
+          "kind": "product"
+        },
+        {
+          "label": "Overhead Laundry",
+          "kind": "product"
+        },
+        {
+          "label": "Hydro-Extractors",
+          "kind": "product"
+        },
+        {
+          "label": "Drying Cabinets",
+          "kind": "product"
+        },
+        {
+          "label": "Stacker/Linen Transport",
+          "kind": "product"
+        },
+        {
+          "label": "Bulk Linen Carts",
+          "kind": "product"
+        },
+        {
+          "label": "Linen Bins",
+          "kind": "product"
+        },
+        {
+          "label": "Roll Containers",
+          "kind": "product"
+        },
+        {
+          "label": "Tumble Dryers",
+          "kind": "product"
+        },
+        {
+          "label": "Flatwork Ironers",
+          "kind": "product"
+        }
+      ],
       "text": "AADI\nENTERPRISES \nIndustrial\nWasher-Extractors\nFront-Load & Top-Load\nWashing Machines\nTunnel Washers\n(High Capacity)\nWater-Softening\nUnits\nChemical Dosing\nSystems\nSorting Tables\nOverhead Laundry\nTrolleys\nHydro-Extractors\nDrying Cabinets\nStacker/Linen Transport\nBulk Linen Carts\nLinen Bins\nRoll Containers\nTrolleys\nIndustrial\nTumble Dryers\nFlatwork Ironers\nVacuum Ironing Tables\nSteam Irons\n(Professional)\nGarment Steam Presses\n(Mannequin/Press)\nAutomatic Folding\nMachines\nManual Folding Tables\nFinishing Trolleys\nGarment Finishing\nSystems\nLaundry Bags\n(Various Sizes)\nHangers\nHanger Racks\nLinen Cages\nPoly Trolleys\nTowel Trolleys\nService Trolleys\nDetergents\nFabric Softeners\nBleach & Destainers\nSpill Kits & Safety\nSpecialty Chemicals\nSanitizers"
     },
     {
@@ -73,6 +404,7 @@
       "orientation": "landscape",
       "label": "Ashirwad Complex, Ground Floor Shop No. 14, Barane Rd, Parge Chowk,",
       "skus": [],
+      "items": [],
       "text": "Ashirwad Complex, Ground Floor Shop No. 14, Barane Rd, Parge Chowk,\nMangalwar Peth, Pune, Maharashtra 411011"
     }
   ]
