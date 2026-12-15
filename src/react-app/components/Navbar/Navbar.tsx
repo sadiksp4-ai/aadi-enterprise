@@ -8,6 +8,11 @@ import GlobalSearch from "../Search/GlobalSearch";
 import { MorphingButton } from "../ui/morphing-button";
 import { DirectionalTooltip } from "../ui/directional-tooltip";
 import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
+import {
+  ENABLE_CHRISTMAS_THEME,
+  LogoSantaHat,
+  NavbarChristmas,
+} from "../../features/christmas";
 
 const NAV_LINKS = [
   { to: "/about", label: "About" },
@@ -87,15 +92,19 @@ const Navbar: React.FC = () => {
         isScrolled ? "navbar--scrolled py-3" : "py-4"
       }`}
     >
+      {ENABLE_CHRISTMAS_THEME ? <NavbarChristmas /> : null}
       <Link to="/" className="navbar-logo-link" onClick={closeMenu} aria-label="Aadi Enterprises — home">
-        <img
-          src={getAssetUrl("logo.webp")}
-          alt=""
-          className="navbar-logo-img"
-          width={44}
-          height={40}
-          decoding="async"
-        />
+        <span className="navbar-logo-mark">
+          <img
+            src={getAssetUrl("logo.webp")}
+            alt=""
+            className="navbar-logo-img"
+            width={44}
+            height={40}
+            decoding="async"
+          />
+          {ENABLE_CHRISTMAS_THEME ? <LogoSantaHat /> : null}
+        </span>
         <span className="navbar-logo-text">
           <span className="navbar-logo-name">Aadi Enterprises</span>
           <span className="navbar-logo-tag">Hospitality Solutions</span>

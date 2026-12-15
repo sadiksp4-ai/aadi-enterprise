@@ -15,6 +15,7 @@ import CatalogsHubPage from "./pages/CatalogsHubPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import WhatsAppFloat from "./components/WhatsAppFloat/WhatsAppFloat";
 import Seo from "./components/Seo/Seo";
+import { ChristmasSnow, ENABLE_CHRISTMAS_THEME } from "./features/christmas";
 import "./App.css";
 
 function App() {
@@ -48,6 +49,7 @@ function App() {
           <Footer />
           <WhatsAppFloat />
         </MotionConfig>
+        {ENABLE_CHRISTMAS_THEME ? <ChristmasSnow /> : null}
       </div>
     </Router>
   );
