@@ -32,6 +32,8 @@ import { usePrefersReducedMotion } from '../lib/use-reduced-motion';
 import ZafferanoVideo from '../components/Home/ZafferanoVideo';
 import KitchenShowroom3D from '../components/KitchenShowroom3D';
 import catalog from '../../../aadi-info.json';
+import { brandDirectory } from '../data/brand-directory';
+import { catalogueIndex } from '../data/catalogue';
 
 const solutionsData = [
   {
@@ -147,8 +149,25 @@ const peekCatalog = (
   catalog as { productCategories: PeekCatalogCategory[] }
 ).productCategories;
 
+const hiddenPeekBrandNames = new Set(
+  catalogueIndex.records
+    .filter((record) => brandDirectory.hiddenSourceIndexes.has(record.sourceIndex))
+    .map((record) => record.name)
+);
+
 const peekCategoryById = new Map(
-  peekCatalog.map((category) => [category.id, category])
+  peekCatalog.map(
+    (category) =>
+      [
+        category.id,
+        {
+          ...category,
+          brands: category.brands.filter(
+            (brand) => !hiddenPeekBrandNames.has(brand.name)
+          ),
+        },
+      ] as const
+  )
 );
 
 /* Mobile-only brand carousel input (<md viewport; desktop keeps the tile

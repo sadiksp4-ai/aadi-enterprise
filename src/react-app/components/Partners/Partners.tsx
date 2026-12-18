@@ -20,6 +20,11 @@ interface PartnerBrand {
   folder: string;
   file: string;
   descriptor: string;
+  /**
+   * Public visibility switch. Defaults to enabled; set `false` to hide the
+   * brand from the directory, counts and search while keeping its data/assets.
+   */
+  enabled?: boolean;
 }
 
 interface PartnerCategory {
@@ -83,7 +88,7 @@ const partnerCategories: PartnerCategory[] = [
       { name: "Glass Studio", folder: "new/brand_partners", file: "glassstudio.png", descriptor: "Glassware" },
       { name: "La Rochère", folder: "new/brand_partners", file: "La Rochère.png", descriptor: "Glassware" },
       { name: "Strahl", folder: "new/brand_partners", file: "Strahl.jpg", descriptor: "Premium Drinkware" },
-      { name: "Schott Zwiesel", folder: "brand_partners", file: "schott zwiesel.png", descriptor: "Glassware • Barware" },
+      { name: "Schott Zwiesel", folder: "brand_partners", file: "schott zwiesel.png", descriptor: "Glassware • Barware", enabled: false },
     ],
   },
   {
@@ -178,9 +183,21 @@ const partnerCategories: PartnerCategory[] = [
   },
 ];
 
+/**
+ * Public partner directory: disabled brands stay in `partnerCategories` above
+ * so their data and logo assets remain intact, but are omitted from every
+ * listing, count, filter and search result until re-enabled.
+ */
+const activePartnerCategories: PartnerCategory[] = partnerCategories
+  .map((category) => ({
+    ...category,
+    brands: category.brands.filter((brand) => brand.enabled !== false),
+  }))
+  .filter((category) => category.brands.length > 0);
+
 const filters = [
   { id: "all", label: "All" },
-  ...partnerCategories.map(({ id, filterLabel }) => ({ id, label: filterLabel })),
+  ...activePartnerCategories.map(({ id, filterLabel }) => ({ id, label: filterLabel })),
 ];
 
 /**
@@ -206,7 +223,7 @@ const keyBrandNames = [
   "Robot Coupe",
 ];
 
-const allBrands = partnerCategories.flatMap((category) => category.brands);
+const allBrands = activePartnerCategories.flatMap((category) => category.brands);
 
 const keyBrands = keyBrandNames
   .map((name) => allBrands.find((brand) => brand.name === name))
@@ -217,14 +234,14 @@ const authorizedCount = allBrands.filter((brand) => authorizedBrands.has(brand.n
 
 const metrics = [
   { value: totalBrands, label: "brand partners" },
-  { value: partnerCategories.length, label: "categories" },
+  { value: activePartnerCategories.length, label: "categories" },
   { value: authorizedCount, label: "authorized partners" },
 ];
 
 const countFor = (categoryId: string) =>
   categoryId === "all"
     ? totalBrands
-    : (partnerCategories.find((category) => category.id === categoryId)?.brands.length ?? 0);
+    : (activePartnerCategories.find((category) => category.id === categoryId)?.brands.length ?? 0);
 
 /** Marquee wrap helper (Framer Motion's own example). */
 const wrap = (min: number, max: number, value: number) => {
@@ -414,8 +431,8 @@ const Partners: React.FC = () => {
     if (!normalizedQuery) return [];
     const pool =
       activeFilter === "all"
-        ? partnerCategories
-        : partnerCategories.filter((category) => category.id === activeFilter);
+        ? activePartnerCategories
+        : activePartnerCategories.filter((category) => category.id === activeFilter);
     return pool.flatMap((category) =>
       category.brands
         .filter((brand) =>
@@ -429,8 +446,8 @@ const Partners: React.FC = () => {
 
   const visibleCategories =
     activeFilter === "all"
-      ? partnerCategories
-      : partnerCategories.filter((category) => category.id === activeFilter);
+      ? activePartnerCategories
+      : activePartnerCategories.filter((category) => category.id === activeFilter);
 
   const searching = normalizedQuery.length > 0;
   const resultCount = searching

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import WhatsAppIcon from "../../WhatsAppIcon";
@@ -165,7 +165,8 @@ const BrandCollection: React.FC = () => {
   }
 
   if (!brand) {
-    return <BrandCollectionUnavailable />;
+    // Unknown or disabled/withdrawn brand slugs redirect to the partners page.
+    return <Navigate to="/partners" replace />;
   }
 
   if (!presentation) {

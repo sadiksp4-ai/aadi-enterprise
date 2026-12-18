@@ -26,6 +26,9 @@
  *   `CURATED_HIDDEN_RECORDS`. They stay in `aadi-info.json` — the factual
  *   source is never rewritten — but they are not published as brands, ranges
  *   or pending entries and are excluded from catalogue search.
+ * - A curated brand can be temporarily withdrawn from every public surface
+ *   with `enabled: false`. Its definition, ranges, source record and logo
+ *   assets stay intact so it can be re-enabled later without data loss.
  * - No product facts, descriptions, specifications or brand copy are invented
  *   here. Brand descriptions stay absent until verified text exists.
  */
@@ -43,6 +46,11 @@ export interface CuratedBrandDefinition {
   /** Only set when verified brand-level copy exists. */
   readonly description?: string;
   readonly notes?: string;
+  /**
+   * Public visibility switch. Defaults to enabled; set `false` to hide the
+   * brand and its ranges from every public surface while retaining its data.
+   */
+  readonly enabled?: boolean;
 }
 
 export interface CuratedRangeDefinition {
@@ -128,6 +136,7 @@ export const CURATED_BRANDS: readonly CuratedBrandDefinition[] = [
     classification: "brand",
     logo: "/brand-logos/schott-zwiesel.webp",
     notes: "Confirmed by the partner directory.",
+    enabled: false,
   },
   {
     id: "studio-william",

@@ -213,14 +213,13 @@ const COLLECTIONS: readonly CollectionCard[] = [
   },
 ];
 
-/** Twelve logo plates keep the partner section compact. */
+/** Logo plates keep the partner section compact. */
 const FEATURED_BRAND_SLUGS = [
   "rational",
   "winterhalter",
   "robot-coupe",
   "tramontina",
   "ariane",
-  "schott-zwiesel",
   "steelite",
   "zafferano",
   "karcher",

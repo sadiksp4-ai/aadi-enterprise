@@ -46,6 +46,12 @@ export function createBrandDirectory(
 
   const issues: CatalogueBrandDirectoryIssue[] = [];
   const usedSourceIndexes = new Set<number>();
+  /**
+   * Source records withheld from the public products experience (hidden
+   * records and disabled brands). They count as covered so the integrity
+   * check keeps guarding against genuinely unmapped source data.
+   */
+  const hiddenSourceIndexes = new Set<number>();
 
   /* Brand identities ---------------------------------------------------- */
 
@@ -60,6 +66,10 @@ export function createBrandDirectory(
     if (brandDefinitions.has(definition.id)) {
       throw new Error(`Duplicate curated brand id "${definition.id}".`);
     }
+
+    brandDefinitions.set(definition.id, definition);
+
+    if (definition.enabled === false) continue;
 
     if (definition.slug !== slugify(definition.displayName)) {
       issues.push({
@@ -83,7 +93,6 @@ export function createBrandDirectory(
       });
     }
 
-    brandDefinitions.set(definition.id, definition);
     brandSlugById.set(definition.id, assignedSlug);
   }
 
@@ -91,11 +100,13 @@ export function createBrandDirectory(
 
   const rangeRegistries = new Map<string, SlugRegistry>();
   for (const definition of CURATED_BRANDS) {
+    if (definition.enabled === false) continue;
     rangeRegistries.set(definition.id, new SlugRegistry());
   }
 
   const rangesByBrand = new Map<string, CatalogueRange[]>();
   for (const definition of CURATED_BRANDS) {
+    if (definition.enabled === false) continue;
     rangesByBrand.set(definition.id, []);
   }
 
@@ -126,6 +137,13 @@ export function createBrandDirectory(
       throw new Error(
         `Range ${assignment.rangeId} references unknown brand "${assignment.brandId}".`
       );
+    }
+
+    /* A disabled brand stays mapped for coverage but emits no public range. */
+    if (brand.enabled === false) {
+      hiddenSourceIndexes.add(assignment.sourceIndex);
+      usedSourceIndexes.add(assignment.sourceIndex);
+      continue;
     }
 
     const brandSlug = brandSlugById.get(brand.id);
@@ -209,8 +227,6 @@ export function createBrandDirectory(
   /* Hiding a record is a publication decision. The record still counts as
      covered so the integrity check below keeps guarding against genuinely
      unmapped source data. */
-  const hiddenSourceIndexes = new Set<number>();
-
   for (const hidden of CURATED_HIDDEN_RECORDS) {
     if (usedSourceIndexes.has(hidden.sourceIndex)) {
       throw new Error(
@@ -242,7 +258,9 @@ export function createBrandDirectory(
 
   /* Brand profiles ------------------------------------------------------ */
 
-  const brands: CatalogueBrandProfile[] = CURATED_BRANDS.map((definition) => {
+  const brands: CatalogueBrandProfile[] = CURATED_BRANDS.filter(
+    (definition) => definition.enabled !== false
+  ).map((definition) => {
     const brandRanges = rangesByBrand.get(definition.id) ?? [];
     if (brandRanges.length === 0) {
       throw new Error(
