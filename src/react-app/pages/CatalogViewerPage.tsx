@@ -130,7 +130,7 @@ export default function CatalogViewerPage() {
       return;
     }
     let cancelled = false;
-    fetch(catalogIndexUrl(slug))
+    fetch(catalogIndexUrl(slug, meta.cacheBust))
       .then((response) => {
         if (!response.ok) throw new Error(`Catalogue index HTTP ${response.status}`);
         return response.json() as Promise<CatalogIndex>;

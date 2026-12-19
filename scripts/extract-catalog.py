@@ -36,6 +36,8 @@ Per-catalogue config keys (CONFIGS):
                    "shapes" (also pairs cutlery series titles with finishes)
     cover_focus    "left" | "right": crop that half of page 1 into cover.webp
                    for the /catalogs card, while the viewer keeps full spreads
+    cache_bust     optional version string appended as ?v=... to page/cover
+                   image URLs so returning visitors bypass stale caches
 
 Each page in index.json stores its `skus` plus an `items` array of named
 products/series ({label, kind, sku?}), which the Enquire panel offers next to
@@ -114,15 +116,18 @@ CONFIGS = {
         "cover_focus": "right",
     },
     "company-profile-business-deck": {
-        "pdf": "../gitignore/Aadi enterprises Business Deck.pdf",
+        "pdf": "../gitignore/Aadi enterprises Business Deck (1).pdf",
         "title": "Aadi Enterprises — Company Profile & Business Deck",
         "subtitle": "Hospitality Solutions. Thoughtfully Delivered. | Complete Institutional & B2B Overview",
-        # 39-page widescreen deck: 115 DPI capped at 1600 px keeps slides sharp
+        # 37-page widescreen deck: 115 DPI capped at 1600 px keeps slides sharp
         # at 1.5x/2x zoom while the full folder stays compact (~3-5 MB).
         "dpi": 115,
         "max_width": 1600,
         "quality": 70,
         "items_profile": "generic",
+        # Bump when the source PDF changes so cached page images and index.json
+        # are re-fetched by returning visitors.
+        "cache_bust": "20261219",
     },
 }
 
@@ -611,7 +616,14 @@ def extract_items(
     return items[:MAX_ITEMS_PER_PAGE]
 
 
-def write_cover_crop(*, out_dir: Path, slug: str, focus: str | None, quality: int) -> str | None:
+def write_cover_crop(
+    *,
+    out_dir: Path,
+    slug: str,
+    focus: str | None,
+    quality: int,
+    cache_suffix: str = "",
+) -> str | None:
     """Crop the front cover out of the first spread for the `/catalogs` card.
 
     Returns the public URL of the generated thumbnail, or None when the
@@ -635,7 +647,7 @@ def write_cover_crop(*, out_dir: Path, slug: str, focus: str | None, quality: in
         cover_path = out_dir / "cover.webp"
         cover.save(cover_path, "WEBP", quality=quality, method=6)
     print(f"Wrote {cover_path.relative_to(REPO_ROOT)} ({focus} half of page 1)")
-    return f"/catalogs/{slug}/cover.webp"
+    return f"/catalogs/{slug}/cover.webp{cache_suffix}"
 
 
 def extract_catalog(
@@ -650,6 +662,7 @@ def extract_catalog(
     sku_patterns: list[re.Pattern[str]],
     items_profile: str = "none",
     cover_focus: str | None = None,
+    cache_bust: str = "",
     reuse_images: bool = False,
 ) -> None:
     pdf_path = resolve_pdf(pdf_arg)
@@ -658,6 +671,7 @@ def extract_catalog(
     pages_dir = out_dir / "pages"
     index_path = out_dir / "index.json"
     web_base = f"/catalogs/{slug}/pages"
+    cache_suffix = f"?v={cache_bust}" if cache_bust else ""
 
     pages_dir.mkdir(parents=True, exist_ok=True)
     scale = dpi / 72.0
@@ -701,7 +715,7 @@ def extract_catalog(
             pages.append(
                 {
                     "page": number,
-                    "image": f"{web_base}/{name}",
+                    "image": f"{web_base}/{name}{cache_suffix}",
                     "width": width,
                     "height": height,
                     "orientation": orientation,
@@ -723,6 +737,7 @@ def extract_catalog(
         slug=slug,
         focus=cover_focus,
         quality=quality,
+        cache_suffix=cache_suffix,
     )
 
     unique_skus = {sku for entry in pages for sku in entry["skus"]}
@@ -763,6 +778,7 @@ def resolve_config(args: argparse.Namespace) -> list[dict]:
             "sku_patterns": SKU_PROFILES[config.get("sku_profile", "default")],
             "items_profile": config.get("items_profile", "none"),
             "cover_focus": config.get("cover_focus"),
+            "cache_bust": config.get("cache_bust", ""),
         }
 
     if args.all:
@@ -783,6 +799,7 @@ def resolve_config(args: argparse.Namespace) -> list[dict]:
                 "sku_patterns": SKU_PATTERNS,
                 "items_profile": "generic",
                 "cover_focus": None,
+                "cache_bust": "",
             }
         ]
 
@@ -814,6 +831,7 @@ def main() -> None:
             sku_patterns=job["sku_patterns"],
             items_profile=job["items_profile"],
             cover_focus=job["cover_focus"],
+            cache_bust=job["cache_bust"],
             reuse_images=args.reuse_images,
         )
 

@@ -29,6 +29,8 @@ export type CatalogEntry = {
   formatLabel?: string;
   orientation: CatalogOrientation;
   description: string;
+  /** Optional version appended to index/cover URLs to bypass stale caches. */
+  cacheBust?: string;
 };
 
 /**
@@ -46,11 +48,13 @@ export const CATALOGS: readonly CatalogEntry[] = [
     subtitle:
       "Hospitality Solutions. Thoughtfully Delivered. | Complete Institutional & B2B Overview",
     category: "Corporate & Hospitality",
-    pageCount: 39,
-    coverImage: "/catalogs/company-profile-business-deck/pages/page-001.webp",
+    pageCount: 37,
+    coverImage:
+      "/catalogs/company-profile-business-deck/pages/page-001.webp?v=20261219",
     orientation: "landscape",
     description:
-      "Our complete 39-page company profile covering Aadi Enterprises' authorized global brand partners, product categories, ISO 9001:2015, GeM, FSSAI & IEC credentials, institutional client network, and end-to-end hospitality and facility solutions. Share directly with new clients and procurement teams.",
+      "Our complete 37-page company profile covering Aadi Enterprises' authorized global brand partners, product categories, ISO 9001:2015, GeM, FSSAI & IEC credentials, institutional client network, and end-to-end hospitality and facility solutions. Share directly with new clients and procurement teams.",
+    cacheBust: "20261219",
   },
   {
     slug: "tramontina",

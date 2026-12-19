@@ -55,9 +55,10 @@ export type CatalogSearchResult = {
   label?: string;
 };
 
-/** Public URL of a catalogue's generated index. */
-export function catalogIndexUrl(slug: string): string {
-  return `/catalogs/${slug}/index.json`;
+/** Public URL of a catalogue's generated index, optionally cache-busted. */
+export function catalogIndexUrl(slug: string, version?: string): string {
+  const url = `/catalogs/${slug}/index.json`;
+  return version ? `${url}?v=${encodeURIComponent(version)}` : url;
 }
 
 /** Route prefix of the interactive viewer, e.g. `/catalog/tramontina`. */
