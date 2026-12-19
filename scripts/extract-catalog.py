@@ -113,6 +113,17 @@ CONFIGS = {
         # right-half crop so the front cover art leads.
         "cover_focus": "right",
     },
+    "company-profile-business-deck": {
+        "pdf": "../gitignore/Aadi enterprises Business Deck.pdf",
+        "title": "Aadi Enterprises — Company Profile & Business Deck",
+        "subtitle": "Hospitality Solutions. Thoughtfully Delivered. | Complete Institutional & B2B Overview",
+        # 39-page widescreen deck: 115 DPI capped at 1600 px keeps slides sharp
+        # at 1.5x/2x zoom while the full folder stays compact (~3-5 MB).
+        "dpi": 115,
+        "max_width": 1600,
+        "quality": 70,
+        "items_profile": "generic",
+    },
 }
 
 # Tramontina product codes appear in the PDF text layer in two formats:

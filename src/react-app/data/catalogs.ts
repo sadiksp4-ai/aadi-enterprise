@@ -31,6 +31,19 @@ export type CatalogEntry = {
  */
 export const CATALOGS: readonly CatalogEntry[] = [
   {
+    slug: "company-profile-business-deck",
+    title: "Aadi Enterprises — Company Profile & Business Deck",
+    shortTitle: "Company Profile",
+    subtitle:
+      "Hospitality Solutions. Thoughtfully Delivered. | Complete Institutional & B2B Overview",
+    category: "Corporate & Hospitality",
+    pageCount: 39,
+    coverImage: "/catalogs/company-profile-business-deck/pages/page-001.webp",
+    orientation: "landscape",
+    description:
+      "Our complete 39-page company profile covering Aadi Enterprises' authorized global brand partners, product categories, ISO 9001:2015, GeM, FSSAI & IEC credentials, institutional client network, and end-to-end hospitality and facility solutions. Share directly with new clients and procurement teams.",
+  },
+  {
     slug: "tramontina",
     title: "Tramontina Hospitality Catalogue",
     shortTitle: "Tramontina",

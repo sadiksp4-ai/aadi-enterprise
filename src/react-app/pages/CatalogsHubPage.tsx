@@ -92,7 +92,7 @@ export default function CatalogsHubPage() {
             <p className="ch-empty">No catalogues in this category yet.</p>
           ) : (
             <ul className="ch-grid">
-              {visible.map((catalog) => (
+              {visible.map((catalog, index) => (
                 <li key={catalog.slug} className="ch-card">
                   <Link
                     to={`/catalog/${catalog.slug}`}
@@ -113,6 +113,11 @@ export default function CatalogsHubPage() {
                       loading="lazy"
                       decoding="async"
                     />
+                    {index === 0 ? (
+                      <span className="ch-cover-featured">
+                        Featured / Company Profile
+                      </span>
+                    ) : null}
                     <span className="ch-cover-badge">{catalog.pageCount} pages</span>
                     <span className="ch-cover-format">
                       {catalog.formatLabel ??

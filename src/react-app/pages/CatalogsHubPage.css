@@ -213,6 +213,22 @@
   right: 0.75rem;
 }
 
+.ch-cover-featured {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #0c9990;
+  color: #ffffff;
+  font-family: var(--font-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 10px color-mix(in srgb, #0c9990 35%, transparent);
+}
+
 .ch-cover-format {
   bottom: 0.75rem;
   left: 0.75rem;
