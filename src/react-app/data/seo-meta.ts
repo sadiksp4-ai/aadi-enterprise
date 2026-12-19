@@ -47,7 +47,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   "/catalogs": {
     title: "Interactive Catalogues | Aadi Enterprises",
     description:
-      "Browse Aadi Enterprises' interactive catalogues page by page — hospitality tableware, corporate facility, workplace and kitchen solutions. Search by product code and enquire on WhatsApp.",
+      "Browse Aadi Enterprises' interactive solution decks and original brand catalogues — hospitality tableware, corporate facility, workplace and kitchen solutions. Search by product code and enquire on WhatsApp.",
   },
   "/products/brands": {
     title: "Brand Directory | Hospitality Equipment Brands | Aadi Enterprises",

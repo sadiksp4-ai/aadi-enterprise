@@ -11,6 +11,17 @@ export type CatalogCategory =
   | "Corporate & Facility"
   | "Corporate & Hospitality";
 
+/** Who publishes the catalogue: Aadi Enterprises or an original brand. */
+export type CatalogPublisherType = "aadi" | "brand";
+
+/** Primary commercial sector, used by the /catalogs sector filters. */
+export type CatalogSector =
+  | "Company & Corporate"
+  | "Tableware & Glassware"
+  | "Hot Kitchen & Bakery"
+  | "Housekeeping & Floor Care"
+  | "In-Room & Amenities";
+
 export type CatalogEntry = {
   /** Folder name under `public/catalogs/` and the `/catalog/:slug` route param. */
   slug: string;
@@ -29,6 +40,23 @@ export type CatalogEntry = {
   formatLabel?: string;
   orientation: CatalogOrientation;
   description: string;
+  /** Aadi's own solution decks vs. an original brand catalogue. */
+  publisherType: CatalogPublisherType;
+  /** Brand name for publisherType === "brand". */
+  brandName?: string;
+  /**
+   * True only for the authorized partner brands: Zafferano Italia,
+   * Salva Spain, Tramontina Brazil, Shapes Cutlery, Origami and Kärcher.
+   */
+  isAuthorizedPartner?: boolean;
+  /** Primary sector used by the hub filters. */
+  sector: CatalogSector;
+  /** Unique item codes indexed from the catalogue, when available. */
+  skuCount?: number;
+  /** Lead card at the top of the Aadi section. */
+  featured?: boolean;
+  /** Extra searchable keywords beyond title/subtitle/brand/sector. */
+  tags?: readonly string[];
   /** Optional version appended to index/cover URLs to bypass stale caches. */
   cacheBust?: string;
 };
@@ -54,6 +82,21 @@ export const CATALOGS: readonly CatalogEntry[] = [
     orientation: "landscape",
     description:
       "Our complete 37-page company profile covering Aadi Enterprises' authorized global brand partners, product categories, ISO 9001:2015, GeM, FSSAI & IEC credentials, institutional client network, and end-to-end hospitality and facility solutions. Share directly with new clients and procurement teams.",
+    publisherType: "aadi",
+    sector: "Company & Corporate",
+    featured: true,
+    tags: [
+      "company profile",
+      "business deck",
+      "credentials",
+      "iso 9001:2015",
+      "gem",
+      "fssai",
+      "iec",
+      "clients",
+      "procurement",
+      "b2b",
+    ],
     cacheBust: "20261219",
   },
   {
@@ -67,6 +110,12 @@ export const CATALOGS: readonly CatalogEntry[] = [
     orientation: "portrait",
     description:
       "The complete Tramontina cookware, knives and utensils range for hotels, restaurants and institutional kitchens. Search by product code and enquire from any spread.",
+    publisherType: "brand",
+    brandName: "Tramontina Brazil",
+    isAuthorizedPartner: true,
+    sector: "Tableware & Glassware",
+    skuCount: 354,
+    tags: ["cookware", "knives", "utensils", "professional kitchen"],
   },
   {
     slug: "corporate-facility-solutions",
@@ -79,6 +128,16 @@ export const CATALOGS: readonly CatalogEntry[] = [
     orientation: "landscape",
     description:
       "A 26-page walkthrough of workplace solutions: smart pantry and beverage technology, office dining, advanced cooking, housekeeping, access equipment and cost efficiency.",
+    publisherType: "aadi",
+    sector: "Company & Corporate",
+    tags: [
+      "workplace",
+      "corporate facility",
+      "pantry",
+      "office dining",
+      "housekeeping",
+      "access equipment",
+    ],
   },
   {
     slug: "executive-business-deck-2026",
@@ -91,6 +150,9 @@ export const CATALOGS: readonly CatalogEntry[] = [
     orientation: "landscape",
     description:
       "A six-slide executive overview of Aadi Enterprises: tableware and glassware, buffet and banquet, housekeeping and commercial laundry, and the brands behind every solution.",
+    publisherType: "aadi",
+    sector: "Company & Corporate",
+    tags: ["executive", "business deck", "overview", "brands"],
   },
   {
     slug: "hospitality-product-catalogue-2026",
@@ -104,6 +166,16 @@ export const CATALOGS: readonly CatalogEntry[] = [
     orientation: "landscape",
     description:
       "A seven-page sourcing guide across accommodation, front office, housekeeping, food and beverage, professional kitchens, banquet operations and commercial laundry.",
+    publisherType: "aadi",
+    sector: "In-Room & Amenities",
+    tags: [
+      "hospitality",
+      "hotels",
+      "restaurants",
+      "front office",
+      "banquet",
+      "laundry",
+    ],
   },
   {
     slug: "shapes-cutlery-2026",
@@ -121,6 +193,12 @@ export const CATALOGS: readonly CatalogEntry[] = [
     orientation: "landscape",
     description:
       "The complete Shapes 2026 cutlery and tabletop range: Oraya fine-dining collections, everyday stainless steel, buffet and serving ware, plus the KOKO housekeeping line. Search 450+ item codes and enquire from any page.",
+    publisherType: "brand",
+    brandName: "Shapes Cutlery",
+    isAuthorizedPartner: true,
+    sector: "Tableware & Glassware",
+    skuCount: 452,
+    tags: ["cutlery", "tabletop", "buffet", "serveware", "koko"],
   },
 ] satisfies readonly CatalogEntry[];
 
@@ -130,6 +208,23 @@ export const CATALOG_CATEGORIES: readonly CatalogCategory[] = [
   "Corporate & Hospitality",
 ];
 
+export const CATALOG_SECTORS: readonly CatalogSector[] = [
+  "Company & Corporate",
+  "Tableware & Glassware",
+  "Hot Kitchen & Bakery",
+  "Housekeeping & Floor Care",
+  "In-Room & Amenities",
+];
+
+export const PUBLISHER_FILTERS = [
+  "All",
+  "Aadi Enterprises",
+  "Original Brands",
+] as const;
+
+export type PublisherFilter = (typeof PUBLISHER_FILTERS)[number];
+
+/** Legacy category filter, retained for callers that still import it. */
 export const CATALOG_FILTERS = ["All", ...CATALOG_CATEGORIES] as const;
 
 export type CatalogFilter = (typeof CATALOG_FILTERS)[number];

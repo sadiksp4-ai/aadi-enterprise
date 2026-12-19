@@ -122,7 +122,10 @@ const Footer: React.FC = () => {
                   className="footer-whatsapp-link"
                 >
                   <WhatsAppIcon size={15} />
-                  WhatsApp Enquiry ({WHATSAPP_DISPLAY_NUMBER})
+                  WhatsApp Enquiry{' '}
+                  <span className="footer-whatsapp-number">
+                    ({WHATSAPP_DISPLAY_NUMBER})
+                  </span>
                 </a>
               </li>
             </ul>

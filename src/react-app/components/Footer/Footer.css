@@ -120,6 +120,10 @@
   font-weight: 500;
 }
 
+.footer-whatsapp-number {
+  white-space: nowrap;
+}
+
 .footer-bottom {
   border-top: 1px solid var(--border);
 }
