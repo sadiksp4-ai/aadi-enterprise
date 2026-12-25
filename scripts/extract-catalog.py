@@ -116,10 +116,10 @@ CONFIGS = {
         "cover_focus": "right",
     },
     "company-profile-business-deck": {
-        "pdf": "../gitignore/Aadi enterprises Business Deck (1).pdf",
+        "pdf": "../gitignore/Redesigned Aadi enteprises Business Deck.pdf",
         "title": "Aadi Enterprises — Company Profile & Business Deck",
         "subtitle": "Hospitality Solutions. Thoughtfully Delivered. | Complete Institutional & B2B Overview",
-        # 37-page widescreen deck: 115 DPI capped at 1600 px keeps slides sharp
+        # 36-page widescreen deck: 115 DPI capped at 1600 px keeps slides sharp
         # at 1.5x/2x zoom while the full folder stays compact (~3-5 MB).
         "dpi": 115,
         "max_width": 1600,
@@ -127,7 +127,7 @@ CONFIGS = {
         "items_profile": "generic",
         # Bump when the source PDF changes so cached page images and index.json
         # are re-fetched by returning visitors.
-        "cache_bust": "20261219",
+        "cache_bust": "20261225",
     },
 }
 
