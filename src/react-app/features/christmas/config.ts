@@ -9,7 +9,7 @@
  *   - Navbar.tsx         <NavbarChristmas />
  *   - Navbar.tsx         <LogoSantaHat /> inside .navbar-logo-mark
  */
-export const ENABLE_CHRISTMAS_THEME = true;
+export const ENABLE_CHRISTMAS_THEME = false;
 
 export const CHRISTMAS_THEME = {
   /** Fairy-light bulbs strung across the navbar. */

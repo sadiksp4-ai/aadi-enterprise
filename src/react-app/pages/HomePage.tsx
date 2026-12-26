@@ -9,6 +9,7 @@ import {
 } from 'framer-motion';
 import {
   ArrowRight,
+  ArrowUpRight,
   ClipboardList,
   Package,
   Wrench,
@@ -24,25 +25,23 @@ import {
 } from '../utils/whatsapp';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import { MagneticCTA } from '../components/motion/MagneticCTA';
-import { SpotlightCard } from '../components/ui/spotlight-card';
-import { PeekCard } from '../components/ui/peek-card';
 import { StoryCards } from '../components/ui/story-card';
 import { useIsMobileViewport } from '../lib/use-media-query';
 import { usePrefersReducedMotion } from '../lib/use-reduced-motion';
 import ZafferanoVideo from '../components/Home/ZafferanoVideo';
 import KitchenShowroom3D from '../components/KitchenShowroom3D';
-import catalog from '../../../aadi-info.json';
-import { brandDirectory } from '../data/brand-directory';
-import { catalogueIndex } from '../data/catalogue';
 import type { CatalogueGroupId } from '../data/catalogue.types';
 
+/* Homepage Solutions showcase. Each item is a full-bleed photograph with
+   a minimal category name and arrow link; the layout is asymmetric on
+   desktop and tablet and single-column on mobile. Each card's `group` is a
+   validated CatalogueGroupId, rendered through the `/products?group=` contract
+   so a typo cannot silently open an unfiltered catalogue. */
 interface SolutionCard {
   id: string;
-  tag: string;
+  layout: string;
   title: string;
-  desc: string;
   group: CatalogueGroupId;
-  peekCategory: string;
   image: string;
   alt: string;
 }
@@ -50,64 +49,52 @@ interface SolutionCard {
 const solutionsData: readonly SolutionCard[] = [
   {
     id: '01',
-    tag: 'CULINARY',
+    layout: 'featured',
     title: 'Commercial Kitchen Solutions',
-    desc: 'High-performance cooking ranges, refrigeration, combi ovens, and custom stainless prep stations.',
     group: 'kitchen',
-    peekCategory: 'commercial-kitchen',
     image: getAssetUrl('images/solutions/commercial-kitchen.webp'),
-    alt: 'Professional commercial kitchen with stainless steel equipment',
+    alt: 'Professional commercial kitchen with stainless steel cooking ranges and refrigeration',
   },
   {
     id: '02',
-    tag: 'DINING',
+    layout: 'fnb',
     title: 'Food & Beverage Service',
-    desc: 'Porcelain tableware, premium glassware, cutlery, and modular buffet presentation systems.',
     group: 'fnb',
-    peekCategory: 'fnb-service',
     image: getAssetUrl('images/solutions/food-beverage.webp'),
-    alt: 'Premium tabletop and buffet presentation setup',
+    alt: 'Premium tabletop, glassware and buffet presentation setup',
   },
   {
     id: '03',
-    tag: 'HOUSEKEEPING',
+    layout: 'housekeeping',
     title: 'Housekeeping & Floor Care',
-    desc: 'Commercial ride-on and walk-behind scrubbers, high-pressure washers, wet/dry vacuums, and janitorial carts.',
     group: 'hk',
-    peekCategory: 'housekeeping-solutions',
     image: getAssetUrl('images/solutions/housekeeping-scrubbers.webp'),
     alt: 'Commercial floor scrubbers and cleaning machines in a shopping mall',
   },
   {
     id: '04',
-    tag: 'GUEST ROOMS',
+    layout: 'guest',
     title: 'Guest Room & In-Room Amenities',
-    desc: 'Designer hospitality lighting, in-room safes, kettles, minibar units, and premium guest accessories.',
     group: 'guest',
-    peekCategory: 'in-room-amenities',
     image: getAssetUrl('images/solutions/guestroom-amenities.webp'),
     alt: 'Housekeeper preparing a premium hotel guest room',
   },
   {
     id: '05',
-    tag: 'LAUNDRY',
+    layout: 'laundry',
     title: 'Commercial Laundry Solutions',
-    desc: 'Industrial washers, dryers, ironers, and complete linen care systems for high-throughput operations.',
     group: 'laundry',
-    peekCategory: 'laundry-solutions',
     image: getAssetUrl('images/solutions/commercial-laundry.webp'),
-    alt: 'Commercial laundry solutions for hospitality linen operations',
+    alt: 'Commercial laundry machines for hospitality linen operations',
   },
   {
     id: '06',
-    tag: 'BANQUET',
+    layout: 'banquet',
     title: 'Banquet Operations',
-    desc: 'Mobile buffet stations, display risers, chafing dishes, and event service equipment for seamless delivery.',
     /* No dedicated banquet group exists in CATALOGUE_GROUPS. The buffet and
        banquet display records in aadi-info.json live in fnb-service, so the
        card uses that real group rather than an invented `banquet` id. */
     group: 'fnb',
-    peekCategory: 'fnb-service',
     image: getAssetUrl('images/solutions/banquet-operations.webp'),
     alt: 'Banquet display risers and food presentation equipment',
   },
@@ -147,43 +134,6 @@ const partnerBrands = [
   { name: 'Dolphy', logo: 'assets/brands/dolphy.png' },
   { name: 'Winterhalter', logo: 'assets/brands/winterhalter.png' },
 ];
-
-/* Range previews for the solution-card PeekCard hovers — read from the
-   single product catalogue source (aadi-info.json), never duplicated. */
-interface PeekCatalogBrand {
-  name: string;
-}
-
-interface PeekCatalogCategory {
-  id: string;
-  title: string;
-  brands: PeekCatalogBrand[];
-}
-
-const peekCatalog = (
-  catalog as { productCategories: PeekCatalogCategory[] }
-).productCategories;
-
-const hiddenPeekBrandNames = new Set(
-  catalogueIndex.records
-    .filter((record) => brandDirectory.hiddenSourceIndexes.has(record.sourceIndex))
-    .map((record) => record.name)
-);
-
-const peekCategoryById = new Map(
-  peekCatalog.map(
-    (category) =>
-      [
-        category.id,
-        {
-          ...category,
-          brands: category.brands.filter(
-            (brand) => !hiddenPeekBrandNames.has(brand.name)
-          ),
-        },
-      ] as const
-  )
-);
 
 /* Mobile-only brand carousel input (<md viewport; desktop keeps the tile
    grid). Logos reuse the exact approved tile treatment via the tile
@@ -379,106 +329,56 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Solution areas */}
+      {/* Solutions showcase — image-led editorial grid */}
       <section
         className="hx-solutions"
         aria-labelledby="hx-solutions-title"
       >
         <div className="hx-solutions-inner">
           <header className="hx-solutions-head">
-            <p className="hx-solutions-eyebrow">SOLUTIONS</p>
-            <h2 id="hx-solutions-title" className="hx-solutions-title">
-              Complete Solutions to Equip Your Hospitality Property
-            </h2>
+            <div className="hx-solutions-heading">
+              <p className="hx-solutions-eyebrow">SOLUTIONS</p>
+              <h2 id="hx-solutions-title" className="hx-solutions-title">
+                <span className="hx-solutions-title-line">Hospitality,</span>{' '}
+                <span className="hx-solutions-title-line">
+                  Thoughtfully Equipped.
+                </span>
+              </h2>
+            </div>
             <p className="hx-solutions-subtitle">
-              From high-volume commercial kitchens to guest room comfort, explore our
-              end-to-end equipment, tableware, and facility care lines.
+              Professional equipment and solutions for every hospitality
+              environment.
             </p>
           </header>
           <ul className="hx-solutions-grid">
             {solutionsData.map((solution, index) => (
               <motion.li
                 key={solution.id}
-                className="hx-solution-card bg-card text-foreground border border-border"
+                className={`hx-solution-card hx-solution-card--${solution.layout}`}
                 data-hx-reveal
                 {...getRevealProps(index, prefersReducedMotion)}
               >
-                {/* EasyUI spotlight: cursor-following border illumination.
-                    Visuals stay on the approved .hx-solution-link below —
-                    the wrapper is fully transparent (EasyUI hexes overridden). */}
-                <SpotlightCard
-                  className="h-full rounded-[0.35rem] border-transparent bg-transparent p-0 hover:border-transparent overflow-visible"
+                <Link
+                  to={`/products?group=${solution.group}`}
+                  className="hx-solution-link"
+                  aria-label={`Explore ${solution.title}`}
                 >
-                  <Link
-                    to={`/products?group=${solution.group}`}
-                    className="hx-solution-link"
-                    aria-label={`Explore ${solution.title}`}
-                  >
-                    <div className="hx-solution-media">
-                      <img
-                        src={solution.image}
-                        alt={solution.alt}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div className="hx-solution-meta" aria-hidden="true">
-                        <span className="hx-solution-id">{solution.id}</span>
-                        <span className="hx-solution-tag">{solution.tag}</span>
-                      </div>
-                    </div>
-                    <div className="hx-solution-body">
-                      <h3 className="hx-solution-title">{solution.title}</h3>
-                      <p className="hx-solution-text">{solution.desc}</p>
-                      {/* EasyUI peek: hover/focus preview of the range behind
-                          this card. Clicks still navigate through the link. */}
-                      <PeekCard
-                        className="mt-auto"
-                        renderContent={() => {
-                          const category = peekCategoryById.get(
-                            solution.peekCategory
-                          );
-                          const brands = category?.brands ?? [];
-                          return (
-                            <div className="space-y-2.5">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted">
-                                Range preview
-                              </p>
-                              <p className="text-sm font-medium text-foreground">
-                                {category?.title ?? solution.title}
-                              </p>
-                              {brands.length > 0 && (
-                                <ul className="space-y-1.5">
-                                  {brands.slice(0, 4).map((brand) => (
-                                    <li
-                                      key={brand.name}
-                                      className="flex items-center gap-2 text-xs text-text-secondary"
-                                    >
-                                      <span
-                                        className="h-1 w-1 rounded-full bg-accent"
-                                        aria-hidden="true"
-                                      />
-                                      {brand.name}
-                                    </li>
-                                  ))}
-                                </ul>
-                              )}
-                              {brands.length > 4 && (
-                                <p className="text-[11px] text-text-muted">
-                                  + {brands.length - 4} more in this range
-                                </p>
-                              )}
-                            </div>
-                          );
-                        }}
-                      >
-                        <span className="hx-solution-cta" aria-hidden="true">
-                          Explore Solutions
-                          <ArrowRight size={15} />
-                        </span>
-                      </PeekCard>
-                    </div>
-                  </Link>
-                </SpotlightCard>
+                  <div className="hx-solution-media">
+                    <img
+                      src={solution.image}
+                      alt={solution.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div className="hx-solution-scrim" aria-hidden="true" />
+                  <div className="hx-solution-content">
+                    <h3 className="hx-solution-title">{solution.title}</h3>
+                    <span className="hx-solution-arrow" aria-hidden="true">
+                      <ArrowUpRight size={22} strokeWidth={1.75} />
+                    </span>
+                  </div>
+                </Link>
               </motion.li>
             ))}
           </ul>

@@ -1,3 +1,6 @@
+/* Hallmark · v2.0.0 · section: homepage solutions showcase · modes: light+dark · shape: asymmetric editorial bento — one two-column featured card, two stacked side cards, three cards below · theme: Aadi hospitality tokens · job: explore hospitality solution lines · signature: full-bleed hospitality photography under a deep bottom scrim with minimal serif titles and arrow links · copy: verbatim (user-specified label and heading) */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, tablet needed a full-width Banquet card to avoid an orphaned last row; kept the three-column desktop bento and widened the band to 90rem */
+
 .hx {
   --hx-line: var(--border);
   --hx-teal: #0C9990;
@@ -283,49 +286,108 @@ html[data-theme="light"] .hx-hero-title {
   color: var(--on-accent-strong);
 }
 
-/* Solutions — editorial luxury equipment grid */
+/* Solutions — image-led editorial showcase (light + dark via theme tokens).
+   Section-scoped tokens live on :root / html[data-theme="light"] below. */
+:root {
+  --sx-gutter: clamp(1.25rem, 4vw, 3rem);
+  --sx-gap: clamp(1rem, 1.8vw, 1.75rem);
+  --sx-radius: var(--radius-md);
+  --sx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sx-card-bg: var(--background-secondary);
+  --sx-card-line: rgba(243, 239, 229, 0.1);
+  --sx-card-line-hover: rgba(var(--accent-rgb), 0.65);
+  --sx-heading: var(--foreground);
+  --sx-body: var(--ink-2);
+  --sx-label: var(--accent-hover);
+  --sx-scrim: linear-gradient(
+    180deg,
+    rgba(8, 8, 8, 0) 30%,
+    rgba(8, 8, 8, 0.48) 58%,
+    rgba(8, 8, 8, 0.9) 100%
+  );
+  --sx-arrow-line: rgba(243, 239, 229, 0.5);
+  --sx-arrow-bg: rgba(8, 8, 8, 0.26);
+  --sx-arrow-ink: var(--on-media);
+  --sx-arrow-hover-bg: var(--on-media);
+  --sx-arrow-hover-ink: var(--stage);
+}
+
+html[data-theme="light"] {
+  --sx-card-bg: var(--card);
+  --sx-card-line: rgba(73, 45, 42, 0.16);
+  --sx-card-line-hover: rgba(var(--accent-rgb), 0.6);
+  --sx-heading: var(--ink-2);
+  --sx-body: var(--ink-2);
+  --sx-label: var(--accent-hover);
+  --sx-scrim: linear-gradient(
+    180deg,
+    rgba(30, 16, 12, 0) 30%,
+    rgba(30, 16, 12, 0.5) 58%,
+    rgba(24, 12, 9, 0.9) 100%
+  );
+  --sx-arrow-line: rgba(243, 239, 229, 0.56);
+  --sx-arrow-bg: rgba(24, 12, 9, 0.3);
+}
+
 .hx-solutions {
   background: var(--background);
+  color: var(--sx-body);
 }
 
 .hx-solutions-inner {
-  max-width: 80rem;
-  margin: 0 auto;
-  padding: 5rem 1rem;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: clamp(4.5rem, 7.5vw, 7rem) var(--sx-gutter);
 }
 
 .hx-solutions-head {
-  max-width: 48rem;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.25rem, 3vw, 3.5rem);
+  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.hx-solutions-heading {
+  min-width: 0;
 }
 
 .hx-solutions-eyebrow {
   margin: 0 0 1rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  font-family: var(--font-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
   text-transform: uppercase;
-  color: var(--accent-hover);
+  color: var(--sx-label);
 }
 
 .hx-solutions-title {
+  max-width: 24ch;
   margin: 0;
-  max-width: 42rem;
+  min-width: 0;
   font-family: var(--font-primary);
-  font-size: 1.875rem;
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--foreground);
+  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--sx-heading);
+  overflow-wrap: break-word;
+}
+
+.hx-solutions-title-line {
+  display: block;
 }
 
 .hx-solutions-subtitle {
-  margin: 0.75rem 0 0;
-  max-width: 42rem;
-  font-size: 0.875rem;
+  justify-self: start;
+  max-width: 34rem;
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
   line-height: 1.7;
-  color: var(--ink-3);
+  color: var(--sx-body);
 }
 
 .hx-solutions-grid {
@@ -333,8 +395,8 @@ html[data-theme="light"] .hx-hero-title {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sx-gap);
 }
 
 .hx-solution-card {
@@ -342,175 +404,252 @@ html[data-theme="light"] .hx-hero-title {
 }
 
 .hx-solution-link {
+  position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   height: 100%;
+  min-height: 14rem;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--background-secondary);
-  border: 1px solid var(--border);
-  border-radius: 0.35rem;
-  color: inherit;
+  border: 1px solid var(--sx-card-line);
+  border-radius: var(--sx-radius);
+  background: var(--sx-card-bg);
+  color: var(--sx-arrow-ink);
   text-decoration: none;
   transition:
-    border-color var(--transition-base),
-    background-color var(--transition-base),
-    transform var(--transition-base),
-    box-shadow var(--transition-base);
-}
-
-.hx-solution-link:hover {
-  border-color: rgba(var(--accent-rgb), 0.55);
-  background: rgba(var(--accent-deep-rgb), 0.06);
-  transform: translateY(-4px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    border-color 280ms var(--sx-ease),
+    background-color 280ms var(--sx-ease);
 }
 
 .hx-solution-link:focus-visible {
-  outline: 2px solid var(--accent-hover);
+  outline: 2px solid var(--sx-label);
   outline-offset: 3px;
+  border-color: var(--sx-card-line-hover);
 }
 
 .hx-solution-media {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: var(--background);
-}
-
-.hx-solution-media::after {
-  content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(5, 9, 9, 0.55) 0%,
-    rgba(5, 9, 9, 0) 45%,
-    rgba(5, 9, 9, 0.18) 100%
-  );
-  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--sx-card-bg);
 }
 
 .hx-solution-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 55%;
+  transition: transform 1000ms var(--sx-ease);
 }
 
-.hx-solution-meta {
+.hx-solution-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 1.1rem 1.25rem;
+  background: var(--sx-scrim);
   pointer-events: none;
 }
 
-.hx-solution-id,
-.hx-solution-tag {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.65rem;
-  padding: 0.25rem 0.55rem;
-  border-radius: 999px;
-  background: rgba(5, 9, 9, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.hx-solution-id {
-  font-family: var(--font-secondary);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--on-media);
-  border: 1px solid rgba(243, 239, 229, 0.18);
-}
-
-.hx-solution-tag {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--on-media-accent);
-  border: 1px solid rgba(243, 239, 229, 0.28);
-}
-
-.hx-solution-body {
+.hx-solution-content {
+  position: relative;
+  z-index: 2;
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 1.4rem 1.35rem 1.5rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.15rem, 2vw, 1.75rem);
 }
 
 .hx-solution-title {
-  margin: 0 0 0.6rem;
+  min-width: 0;
+  max-width: 12ch;
+  margin: 0;
   font-family: var(--font-primary);
-  font-size: clamp(1.35rem, 1.6vw, 1.7rem);
+  font-size: clamp(1.45rem, 1.75vw, 1.85rem);
   font-weight: 500;
-  line-height: 1.15;
-  color: var(--foreground);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--sx-arrow-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
-.hx-solution-text {
-  margin: 0 0 1.25rem;
-  font-size: 0.92rem;
-  line-height: 1.65;
-  color: var(--ink-3);
+.hx-solution-card--featured .hx-solution-content {
+  padding: clamp(1.5rem, 2.7vw, 2.5rem);
 }
 
-.hx-solution-cta {
+.hx-solution-card--featured .hx-solution-title {
+  max-width: 11ch;
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  line-height: 1;
+}
+
+.hx-solution-arrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: auto;
-  font-family: var(--font-secondary);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-hover);
-  transition: color var(--transition-base), gap var(--transition-base);
+  justify-content: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--sx-arrow-line);
+  border-radius: 999px;
+  background: var(--sx-arrow-bg);
+  color: var(--sx-arrow-ink);
+  transition:
+    background-color 280ms var(--sx-ease),
+    border-color 280ms var(--sx-ease),
+    color 280ms var(--sx-ease),
+    transform 280ms var(--sx-ease);
 }
 
-.hx-solution-link:hover .hx-solution-cta {
-  gap: 0.75rem;
-  color: var(--foreground);
+.hx-solution-arrow svg {
+  display: block;
 }
 
+.hx-solution-card--featured .hx-solution-arrow {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+@media (hover: hover) {
+  .hx-solution-link:hover {
+    border-color: var(--sx-card-line-hover);
+  }
+
+  .hx-solution-link:hover .hx-solution-media img {
+    transform: scale(1.045);
+  }
+
+  .hx-solution-link:hover .hx-solution-arrow {
+    background: var(--sx-arrow-hover-bg);
+    border-color: var(--sx-arrow-hover-bg);
+    color: var(--sx-arrow-hover-ink);
+    transform: translate(2px, -2px);
+  }
+}
+
+.hx-solution-link:focus-visible .hx-solution-media img {
+  transform: scale(1.045);
+}
+
+.hx-solution-link:focus-visible .hx-solution-arrow {
+  background: var(--sx-arrow-hover-bg);
+  border-color: var(--sx-arrow-hover-bg);
+  color: var(--sx-arrow-hover-ink);
+}
+
+/* Tablet: balanced two-column layout. The featured card spans both columns,
+   and the final supporting card spans both so no row is left with an orphan. */
 @media (min-width: 640px) {
-  .hx-solutions-inner {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-
-  .hx-solutions-subtitle {
-    font-size: 1rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .hx-solutions-title {
-    font-size: 3rem;
-  }
-
   .hx-solutions-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .hx-solution-link {
+    min-height: 0;
+  }
+
+  .hx-solution-card--featured {
+    grid-column: 1 / -1;
+  }
+
+  .hx-solution-card--featured .hx-solution-link {
+    aspect-ratio: 16 / 9;
+  }
+
+  .hx-solution-card--featured .hx-solution-title {
+    max-width: 14ch;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+  }
+
+  .hx-solution-card--banquet {
+    grid-column: 1 / -1;
+  }
+
+  .hx-solution-card--banquet .hx-solution-link {
+    aspect-ratio: 21 / 9;
+  }
 }
 
+/* Desktop: asymmetric editorial bento. The featured card occupies a 2 x 2
+   block; F&B and Housekeeping stack in the third column; Guest Room, Laundry
+   and Banquet run across the row below. */
 @media (min-width: 1024px) {
-  .hx-solutions-inner {
-    padding-left: 2rem;
-    padding-right: 2rem;
+  .hx-solutions-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  }
+
+  .hx-solutions-subtitle {
+    justify-self: end;
+    max-width: 22rem;
   }
 
   .hx-solutions-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem;
+    grid-auto-rows: clamp(13rem, 19vw, 18rem);
+  }
+
+  .hx-solution-link {
+    aspect-ratio: auto;
+  }
+
+  .hx-solution-card--featured {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+  }
+
+  .hx-solution-card--featured .hx-solution-link {
+    aspect-ratio: auto;
+  }
+
+  .hx-solution-card--fnb {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .hx-solution-card--housekeeping {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .hx-solution-card--guest {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .hx-solution-card--laundry {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .hx-solution-card--banquet {
+    grid-column: 3;
+    grid-row: 3;
+  }
+
+  .hx-solution-card--banquet .hx-solution-link {
+    aspect-ratio: auto;
+  }
+
+  .hx-solution-card--featured .hx-solution-title {
+    max-width: 11ch;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .hx-solutions-title {
+    font-size: clamp(2.2rem, 10vw, 2.8rem);
+  }
+
+  .hx-solution-title {
+    font-size: 1.4rem;
+  }
+
+  .hx-solution-card--featured .hx-solution-title {
+    font-size: clamp(2.1rem, 9vw, 2.7rem);
   }
 }
 
@@ -906,6 +1045,13 @@ html[data-theme="light"] .hx-brands {
   }
 
   .hx-brand-tile:hover {
+    transform: none;
+  }
+
+  .hx-solution-link:hover .hx-solution-media img,
+  .hx-solution-link:focus-visible .hx-solution-media img,
+  .hx-solution-link:hover .hx-solution-arrow,
+  .hx-solution-link:focus-visible .hx-solution-arrow {
     transform: none;
   }
 
