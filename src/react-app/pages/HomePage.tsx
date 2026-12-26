@@ -34,14 +34,26 @@ import KitchenShowroom3D from '../components/KitchenShowroom3D';
 import catalog from '../../../aadi-info.json';
 import { brandDirectory } from '../data/brand-directory';
 import { catalogueIndex } from '../data/catalogue';
+import type { CatalogueGroupId } from '../data/catalogue.types';
 
-const solutionsData = [
+interface SolutionCard {
+  id: string;
+  tag: string;
+  title: string;
+  desc: string;
+  group: CatalogueGroupId;
+  peekCategory: string;
+  image: string;
+  alt: string;
+}
+
+const solutionsData: readonly SolutionCard[] = [
   {
     id: '01',
     tag: 'CULINARY',
     title: 'Commercial Kitchen Solutions',
     desc: 'High-performance cooking ranges, refrigeration, combi ovens, and custom stainless prep stations.',
-    href: '/products?group=kitchen',
+    group: 'kitchen',
     peekCategory: 'commercial-kitchen',
     image: getAssetUrl('images/solutions/commercial-kitchen.webp'),
     alt: 'Professional commercial kitchen with stainless steel equipment',
@@ -51,7 +63,7 @@ const solutionsData = [
     tag: 'DINING',
     title: 'Food & Beverage Service',
     desc: 'Porcelain tableware, premium glassware, cutlery, and modular buffet presentation systems.',
-    href: '/products?group=fnb',
+    group: 'fnb',
     peekCategory: 'fnb-service',
     image: getAssetUrl('images/solutions/food-beverage.webp'),
     alt: 'Premium tabletop and buffet presentation setup',
@@ -61,7 +73,7 @@ const solutionsData = [
     tag: 'HOUSEKEEPING',
     title: 'Housekeeping & Floor Care',
     desc: 'Commercial ride-on and walk-behind scrubbers, high-pressure washers, wet/dry vacuums, and janitorial carts.',
-    href: '/products?group=hk',
+    group: 'hk',
     peekCategory: 'housekeeping-solutions',
     image: getAssetUrl('images/solutions/housekeeping-scrubbers.webp'),
     alt: 'Commercial floor scrubbers and cleaning machines in a shopping mall',
@@ -71,7 +83,7 @@ const solutionsData = [
     tag: 'GUEST ROOMS',
     title: 'Guest Room & In-Room Amenities',
     desc: 'Designer hospitality lighting, in-room safes, kettles, minibar units, and premium guest accessories.',
-    href: '/products?group=guest',
+    group: 'guest',
     peekCategory: 'in-room-amenities',
     image: getAssetUrl('images/solutions/guestroom-amenities.webp'),
     alt: 'Housekeeper preparing a premium hotel guest room',
@@ -81,7 +93,7 @@ const solutionsData = [
     tag: 'LAUNDRY',
     title: 'Commercial Laundry Solutions',
     desc: 'Industrial washers, dryers, ironers, and complete linen care systems for high-throughput operations.',
-    href: '/products?group=laundry',
+    group: 'laundry',
     peekCategory: 'laundry-solutions',
     image: getAssetUrl('images/solutions/commercial-laundry.webp'),
     alt: 'Commercial laundry solutions for hospitality linen operations',
@@ -91,7 +103,10 @@ const solutionsData = [
     tag: 'BANQUET',
     title: 'Banquet Operations',
     desc: 'Mobile buffet stations, display risers, chafing dishes, and event service equipment for seamless delivery.',
-    href: '/products?group=fnb',
+    /* No dedicated banquet group exists in CATALOGUE_GROUPS. The buffet and
+       banquet display records in aadi-info.json live in fnb-service, so the
+       card uses that real group rather than an invented `banquet` id. */
+    group: 'fnb',
     peekCategory: 'fnb-service',
     image: getAssetUrl('images/solutions/banquet-operations.webp'),
     alt: 'Banquet display risers and food presentation equipment',
@@ -395,7 +410,7 @@ function HomePage() {
                   className="h-full rounded-[0.35rem] border-transparent bg-transparent p-0 hover:border-transparent overflow-visible"
                 >
                   <Link
-                    to={solution.href}
+                    to={`/products?group=${solution.group}`}
                     className="hx-solution-link"
                     aria-label={`Explore ${solution.title}`}
                   >

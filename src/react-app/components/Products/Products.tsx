@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -323,6 +323,29 @@ const CATEGORY_MEDIA: Partial<
 
 const INITIAL_VISIBLE_ENTRIES = 12;
 
+/** Keeps the catalogue heading clear of the fixed site navbar when deep-linked. */
+const CATALOGUE_SCROLL_OFFSET = 104;
+
+function jumpToCatalogue(behavior: ScrollBehavior) {
+  const target = document.getElementById("catalogue");
+  if (!target) return;
+  const startY = window.scrollY;
+  const top = Math.max(
+    0,
+    target.getBoundingClientRect().top + window.scrollY - CATALOGUE_SCROLL_OFFSET
+  );
+  window.scrollTo({ top, behavior });
+  if (behavior === "smooth") {
+    // Some embedded/headless browsers suppress smooth programmatic scrolling.
+    // If nothing moved, jump to the same position instead of doing nothing.
+    window.setTimeout(() => {
+      if (Math.abs(window.scrollY - startY) < 2 && window.scrollY !== top) {
+        window.scrollTo({ top, behavior: "instant" });
+      }
+    }, 280);
+  }
+}
+
 function enquiryName(entry: CatalogueEntry): string {
   if (entry.brandName && entry.brandName !== entry.title) {
     return `${entry.brandName} ${entry.title}`;
@@ -436,6 +459,30 @@ const Products: React.FC = () => {
   useEffect(() => {
     if (activeGroupId !== "all") setCatalogueOpen(true);
   }, [activeGroupId]);
+
+  // Arriving from a homepage solution card, shared URL or refresh with a valid
+  // `?group=` should land on the filtered listing itself. Without this, the
+  // browser keeps the previous page's scroll offset (or the top of the hero)
+  // and the filtered catalogue opens far below the fold.
+  const initialGroupRef = useRef(activeGroupId);
+  useLayoutEffect(() => {
+    if (initialGroupRef.current === "all") return;
+    jumpToCatalogue("instant");
+  }, []);
+
+  // Later group changes while this page stays mounted (footer link, back /
+  // forward, category tiles, filter tabs) open and reveal the catalogue too.
+  const previousGroupRef = useRef(activeGroupId);
+  useEffect(() => {
+    if (previousGroupRef.current === activeGroupId) return;
+    previousGroupRef.current = activeGroupId;
+    if (activeGroupId === "all") return;
+    setCatalogueOpen(true);
+    const frame = window.requestAnimationFrame(() => {
+      jumpToCatalogue(prefersReducedMotion ? "instant" : "smooth");
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeGroupId, prefersReducedMotion]);
 
   const scrollToId = (id: string) => {
     const target = document.getElementById(id);
