@@ -1,0 +1,494 @@
+/* Homepage teaser video modal — warm charcoal glass, cream/gold hairline
+   borders, burgundy + WhatsApp action colors. Kept self-contained so the
+   overlay is independent of the page's light/dark theme tokens. */
+
+.tvm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.6rem, 3vw, 2rem);
+  background: rgba(5, 4, 4, 0.78);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  backdrop-filter: blur(10px) saturate(1.1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: tvm-fade-in 220ms ease-out both;
+}
+
+.tvm-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 430px);
+  max-height: calc(100dvh - clamp(1.2rem, 6vw, 4rem));
+  overflow-y: auto;
+  border: 1px solid rgba(226, 201, 164, 0.24);
+  border-radius: 1rem;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(201, 162, 39, 0.12),
+      transparent 55%
+    ),
+    linear-gradient(165deg, rgba(38, 31, 27, 0.96), rgba(18, 15, 14, 0.98));
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 244, 225, 0.08);
+  color: #f3efe5;
+  overflow-x: hidden;
+  animation: tvm-rise 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tvm-modal:focus {
+  outline: none;
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.tvm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 0.9rem 0.75rem 1rem;
+  border-bottom: 1px solid rgba(226, 201, 164, 0.14);
+}
+
+.tvm-badge {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-secondary);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e8d8be;
+}
+
+.tvm-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(226, 201, 164, 0.2);
+  border-radius: 999px;
+  background: rgba(243, 239, 229, 0.04);
+  color: #f3efe5;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tvm-close:hover {
+  border-color: rgba(226, 201, 164, 0.5);
+  background: rgba(243, 239, 229, 0.12);
+  color: #ffffff;
+}
+
+.tvm-close:focus-visible {
+  outline: 2px solid #d6b25e;
+  outline-offset: 2px;
+}
+
+/* Video stage ------------------------------------------------------------- */
+
+.tvm-stage {
+  position: relative;
+  flex: 0 0 auto;
+  height: min(56dvh, 480px);
+  aspect-ratio: 9 / 16;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #070605;
+  border-bottom: 1px solid rgba(226, 201, 164, 0.14);
+}
+
+.tvm-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #070605;
+}
+
+.tvm-overlay-label {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.7rem;
+  max-width: calc(100% - 1.4rem);
+  padding: 0.3rem 0.55rem;
+  border: 1px solid rgba(226, 201, 164, 0.25);
+  border-radius: 999px;
+  background: rgba(10, 8, 7, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-secondary);
+  font-size: 0.58rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f3efe5;
+  pointer-events: none;
+}
+
+.tvm-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  height: 100%;
+  padding: 1.5rem;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(106, 29, 34, 0.35),
+      transparent 62%
+    ),
+    #0d0b0a;
+}
+
+.tvm-fallback-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(226, 201, 164, 0.35);
+  border-radius: 999px;
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  color: #e8d8be;
+}
+
+.tvm-fallback-text {
+  margin: 0;
+  max-width: 15rem;
+  font-family: var(--font-secondary);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: rgba(243, 239, 229, 0.78);
+}
+
+/* Controls ---------------------------------------------------------------- */
+
+.tvm-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.7rem 0.9rem 0.75rem;
+  border-bottom: 1px solid rgba(226, 201, 164, 0.14);
+  background: rgba(10, 8, 7, 0.35);
+}
+
+.tvm-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tvm-progress {
+  flex: 1 1 auto;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(243, 239, 229, 0.16);
+}
+
+.tvm-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8f2a2f, #d6b25e);
+  transition: width 0.15s linear;
+}
+
+.tvm-time {
+  flex: 0 0 auto;
+  font-family: var(--font-secondary);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: rgba(243, 239, 229, 0.68);
+}
+
+.tvm-control-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tvm-control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgba(226, 201, 164, 0.18);
+  border-radius: 999px;
+  background: rgba(243, 239, 229, 0.05);
+  color: #ede4d4;
+  font-family: var(--font-secondary);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tvm-control-btn:hover {
+  border-color: rgba(226, 201, 164, 0.4);
+  background: rgba(243, 239, 229, 0.12);
+}
+
+.tvm-control-btn:focus-visible {
+  outline: 2px solid #d6b25e;
+  outline-offset: 2px;
+}
+
+.tvm-control-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tvm-control-btn--mute {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-start;
+  padding-left: 0.55rem;
+  padding-right: 0.55rem;
+}
+
+.tvm-control-btn--mute span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tvm-control-btn--mute svg {
+  flex: 0 0 auto;
+}
+
+.tvm-autoplay.is-on {
+  border-color: rgba(214, 178, 94, 0.55);
+  color: #e8d8be;
+}
+
+/* Footer actions ---------------------------------------------------------- */
+
+.tvm-footer {
+  padding: 0.85rem 0.9rem 0.75rem;
+}
+
+.tvm-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.tvm-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  font-family: var(--font-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tvm-action:hover {
+  transform: translateY(-1px);
+}
+
+.tvm-action:active {
+  transform: translateY(0);
+}
+
+.tvm-action:focus-visible {
+  outline: 2px solid #d6b25e;
+  outline-offset: 2px;
+}
+
+.tvm-action--inquire {
+  background: #6a1d22;
+  border-color: #7d252b;
+  color: #fbf6ee;
+}
+
+.tvm-action--inquire:hover {
+  background: #7d252b;
+  border-color: #a13a40;
+  color: #ffffff;
+}
+
+.tvm-action--whatsapp {
+  background: #25d366;
+  border-color: #25d366;
+  color: #06301a;
+}
+
+.tvm-action--whatsapp:hover {
+  background: #3be07a;
+  border-color: #3be07a;
+  color: #042411;
+}
+
+.tvm-footer-meta {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.45rem;
+}
+
+.tvm-close-window {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.2rem 0;
+  border: none;
+  background: transparent;
+  color: rgba(243, 239, 229, 0.62);
+  font-family: var(--font-secondary);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.tvm-close-window:hover {
+  color: #f3efe5;
+}
+
+.tvm-close-window:focus-visible {
+  outline: 2px solid #d6b25e;
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+
+/* Motion ------------------------------------------------------------------ */
+
+@keyframes tvm-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tvm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 420px) {
+  .tvm-backdrop {
+    padding: 0.6rem;
+  }
+
+  .tvm-modal {
+    max-height: calc(100dvh - 1.2rem);
+    border-radius: 0.85rem;
+  }
+
+  .tvm-header {
+    padding: 0.65rem 0.7rem 0.6rem 0.8rem;
+  }
+
+  .tvm-badge {
+    font-size: 0.56rem;
+    letter-spacing: 0.09em;
+  }
+
+  .tvm-stage {
+    height: min(52dvh, 420px);
+  }
+
+  .tvm-controls {
+    padding: 0.6rem 0.75rem 0.65rem;
+  }
+
+  .tvm-overlay-label {
+    left: 0.5rem;
+    bottom: 0.5rem;
+    max-width: calc(100% - 1rem);
+    font-size: 0.52rem;
+    letter-spacing: 0.04em;
+  }
+
+  .tvm-footer {
+    padding: 0.7rem 0.75rem 0.6rem;
+  }
+
+  .tvm-action {
+    padding: 0.6rem 0.5rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .tvm-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tvm-backdrop,
+  .tvm-modal {
+    animation: none;
+  }
+
+  .tvm-progress-fill,
+  .tvm-close,
+  .tvm-control-btn,
+  .tvm-action,
+  .tvm-close-window {
+    transition: none;
+  }
+
+  .tvm-action:hover {
+    transform: none;
+  }
+}

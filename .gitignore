@@ -208,3 +208,7 @@ dist
 
 # Manufacturer source datasheets (local only, never published)
 /Product Data/
+
+# Raw source videos (local only, never committed)
+/local-assets/videos/*
+!/local-assets/videos/README.md

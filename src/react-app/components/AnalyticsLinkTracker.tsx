@@ -62,6 +62,10 @@ const AnalyticsLinkTracker: React.FC = () => {
       const anchor = target.closest<HTMLAnchorElement>("a[href]");
       if (!anchor) return;
 
+      // Links that call a tracking helper directly opt out of the delegated
+      // listener so a single click is never counted twice.
+      if (anchor.hasAttribute("data-analytics-manual")) return;
+
       const href = anchor.getAttribute("href") ?? "";
       const page =
         pathname.length > 1 && pathname.endsWith("/")

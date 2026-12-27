@@ -30,6 +30,7 @@ import { useIsMobileViewport } from '../lib/use-media-query';
 import { usePrefersReducedMotion } from '../lib/use-reduced-motion';
 import ZafferanoVideo from '../components/Home/ZafferanoVideo';
 import KitchenShowroom3D from '../components/KitchenShowroom3D';
+import TeaserVideoModal from '../components/TeaserVideoModal';
 import { getCatalog } from '../data/catalogs';
 import { trackCatalogueOpen } from '../lib/analytics';
 import type { CatalogueGroupId } from '../data/catalogue.types';
@@ -300,7 +301,8 @@ function HomePage() {
   }, [prefersReducedMotion]);
 
   return (
-    <div className="hx bg-background text-foreground">
+    <>
+      <div className="hx bg-background text-foreground">
       <motion.div
         className="hx-progress"
         style={{
@@ -651,7 +653,9 @@ function HomePage() {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+      <TeaserVideoModal />
+    </>
   );
 }
 
