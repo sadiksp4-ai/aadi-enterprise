@@ -17,6 +17,7 @@ import { DrawCheckbox } from './ui/draw-checkbox';
 import { MorphingButton } from './ui/morphing-button';
 import { VelocityToast } from './ui/velocity-toast';
 import { WHATSAPP_DISPLAY_NUMBER, getContactPageEnquiryMessage, getWhatsAppUrl } from '../utils/whatsapp';
+import { trackContactFormSubmit } from '../lib/analytics';
 
 interface FormData {
   name: string;
@@ -90,6 +91,7 @@ export const EnquiryDrawer: React.FC<EnquiryDrawerProps> = ({ open, onOpenChange
         title: 'Enquiry sent',
         description: msg || 'Thank you! We will get back to you shortly.',
       });
+      trackContactFormSubmit('enquiry_drawer');
       reset();
     },
     onError: (msg) => {

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { SITE_URL } from "../components/Seo/Seo";
 import { getAssetUrl } from "../utils";
+import { trackCatalogueOpen } from "../lib/analytics";
 import {
   CATALOGS,
   CATALOG_SECTORS,
@@ -183,6 +184,15 @@ export default function CatalogsHubPage() {
     setSector("All");
   };
 
+  const trackOpen = (catalog: CatalogEntry, label: string) => {
+    trackCatalogueOpen({
+      catalogue: catalog.title,
+      catalogueSlug: catalog.slug,
+      label,
+      source: "catalogs_hub",
+    });
+  };
+
   return (
     <div className="ch-root">
       <header className="ch-hero">
@@ -308,6 +318,7 @@ export default function CatalogsHubPage() {
                       to={`/catalog/${featured.slug}`}
                       className={`ch-featured-media ch-cover ch-cover--${featured.orientation}`}
                       aria-label={`Open the ${featured.title} interactive catalogue`}
+                      onClick={() => trackOpen(featured, "Featured cover")}
                     >
                       <img
                         src={getAssetUrl(featured.coverImage)}
@@ -343,7 +354,11 @@ export default function CatalogsHubPage() {
                         <span>{featured.category}</span>
                       </div>
                       <div className="ch-actions">
-                        <Link to={`/catalog/${featured.slug}`} className="ch-primary">
+                        <Link
+                          to={`/catalog/${featured.slug}`}
+                          className="ch-primary"
+                          onClick={() => trackOpen(featured, "Open Catalogue")}
+                        >
                           Open Catalogue
                           <ArrowUpRight size={16} aria-hidden="true" />
                         </Link>
@@ -387,6 +402,7 @@ export default function CatalogsHubPage() {
                           to={`/catalog/${catalog.slug}`}
                           className={`ch-cover ch-cover--${catalog.orientation}`}
                           aria-label={`Open the ${catalog.title} interactive catalogue`}
+                          onClick={() => trackOpen(catalog, "Cover")}
                         >
                           <img
                             src={getAssetUrl(catalog.coverImage)}
@@ -413,7 +429,11 @@ export default function CatalogsHubPage() {
                           <p className="ch-card-text">{catalog.description}</p>
 
                           <div className="ch-actions">
-                            <Link to={`/catalog/${catalog.slug}`} className="ch-primary">
+                            <Link
+                              to={`/catalog/${catalog.slug}`}
+                              className="ch-primary"
+                              onClick={() => trackOpen(catalog, "Open Catalogue")}
+                            >
                               Open Catalogue
                               <ArrowUpRight size={16} aria-hidden="true" />
                             </Link>
@@ -466,6 +486,7 @@ export default function CatalogsHubPage() {
                           to={`/catalog/${catalog.slug}`}
                           className={`ch-cover ch-cover--${catalog.orientation}`}
                           aria-label={`Open the ${catalog.title} interactive catalogue`}
+                          onClick={() => trackOpen(catalog, "Cover")}
                         >
                           <img
                             src={getAssetUrl(catalog.coverImage)}
@@ -498,7 +519,11 @@ export default function CatalogsHubPage() {
                           <p className="ch-card-text">{catalog.description}</p>
 
                           <div className="ch-actions">
-                            <Link to={`/catalog/${catalog.slug}`} className="ch-primary">
+                            <Link
+                              to={`/catalog/${catalog.slug}`}
+                              className="ch-primary"
+                              onClick={() => trackOpen(catalog, "Open Catalogue")}
+                            >
                               Open Catalogue
                               <ArrowUpRight size={16} aria-hidden="true" />
                             </Link>

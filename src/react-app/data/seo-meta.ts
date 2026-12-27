@@ -24,50 +24,68 @@ export const SITE_URL = "https://www.aadienterprisespune.com";
  *  recommended 1200x630 social aspect ratio. Served from the site root. */
 export const OG_IMAGE_URL = `${SITE_URL}/about-hero.jpg`;
 
+/**
+ * Verified business facts reused in metadata and structured data. Phone and
+ * email match the contact page and WhatsApp helpers.
+ */
+export const BUSINESS_FACTS = {
+  name: "Aadi Enterprises",
+  phone: "+91-9076304428",
+  email: "contact@aadienterprisespune.com",
+  city: "Pune",
+  region: "Maharashtra",
+  country: "IN",
+  addressLines: [
+    "Parage Chowk, Ashirwad Complex",
+    "Barane Rd, Mangalwar Peth",
+    "Pune, Maharashtra 411011",
+  ],
+} as const;
+
 export const HOME_META: PageMeta = {
-  title: "Aadi Enterprises | Hospitality & Hotel Solutions in India",
+  title: "Aadi Enterprises | Hospitality Solutions Pune & India",
   description:
-    "Aadi Enterprises provides professional hospitality solutions including kitchen equipment, F&B supplies, housekeeping, laundry, cold chain and guest amenities for hotels, restaurants and institutions across India.",
+    "Hospitality equipment and hotel supplies for 200+ active clients across India, Maldives & Sri Lanka. Authorized partner for leading global hospitality brands.",
 };
 
 export const PRODUCTS_META: PageMeta = {
-  title: "Hospitality Products & Equipment | Aadi Enterprises",
+  title: "Hotel & Restaurant Equipment | Aadi Enterprises Pune",
   description:
-    "Explore Aadi Enterprises' range of professional hospitality products including kitchen equipment, F&B supplies, housekeeping, laundry, cold chain and guest amenities.",
+    "Explore professional kitchen, F&B, housekeeping, laundry, cold chain and guest amenity products supplied by Aadi Enterprises to hotels and restaurants across India.",
 };
 
 export const ROUTE_META: Record<string, PageMeta> = {
   "/": HOME_META,
   "/about": {
-    title: "About Aadi Enterprises | Hospitality Solutions Partner",
+    title: "About Aadi Enterprises | Hospitality Partner in Pune",
     description:
-      "Learn about Aadi Enterprises, a hospitality solutions company providing professional kitchen, F&B, housekeeping, laundry, cold chain and guest experience solutions across India.",
+      "Aadi Enterprises is a Pune-based hospitality solutions partner serving 200+ hotels, restaurants and institutions across India, Maldives and Sri Lanka.",
   },
   "/products": PRODUCTS_META,
   "/catalogs": {
-    title: "Interactive Catalogues | Aadi Enterprises",
+    title: "Interactive Hospitality Catalogues | Aadi Enterprises",
     description:
-      "Browse Aadi Enterprises' interactive solution decks and original brand catalogues — hospitality tableware, corporate facility, workplace and kitchen solutions. Search by product code and enquire on WhatsApp.",
+      "Browse interactive hospitality catalogues from Aadi Enterprises and partner brands — Tramontina, Shapes Cutlery, company profile and corporate facility decks. Search by product code and enquire on WhatsApp.",
   },
   "/products/brands": {
-    title: "Brand Directory | Hospitality Equipment Brands | Aadi Enterprises",
+    title: "Hospitality Equipment Brands | Aadi Enterprises Pune",
     description:
-      "Browse Aadi Enterprises' confirmed hospitality brand partners across professional kitchens, food and beverage, housekeeping, laundry, guest amenities and commercial refrigeration.",
+      "Explore confirmed Aadi Enterprises brand partners across professional kitchens, food and beverage, housekeeping, laundry, guest amenities and commercial refrigeration.",
   },
   "/clients": {
-    title: "Our Clients | Hotels, Restaurants & Institutions | Aadi Enterprises",
+    title: "Our Clients | 200+ Hotels & Institutions | Aadi Enterprises",
     description:
-      "Discover the hotels, restaurants, healthcare, corporate and institutional organizations served by Aadi Enterprises across India.",
+      "Hotels, restaurants, healthcare, corporate and institutional organizations across India, Maldives and Sri Lanka rely on Aadi Enterprises for hospitality solutions.",
   },
   "/partners": {
-    title: "Our Partners | Hospitality Equipment Brands | Aadi Enterprises",
+    title: "Hospitality Partner Brands | Aadi Enterprises Pune",
     description:
-      "Explore Aadi Enterprises' network of professional hospitality equipment and solution partners across kitchen, F&B, housekeeping, hygiene and guest experience categories.",
+      "Discover the authorized hospitality equipment and solution partners Aadi Enterprises represents across kitchen, F&B, housekeeping, hygiene and guest experience categories.",
   },
   "/contact": {
-    title: "Contact Aadi Enterprises | Hospitality Solutions India",
+    title: "Contact Aadi Enterprises | Request a 24-Hour Quote",
     description:
-      "Contact Aadi Enterprises for hospitality equipment, housekeeping, hygiene, F&B and in-room amenity solutions for your property.",
+      "Contact Aadi Enterprises in Pune for hospitality equipment and hotel supply quotes. Call +91 90763 04428, WhatsApp or email contact@aadienterprisespune.com.",
   },
   // Legacy alias redirects to /products; keep its metadata in sync.
   "/brands": PRODUCTS_META,

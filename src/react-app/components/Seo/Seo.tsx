@@ -110,16 +110,24 @@ function applyHead(
   upsertHeadTag("property", "og:url", canonicalUrl);
   upsertHeadTag("property", "og:type", "website");
   upsertHeadTag("property", "og:site_name", "Aadi Enterprises");
+  upsertHeadTag("property", "og:locale", "en_IN");
   upsertHeadTag("property", "og:image", socialImage);
+  upsertHeadTag("property", "og:image:secure_url", socialImage);
   upsertHeadTag(
     "property",
     "og:image:alt",
     imageAlt ?? "Aadi Enterprises hospitality solutions"
   );
+  upsertHeadTag("name", "robots", "index, follow, max-image-preview:large");
   upsertHeadTag("name", "twitter:card", "summary_large_image");
   upsertHeadTag("name", "twitter:title", meta.title);
   upsertHeadTag("name", "twitter:description", meta.description);
   upsertHeadTag("name", "twitter:image", socialImage);
+  upsertHeadTag(
+    "name",
+    "twitter:image:alt",
+    imageAlt ?? "Aadi Enterprises hospitality solutions"
+  );
 }
 
 /**

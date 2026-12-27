@@ -27,6 +27,7 @@ import {
   staggerParent,
 } from "../lib/catalogue-motion";
 import { usePrefersReducedMotion } from "../lib/use-reduced-motion";
+import { trackContactFormSubmit } from "../lib/analytics";
 import "./ContactPage.css";
 
 const ContactMap = lazy(() => import("../components/Contact/ContactMap"));
@@ -75,6 +76,7 @@ const ContactPage: React.FC = () => {
     onSuccess: (msg) => {
       setIsSuccess(true);
       setStatusMessage(msg);
+      trackContactFormSubmit("contact_page", "/contact");
       reset();
     },
     onError: (msg) => {

@@ -994,6 +994,7 @@ const Products: React.FC = () => {
                                   aria-label={`Enquire about ${enquiryName(
                                     entry
                                   )} on WhatsApp`}
+                                  data-analytics-product={enquiryName(entry)}
                                 >
                                   <WhatsAppIcon size={15} />
                                 </a>
@@ -1126,6 +1127,8 @@ const Products: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-btn px-btn-secondary"
+                  data-analytics-label="Products CTA WhatsApp"
+                  data-analytics-product="General enquiry"
                 >
                   <WhatsAppIcon size={16} />
                   WhatsApp
@@ -1334,6 +1337,7 @@ const EntryDialog: React.FC<EntryDialogProps> = ({
           target="_blank"
           rel="noopener noreferrer"
           className="px-btn px-btn-secondary"
+          data-analytics-product={enquiryName(entry)}
         >
           <WhatsAppIcon size={16} />
           WhatsApp Enquiry

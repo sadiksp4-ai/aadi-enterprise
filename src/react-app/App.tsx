@@ -15,6 +15,7 @@ import CatalogsHubPage from "./pages/CatalogsHubPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import WhatsAppFloat from "./components/WhatsAppFloat/WhatsAppFloat";
 import Seo from "./components/Seo/Seo";
+import AnalyticsLinkTracker from "./components/AnalyticsLinkTracker";
 import { ChristmasSnow, ENABLE_CHRISTMAS_THEME } from "./features/christmas";
 import "./App.css";
 
@@ -22,6 +23,7 @@ function App() {
   return (
     <Router>
       <Seo />
+      <AnalyticsLinkTracker />
       <div className="App min-h-screen bg-background text-foreground">
         {/* Library-wide reduced-motion support: framer-motion disables
             transform/layout animations for prefers-reduced-motion users. */}

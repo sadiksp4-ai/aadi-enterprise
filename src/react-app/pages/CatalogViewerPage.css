@@ -811,6 +811,74 @@ html[data-theme="light"] .cv-root {
   border-color: var(--cv-hover-line);
 }
 
+/* Sticky page-aware WhatsApp quote CTA inside every catalogue view. Kept
+   compact and anchored to the lower-right of the stage so it never covers the
+   page controls or the catalogue artwork. */
+.cv-float-enquiry {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  background: var(--cv-panel-2);
+  color: var(--cv-text);
+  box-shadow: var(--cv-shadow);
+  font-family: var(--font-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.cv-float-enquiry:hover {
+  border-color: var(--cv-hover-line);
+  color: var(--cv-accent-bright);
+  background: var(--cv-panel);
+}
+
+.cv-float-enquiry:focus-visible {
+  outline: 2px solid var(--cv-accent-bright);
+  outline-offset: 2px;
+}
+
+.cv-float-enquiry svg,
+.cv-float-enquiry img {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 767px) {
+  .cv-float-enquiry {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .cv-float-enquiry-text {
+    display: none;
+  }
+
+  .cv-float-enquiry {
+    width: 46px;
+    height: 46px;
+    min-height: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 1100px) {
   .cv-bar-brand {
     flex-basis: 100%;
@@ -904,7 +972,8 @@ html[data-theme="light"] .cv-root {
   .cv-nav,
   .cv-thumb,
   .cv-wa-primary,
-  .cv-wa-secondary {
+  .cv-wa-secondary,
+  .cv-float-enquiry {
     transition: none;
   }
 }

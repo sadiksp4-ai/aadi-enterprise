@@ -177,9 +177,12 @@ function spaRouteFallbacks(): Plugin {
 		async writeBundle(options) {
 			const dir = options.dir ?? "dist";
 			const template = await readFile(`${dir}/index.html`, "utf8");
+			const sitemapPaths = new Set<string>();
 
 			// Main site routes share the same unique metadata as Seo.tsx.
 			for (const [routePath, routeMeta] of Object.entries(ROUTE_META)) {
+				if (routePath === "/brands") continue;
+				sitemapPaths.add(routePath);
 				if (routePath === "/") continue;
 				const route = routePath.replace(/^\/+/, "");
 				const canonicalPath = routePath === "/brands" ? "/products" : routePath;
@@ -229,6 +232,7 @@ function spaRouteFallbacks(): Plugin {
 					});
 					await mkdir(`${dir}/catalog/${slug}`, { recursive: true });
 					await writeFile(`${dir}/catalog/${slug}/index.html`, rootShell);
+					sitemapPaths.add(`/catalog/${slug}`);
 
 					for (const page of index.pages ?? []) {
 						const pageDir = `${dir}/catalog/${slug}/page/${page.page}`;
@@ -241,11 +245,28 @@ function spaRouteFallbacks(): Plugin {
 						});
 						await mkdir(pageDir, { recursive: true });
 						await writeFile(`${pageDir}/index.html`, pageShell);
+						sitemapPaths.add(`/catalog/${slug}/page/${page.page}`);
 					}
 				}
 			} catch (error) {
 				console.warn("[spa-route-fallbacks] Skipped catalogue routes:", error);
 			}
+
+			// Emit a complete sitemap covering every static route, catalogue root
+			// and catalogue page shell, so search engines can discover deep pages.
+			const sitemapXml = [
+				'<?xml version="1.0" encoding="UTF-8"?>',
+				'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+				...Array.from(sitemapPaths)
+					.sort()
+					.map(
+						(routePath) =>
+							`  <url>\n    <loc>${escapeHtml(absoluteUrl(routePath))}</loc>\n  </url>`,
+					),
+				"</urlset>",
+				"",
+			].join("\n");
+			await writeFile(`${dir}/sitemap.xml`, sitemapXml, "utf8");
 		},
 	};
 }

@@ -16,6 +16,7 @@ import {
 import Seo from "../components/Seo/Seo";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 import { getWhatsAppUrl } from "../utils/whatsapp";
+import { trackCatalogueEnquiryClick } from "../lib/analytics";
 import { useIsMobileViewport } from "../lib/use-media-query";
 import {
   catalogIndexUrl,
@@ -492,6 +493,24 @@ export default function CatalogViewerPage() {
 
   const enquiryWhatsAppUrl = getWhatsAppUrl(enquiryMessage);
 
+  const stickyEnquiryMessage = [
+    `Hello Aadi Enterprises! I'm interested in the ${catalogTitle}, page ${indicator}.`,
+    `Link: ${pageUrl}`,
+    "Please share pricing and availability for this page.",
+  ].join("\n");
+  const stickyEnquiryUrl = getWhatsAppUrl(stickyEnquiryMessage);
+
+  const trackEnquiryClick = (label: string, source: string) => {
+    trackCatalogueEnquiryClick({
+      catalogue: catalogTitle,
+      catalogueSlug: slug,
+      pageNumber: current,
+      displayPage: indicator,
+      label,
+      source,
+    });
+  };
+
   const panRef = useRef<{ id: number; x: number; y: number; left: number; top: number } | null>(null);
 
   const onPanStart = (event: PointerEvent<HTMLDivElement>) => {
@@ -550,6 +569,8 @@ export default function CatalogViewerPage() {
               href={getWhatsAppUrl("Hello Aadi Enterprises! I'm looking for a catalogue.")}
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-label="Missing catalogue WhatsApp"
+              data-analytics-product="Catalogues"
             >
               <WhatsAppIcon size={16} />
               Ask on WhatsApp
@@ -697,7 +718,10 @@ export default function CatalogViewerPage() {
             type="button"
             className={`cv-enquire${inquiryOpen ? " is-active" : ""}`}
             aria-expanded={inquiryOpen}
-            onClick={() => setInquiryOpen((open) => !open)}
+            onClick={() => {
+              if (!inquiryOpen) trackEnquiryClick("Enquire CTA", "toolbar");
+              setInquiryOpen((open) => !open);
+            }}
           >
             <WhatsAppIcon size={16} />
             Enquire
@@ -710,7 +734,13 @@ export default function CatalogViewerPage() {
         {loadFailed && (
           <p className="cv-status">
             The catalogue could not be loaded. Please{" "}
-            <a href={getWhatsAppUrl(`Hello Aadi Enterprises! I need the ${catalogTitle}.`)} target="_blank" rel="noopener noreferrer">
+            <a
+              href={getWhatsAppUrl(`Hello Aadi Enterprises! I need the ${catalogTitle}.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-label="Catalogue load failed WhatsApp"
+              data-analytics-product={catalogTitle}
+            >
               message us on WhatsApp
             </a>{" "}
             for a copy.
@@ -883,13 +913,23 @@ export default function CatalogViewerPage() {
                 href={enquiryWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-analytics-label="Catalogue enquiry panel WhatsApp"
+                data-analytics-product={catalogTitle}
+                onClick={() => trackEnquiryClick("Send enquiry on WhatsApp", "inquiry_panel")}
               >
                 <WhatsAppIcon size={16} />
                 Send enquiry on WhatsApp
               </a>
 
               <div className="cv-inquiry-actions">
-                <a className="cv-wa-secondary" href={shareWhatsAppUrl} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="cv-wa-secondary"
+                  href={shareWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-analytics-label="Share catalogue page"
+                  data-analytics-product={catalogTitle}
+                >
                   <WhatsAppIcon size={14} />
                   Share page
                 </a>
@@ -900,6 +940,22 @@ export default function CatalogViewerPage() {
               </div>
             </div>
           </div>
+        )}
+
+        {catalog && (
+          <a
+            className="cv-float-enquiry"
+            href={stickyEnquiryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Request a quote for ${catalogTitle}, page ${indicator}, on WhatsApp`}
+            data-analytics-label="Catalogue sticky WhatsApp"
+            data-analytics-product={catalogTitle}
+            onClick={() => trackEnquiryClick("Request Quote for This Page", "sticky_button")}
+          >
+            <WhatsAppIcon size={18} />
+            <span className="cv-float-enquiry-text">Request Quote for This Page</span>
+          </a>
         )}
       </div>
     </section>

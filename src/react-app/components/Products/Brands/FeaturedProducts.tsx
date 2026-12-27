@@ -276,6 +276,7 @@ const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                       rel="noopener noreferrer"
                       className="fp-card-action fp-card-action--wa"
                       aria-label={`Enquire about ${brandName} ${product.name}, model ${product.model}, on WhatsApp`}
+                      data-analytics-product={`${brandName} ${product.name}`}
                     >
                       <WhatsAppIcon size={14} />
                       Enquire
@@ -390,6 +391,7 @@ const ProductDialog: React.FC<ProductDialogProps> = ({
           target="_blank"
           rel="noopener noreferrer"
           className="px-btn px-btn-secondary"
+          data-analytics-product={`${brandName} ${product.name}`}
         >
           <WhatsAppIcon size={16} />
           WhatsApp

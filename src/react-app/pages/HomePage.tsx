@@ -30,6 +30,8 @@ import { useIsMobileViewport } from '../lib/use-media-query';
 import { usePrefersReducedMotion } from '../lib/use-reduced-motion';
 import ZafferanoVideo from '../components/Home/ZafferanoVideo';
 import KitchenShowroom3D from '../components/KitchenShowroom3D';
+import { getCatalog } from '../data/catalogs';
+import { trackCatalogueOpen } from '../lib/analytics';
 import type { CatalogueGroupId } from '../data/catalogue.types';
 
 /* Homepage Solutions showcase. Each item is a full-bleed photograph with
@@ -144,6 +146,30 @@ const partnerBrandTiles = partnerBrands.map((brand) => ({
   image: getAssetUrl(brand.logo),
   imageAlt: `${brand.name} logo`,
 }));
+
+/* Top-performing interactive catalogues surfaced directly below the hero.
+   Labels follow the requested order; cover, page count and route come from
+   the verified CATALOGS directory so no catalogue facts are duplicated. */
+const FEATURED_CATALOGUE_LINKS = [
+  { slug: 'company-profile-business-deck', label: 'Company Profile & Business Deck' },
+  { slug: 'tramontina', label: 'Tramontina Hospitality Catalogue' },
+  { slug: 'hospitality-product-catalogue-2026', label: 'Complete Hospitality Solutions' },
+  { slug: 'executive-business-deck-2026', label: 'Executive Business Deck 2026' },
+] as const;
+
+const featuredCatalogues = FEATURED_CATALOGUE_LINKS.flatMap(({ slug, label }) => {
+  const catalog = getCatalog(slug);
+  return catalog
+    ? [
+        {
+          slug,
+          label,
+          coverImage: catalog.coverImage,
+          pageCount: catalog.pageCount,
+        },
+      ]
+    : [];
+});
 
 const ICON_PROPS = { size: 24, strokeWidth: 1.5 } as const;
 
@@ -320,12 +346,88 @@ function HomePage() {
               Everything for exceptional hospitality.
             </h1>
             <div className="hx-hero-actions">
-              <MagneticCTA type="button" onClick={() => navigate('/products')}>
-                Explore Solutions
+              <MagneticCTA type="button" onClick={() => navigate('/contact')}>
+                Request a 24-Hour Quote
+                <ArrowRight size={20} aria-hidden="true" />
+              </MagneticCTA>
+              <MagneticCTA
+                type="button"
+                variant="outline"
+                onClick={() => navigate('/catalogs')}
+              >
+                Explore Catalogues
                 <ArrowRight size={20} aria-hidden="true" />
               </MagneticCTA>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Trust strip — verified reach and partnership facts */}
+      <section className="hx-trust" aria-label="Aadi Enterprises reach and partnerships">
+        <div className="hx-trust-inner">
+          <span>200+ Active Clients</span>
+          <span className="hx-trust-dot" aria-hidden="true">•</span>
+          <span>India, Maldives &amp; Sri Lanka</span>
+          <span className="hx-trust-dot" aria-hidden="true">•</span>
+          <span>Authorized Partner for Leading Global Hospitality Brands</span>
+        </div>
+      </section>
+
+      {/* Featured interactive catalogues — immediate deep links */}
+      <section
+        className="hx-catalogues"
+        aria-labelledby="hx-catalogues-title"
+      >
+        <div className="hx-catalogues-inner">
+          <header className="hx-catalogues-head">
+            <h2 id="hx-catalogues-title" className="hx-catalogues-title">
+              Featured Interactive Catalogues
+            </h2>
+            <Link to="/catalogs" className="hx-catalogues-all">
+              All catalogues
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </header>
+          <ul className="hx-catalogue-row">
+            {featuredCatalogues.map((catalog, index) => (
+              <motion.li
+                key={catalog.slug}
+                data-hx-reveal
+                {...getRevealProps(index, prefersReducedMotion, 14)}
+              >
+                <Link
+                  to={`/catalog/${catalog.slug}`}
+                  className="hx-catalogue-card"
+                  aria-label={`Open ${catalog.label}`}
+                  onClick={() =>
+                    trackCatalogueOpen({
+                      catalogue: catalog.label,
+                      catalogueSlug: catalog.slug,
+                      label: 'Homepage featured catalogue',
+                      source: 'homepage',
+                    })
+                  }
+                >
+                  <span className="hx-catalogue-cover">
+                    <img
+                      src={getAssetUrl(catalog.coverImage)}
+                      alt={`Cover of ${catalog.label}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span className="hx-catalogue-copy">
+                    <span className="hx-catalogue-title">{catalog.label}</span>
+                    <span className="hx-catalogue-meta">
+                      {catalog.pageCount} pages · Open catalogue
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </span>
+                  </span>
+                </Link>
+              </motion.li>
+            ))}
+          </ul>
         </div>
       </section>
 

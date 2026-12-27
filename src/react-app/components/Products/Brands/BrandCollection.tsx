@@ -401,6 +401,7 @@ const BrandCollection: React.FC = () => {
                           brand,
                           range
                         )} on WhatsApp`}
+                        data-analytics-product={rangeEnquiryName(brand, range)}
                       >
                         <WhatsAppIcon size={15} />
                         Enquire
@@ -440,6 +441,7 @@ const BrandCollection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-btn px-btn-secondary"
+                data-analytics-product={name}
               >
                 <WhatsAppIcon size={16} />
                 WhatsApp
@@ -565,6 +567,7 @@ const RangeDialog: React.FC<RangeDialogProps> = ({
           target="_blank"
           rel="noopener noreferrer"
           className="px-btn px-btn-secondary"
+          data-analytics-product={enquiryName}
         >
           <WhatsAppIcon size={16} />
           WhatsApp
