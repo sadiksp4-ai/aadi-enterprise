@@ -233,6 +233,15 @@
   color: inherit;
   font-size: 0.68rem;
   font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.ch-sector-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
 }
 
 .ch-segment.is-active .ch-segment-count {
@@ -252,10 +261,15 @@
   /* Small basis plus grow lets the pills scroll internally on one row while
      the wrapped total count keeps its gap and right alignment. */
   flex: 1 1 12rem;
-  gap: 0.45rem;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
+  height: auto;
   overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
   scrollbar-width: none;
+  -ms-overflow-style: none;
   padding-bottom: 1px;
 }
 
@@ -267,22 +281,28 @@
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 0.4rem;
-  min-height: 34px;
-  padding: 0 0.75rem;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  height: auto;
+  min-height: 36px;
+  padding: 6px 14px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 9999px;
   background: transparent;
   color: var(--ink-2);
   font-family: var(--font-secondary);
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   font-weight: 500;
+  line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    border-color var(--transition-fast),
-    background-color var(--transition-fast),
-    color var(--transition-fast);
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ch-sector-pill:hover {
@@ -290,10 +310,23 @@
   color: var(--foreground);
 }
 
+@media (hover: hover) {
+  .ch-sector-pill:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.ch-sector-pill:active {
+  transform: scale(0.95);
+}
+
 .ch-sector-pill.is-active {
-  border-color: var(--accent);
+  border-color: var(--accent-bright);
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--foreground);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent-bright) 28%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent-bright) 18%, transparent);
 }
 
 .ch-result-count {
@@ -840,12 +873,6 @@
   }
 }
 
-@media (max-width: 1023px) {
-  .ch-sectors {
-    mask-image: linear-gradient(90deg, #000 calc(100% - 1.75rem), transparent);
-  }
-}
-
 @media (min-width: 1024px) {
   .ch-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -902,8 +929,15 @@
     font-size: 0.62rem;
   }
 
+  .ch-sectors {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
   .ch-sector-pill {
-    min-height: 32px;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
   }
 
   .ch-result-count {
@@ -967,6 +1001,11 @@
   .ch-toast,
   .ch-reset {
     transition: none;
+  }
+
+  .ch-sector-pill:hover,
+  .ch-sector-pill:active {
+    transform: none;
   }
 
   .ch-card:hover {
