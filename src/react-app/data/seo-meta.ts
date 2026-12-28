@@ -87,6 +87,21 @@ export const ROUTE_META: Record<string, PageMeta> = {
     description:
       "Contact Aadi Enterprises in Pune for hospitality equipment and hotel supply quotes. Call +91 90763 04428, WhatsApp or email contact@aadienterprisespune.com.",
   },
+  "/solutions/salva-bakery-equipment-india": {
+    title: "Salva Bakery Equipment India | Commercial Ovens & Mixers",
+    description:
+      "Authorized Salva (Spain) bakery equipment partner in India, Maldives and Sri Lanka — convection ovens, rotary rack ovens, deck ovens, mixers and sheeters.",
+  },
+  "/solutions/karcher-cleaning-machines-pune": {
+    title: "Kärcher Cleaning Machines Pune | Commercial Floor Care & Vacuums",
+    description:
+      "Authorized Kärcher commercial cleaning machines in Pune and across India — scrubber driers, sweepers, NT wet/dry vacuums, carpet cleaners and pressure washers.",
+  },
+  "/solutions/hotel-pre-opening-equipment-checklist": {
+    title: "Hotel Pre-Opening Equipment & OS&E Checklist | India & Resorts",
+    description:
+      "Hotel pre-opening equipment and OS&E checklist for India, Maldives and Sri Lanka: guestrooms, commercial kitchens, F&B tabletop, housekeeping and laundry.",
+  },
   // Legacy alias redirects to /products; keep its metadata in sync.
   "/brands": PRODUCTS_META,
 };

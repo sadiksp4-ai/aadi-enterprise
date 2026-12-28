@@ -5,6 +5,11 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { CATALOGS, type CatalogEntry } from "./src/react-app/data/catalog-entries";
 import { OG_IMAGE_URL, ROUTE_META, SITE_URL } from "./src/react-app/data/seo-meta";
+import {
+	SOLUTION_FAQS,
+	buildFaqSchema,
+	faqSchemaId,
+} from "./src/react-app/data/solutions-faqs";
 
 type ShellPage = {
 	page: number;
@@ -186,13 +191,27 @@ function spaRouteFallbacks(): Plugin {
 				if (routePath === "/") continue;
 				const route = routePath.replace(/^\/+/, "");
 				const canonicalPath = routePath === "/brands" ? "/products" : routePath;
-				const shell = injectMeta(template, {
+				let shell = injectMeta(template, {
 					title: routeMeta.title,
 					description: routeMeta.description,
 					canonicalPath,
 					image: OG_IMAGE_URL,
 					imageAlt: "Aadi Enterprises hospitality solutions",
 				});
+				// Solution landing pages carry a FAQPage schema. Bake it into the
+				// static shell so crawlers see it without executing React; the
+				// client component reuses the same script id on hydration.
+				const faqs = SOLUTION_FAQS[routePath];
+				if (faqs && faqs.length > 0) {
+					const jsonLd = JSON.stringify(buildFaqSchema(faqs)).replace(
+						/</g,
+						"\\u003c",
+					);
+					shell = shell.replace(
+						/<\/head>/i,
+						`    <script type="application/ld+json" id="${faqSchemaId(routePath)}">${jsonLd}</script>\n  </head>`,
+					);
+				}
 				await mkdir(`${dir}/${route}`, { recursive: true });
 				await writeFile(`${dir}/${route}/index.html`, shell);
 			}

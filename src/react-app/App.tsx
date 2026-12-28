@@ -12,6 +12,9 @@ import PartnersPage from "./pages/PartnersPage";
 import ContactPage from "./pages/ContactPage";
 import CatalogViewerPage from "./pages/CatalogViewerPage";
 import CatalogsHubPage from "./pages/CatalogsHubPage";
+import SolutionsSalvaPage from "./pages/SolutionsSalvaPage";
+import SolutionsKarcherPage from "./pages/SolutionsKarcherPage";
+import SolutionsHotelChecklistPage from "./pages/SolutionsHotelChecklistPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import WhatsAppFloat from "./components/WhatsAppFloat/WhatsAppFloat";
 import Seo from "./components/Seo/Seo";
@@ -45,6 +48,9 @@ function App() {
               <Route path="/catalog" element={<Navigate to="/catalogs" replace />} />
               <Route path="/catalog/:slug" element={<CatalogViewerPage />} />
               <Route path="/catalog/:slug/page/:pageNumber" element={<CatalogViewerPage />} />
+              <Route path="/solutions/salva-bakery-equipment-india" element={<SolutionsSalvaPage />} />
+              <Route path="/solutions/karcher-cleaning-machines-pune" element={<SolutionsKarcherPage />} />
+              <Route path="/solutions/hotel-pre-opening-equipment-checklist" element={<SolutionsHotelChecklistPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
