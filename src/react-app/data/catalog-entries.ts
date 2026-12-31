@@ -59,6 +59,8 @@ export type CatalogEntry = {
   tags?: readonly string[];
   /** Optional version appended to index/cover URLs to bypass stale caches. */
   cacheBust?: string;
+  /** Optional downloadable PDF; exposed in the viewer only after unlock. */
+  pdf?: string;
 };
 
 /**

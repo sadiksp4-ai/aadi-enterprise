@@ -1,7 +1,8 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Facebook, Instagram, Linkedin } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowUpRight, Facebook, Instagram, Linkedin } from 'lucide-react';
 import WhatsAppIcon from '../WhatsAppIcon';
+import { useCatalogueGate } from '../CatalogueGate';
 import './Footer.css';
 import { getAssetUrl } from '../../utils';
 import { WHATSAPP_DISPLAY_NUMBER, getGeneralEnquiryMessage, getWhatsAppUrl } from '../../utils/whatsapp';
@@ -51,10 +52,27 @@ const OFFICE_CONTACTS = [
 
 const Footer: React.FC = () => {
   const { email } = data.contactInfo;
+  const navigate = useNavigate();
+  const { openGate } = useCatalogueGate();
 
   return (
     <footer className="footer">
       <div className="footer-inner">
+        <div className="footer-cta">
+          <button
+            type="button"
+            className="footer-cta-button"
+            onClick={() =>
+              openGate({
+                source: 'footer_cta',
+                onUnlocked: () => navigate('/catalogs'),
+              })
+            }
+          >
+            Request access &amp; quote
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </button>
+        </div>
         <div className="footer-grid">
           <div className="footer-col">
             <p className="footer-brand">Aadi Enterprises</p>

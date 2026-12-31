@@ -7,16 +7,22 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
+  Download,
   LayoutGrid,
+  Lock,
   Maximize,
   Minimize,
   Search,
   X,
 } from "lucide-react";
-import Seo from "../components/Seo/Seo";
+import Seo, { SITE_URL } from "../components/Seo/Seo";
 import WhatsAppIcon from "../components/WhatsAppIcon";
+import { useCatalogueGate } from "../components/CatalogueGate";
+import { getAssetUrl } from "../utils";
 import { getWhatsAppUrl } from "../utils/whatsapp";
 import { trackCatalogueEnquiryClick } from "../lib/analytics";
+import { CATALOGUE_GATE_CONFIG } from "../lib/catalogue-config";
+import { useCatalogueAccess } from "../lib/catalogue-access";
 import { useIsMobileViewport } from "../lib/use-media-query";
 import {
   catalogIndexUrl,
@@ -62,13 +68,16 @@ export default function CatalogViewerPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const isMobile = useIsMobileViewport();
+  const { openGate } = useCatalogueGate();
+  const access = useCatalogueAccess();
+  const locked = CATALOGUE_GATE_CONFIG.gateEnabled && access === null;
 
   const requestedPage = parsePageParam(pageNumber ?? searchParams.get("page"));
 
   const [catalog, setCatalog] = useState<CatalogIndex | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [pageRatio, setPageRatio] = useState(DEFAULT_PAGE_RATIO);
-  const [current, setCurrent] = useState(() => requestedPage ?? 1);
+  const [current, setCurrent] = useState(() => (locked ? 1 : requestedPage ?? 1));
   const currentRef = useRef(current);
   const [zoom, setZoom] = useState<ZoomLevel>(1);
   const [stageSize, setStageSize] = useState({ width: 0, height: 0 });
@@ -76,6 +85,7 @@ export default function CatalogViewerPage() {
   const [thumbsOpen, setThumbsOpen] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [catalogLinkCopied, setCatalogLinkCopied] = useState(false);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [jumpValue, setJumpValue] = useState("");
@@ -89,7 +99,13 @@ export default function CatalogViewerPage() {
   const flipRef = useRef<PageFlip | null>(null);
 
   const pages = catalog?.pages;
+  /** While locked only page 1 is ever mounted in the viewer canvas. */
+  const displayPages = useMemo(
+    () => (locked && pages ? pages.slice(0, 1) : pages),
+    [locked, pages],
+  );
   const total = catalog?.totalPages ?? 0;
+  const gatedPageCount = meta?.pageCount ?? total;
   const catalogTitle = meta?.title ?? catalog?.title ?? "Interactive Catalogue";
   const shortTitle = meta?.shortTitle ?? catalogTitle;
   const isLandscape = isLandscapeCatalog(catalog);
@@ -118,12 +134,30 @@ export default function CatalogViewerPage() {
     setZoom(1);
     setInquiryChoice("");
     setInquiryNote("");
-    const initial = requestedPage ?? 1;
+    const initial = locked ? 1 : requestedPage ?? 1;
     currentRef.current = initial;
     setCurrent(initial);
-    // requestedPage is intentionally read only for the new slug's initial page.
+    // requestedPage/locked are intentionally read only for the new slug's initial page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
+
+  // Deep links open the gate once; closing it leaves the persistent unlock bar.
+  const autoOpenedSlugRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!locked) {
+      autoOpenedSlugRef.current = null;
+      return;
+    }
+    if (!meta) return;
+    if (autoOpenedSlugRef.current === meta.slug) return;
+    autoOpenedSlugRef.current = meta.slug;
+    openGate({ catalogue: meta, source: "catalogue_viewer" });
+  }, [locked, meta, openGate]);
+
+  // Locked deep links always show page 1 regardless of the requested page.
+  useEffect(() => {
+    if (locked && currentRef.current !== 1) commitPage(1);
+  }, [locked, commitPage]);
 
   useEffect(() => {
     if (!meta) {
@@ -194,7 +228,10 @@ export default function CatalogViewerPage() {
   }, [stageSize, singlePage, pageRatio, zoom]);
 
   const ready =
-    !!pages?.length && stageSize.width > 0 && stageSize.height > 0 && layout.pageWidth > 0;
+    !!displayPages?.length &&
+    stageSize.width > 0 &&
+    stageSize.height > 0 &&
+    layout.pageWidth > 0;
 
   // Both orientations use the page-flip engine. Landscape catalogue slides run
   // in portrait (single-page) mode by sizing the book to one page, so each wide
@@ -203,7 +240,7 @@ export default function CatalogViewerPage() {
   // mobile.
   useEffect(() => {
     const host = bookHostRef.current;
-    if (!ready || !host || !pages) return;
+    if (!ready || !host || !displayPages) return;
 
     const book = document.createElement("div");
     book.className = "cv-book";
@@ -211,7 +248,7 @@ export default function CatalogViewerPage() {
     book.style.height = `${layout.pageHeight}px`;
     host.appendChild(book);
 
-    const pageNodes = pages.map((entry) => {
+    const pageNodes = displayPages.map((entry) => {
       const node = document.createElement("div");
       node.className = "cv-page";
       const img = document.createElement("img");
@@ -231,7 +268,7 @@ export default function CatalogViewerPage() {
       showCover: !isLandscape,
       usePortrait: true,
       autoSize: false,
-      startPage: Math.max(0, currentRef.current - 1),
+      startPage: locked ? 0 : Math.max(0, currentRef.current - 1),
       flippingTime: FLIP_DURATION_MS,
       drawShadow: true,
       maxShadowOpacity: 0.35,
@@ -248,7 +285,7 @@ export default function CatalogViewerPage() {
       commitPage(pageFromIndex(flip.getCurrentPageIndex()));
     });
     flipRef.current = flip;
-    commitPage(pageFromIndex(Math.max(0, currentRef.current - 1)));
+    commitPage(locked ? 1 : pageFromIndex(Math.max(0, currentRef.current - 1)));
 
     return () => {
       active = false;
@@ -256,11 +293,20 @@ export default function CatalogViewerPage() {
       flipRef.current = null;
       book.remove();
     };
-  }, [ready, isLandscape, pages, layout, pageFromIndex, commitPage, catalogTitle]);
+  }, [
+    ready,
+    isLandscape,
+    displayPages,
+    layout,
+    pageFromIndex,
+    commitPage,
+    catalogTitle,
+    locked,
+  ]);
 
   const goToPage = useCallback(
     (requested: number) => {
-      if (!total) return;
+      if (locked || !total) return;
       const page = clampPage(requested, total);
       const flip = flipRef.current;
       if (!flip) {
@@ -273,34 +319,34 @@ export default function CatalogViewerPage() {
       // final page and syncs the URL once the animation finishes.
       flip.flip(targetIndex);
     },
-    [total, singlePage, commitPage],
+    [locked, total, singlePage, commitPage],
   );
 
   useEffect(() => {
-    if (!total) return;
+    if (locked || !total) return;
     const target = clampPage(requestedPage ?? 1, total);
     if (target !== currentRef.current) goToPage(target);
-    // Runs only when the URL page changes; flips write the URL below.
+    // Runs when the URL page or lock state changes; flips write the URL below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [requestedPage, total]);
+  }, [requestedPage, total, locked]);
 
   useEffect(() => {
-    if (!total || !slug) return;
+    if (locked || !total || !slug) return;
     const expected = requestedPage ?? 1;
     if (current !== expected) {
       navigate(catalogPagePath(slug, current), { replace: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [current, total, slug]);
+  }, [current, total, slug, locked]);
 
   useEffect(() => {
-    if (!current) return;
+    if (locked || !current) return;
     const warm = [current, current + 1, current + 2, current + 3];
     warm.forEach((page) => {
       const entry = pages?.[page - 1];
       if (entry) new Image().src = entry.image;
     });
-  }, [current, pages]);
+  }, [current, pages, locked]);
 
   useEffect(() => {
     // A product chosen on one page must not follow the reader to the next page.
@@ -389,22 +435,22 @@ export default function CatalogViewerPage() {
     .join(" ");
 
   const flipNext = useCallback(() => {
-    if (current >= total) return;
+    if (locked || current >= total) return;
     if (flipRef.current) {
       flipRef.current.flipNext("top");
     } else {
       goToPage(current + 1);
     }
-  }, [current, total, goToPage]);
+  }, [locked, current, total, goToPage]);
 
   const flipPrev = useCallback(() => {
-    if (current <= 1) return;
+    if (locked || current <= 1) return;
     if (flipRef.current) {
       flipRef.current.flipPrev("top");
     } else {
       goToPage(current - 1);
     }
-  }, [current, goToPage]);
+  }, [locked, current, goToPage]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -426,6 +472,7 @@ export default function CatalogViewerPage() {
   }, []);
 
   const toggleFullscreen = () => {
+    if (locked) return;
     if (document.fullscreenElement) {
       void document.exitFullscreen().catch(() => undefined);
       return;
@@ -434,9 +481,9 @@ export default function CatalogViewerPage() {
   };
 
   const searchState = useMemo(() => {
-    if (!catalog) return { results: [], total: 0 };
+    if (!catalog || locked) return { results: [], total: 0 };
     return searchCatalog(catalog, query);
-  }, [catalog, query]);
+  }, [catalog, query, locked]);
 
   const onSearchSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -463,6 +510,16 @@ export default function CatalogViewerPage() {
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
+    }
+  };
+
+  const copyCatalogueLink = async () => {
+    try {
+      await navigator.clipboard.writeText(`${SITE_URL}/catalog/${slug}`);
+      setCatalogLinkCopied(true);
+      window.setTimeout(() => setCatalogLinkCopied(false), 1800);
+    } catch {
+      setCatalogLinkCopied(false);
     }
   };
 
@@ -514,7 +571,7 @@ export default function CatalogViewerPage() {
   const panRef = useRef<{ id: number; x: number; y: number; left: number; top: number } | null>(null);
 
   const onPanStart = (event: PointerEvent<HTMLDivElement>) => {
-    if (zoom <= 1 || event.pointerType !== "mouse" || event.button !== 0) return;
+    if (locked || zoom <= 1 || event.pointerType !== "mouse" || event.button !== 0) return;
     const el = event.currentTarget;
     panRef.current = {
       id: event.pointerId,
@@ -586,7 +643,7 @@ export default function CatalogViewerPage() {
       ref={rootRef}
       className={`cv-root${isFullscreen ? " is-fullscreen" : ""}${zoom > 1 ? " is-zoomed" : ""}${
         isLandscape ? " cv-slide-mode" : ""
-      }`}
+      }${locked ? " cv-root--locked" : ""}`}
       aria-label={catalogTitle}
     >
       <Seo title={seoTitle} description={seoDescription} canonicalPath={catalogPagePath(slug, current)} />
@@ -616,12 +673,14 @@ export default function CatalogViewerPage() {
               }}
               onFocus={() => setSearchOpen(true)}
               onBlur={() => window.setTimeout(() => setSearchOpen(false), 150)}
-              placeholder="Search keyword or SKU…"
               aria-label="Search catalogue by keyword or SKU"
               aria-controls="cv-search-results"
               aria-expanded={searchOpen && query.trim().length > 0}
               className="cv-search-input"
-              disabled={!catalog}
+              disabled={!catalog || locked}
+              placeholder={
+                locked ? "Unlock to search the catalogue…" : "Search keyword or SKU…"
+              }
             />
             {query && (
               <button
@@ -681,7 +740,7 @@ export default function CatalogViewerPage() {
               onChange={(event) => setJumpValue(event.target.value)}
               placeholder="Go to"
               className="cv-jump-input"
-              disabled={!total}
+              disabled={!total || locked}
             />
           </form>
           <div className="cv-zoom" role="group" aria-label="Zoom">
@@ -691,6 +750,7 @@ export default function CatalogViewerPage() {
                 type="button"
                 className={`cv-zoom-btn${zoom === level ? " is-active" : ""}`}
                 aria-pressed={zoom === level}
+                disabled={locked}
                 onClick={() => setZoom(level)}
               >
                 {level}x
@@ -702,6 +762,7 @@ export default function CatalogViewerPage() {
             className={`cv-icon-btn${thumbsOpen ? " is-active" : ""}`}
             aria-label={thumbsOpen ? "Hide thumbnails" : "Show thumbnails"}
             aria-pressed={thumbsOpen}
+            disabled={locked}
             onClick={() => setThumbsOpen((open) => !open)}
           >
             <LayoutGrid size={18} aria-hidden="true" />
@@ -710,14 +771,55 @@ export default function CatalogViewerPage() {
             type="button"
             className="cv-icon-btn"
             aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+            disabled={locked}
             onClick={toggleFullscreen}
           >
             {isFullscreen ? <Minimize size={18} aria-hidden="true" /> : <Maximize size={18} aria-hidden="true" />}
           </button>
           <button
             type="button"
+            className="cv-icon-btn"
+            aria-label={catalogLinkCopied ? "Catalogue link copied" : "Copy catalogue link"}
+            title="Copy catalogue link"
+            onClick={() => void copyCatalogueLink()}
+          >
+            {catalogLinkCopied ? (
+              <Check size={18} aria-hidden="true" />
+            ) : (
+              <Copy size={18} aria-hidden="true" />
+            )}
+          </button>
+          {meta.pdf ? (
+            locked ? (
+              <button
+                type="button"
+                className="cv-download"
+                disabled
+                aria-label="Download catalogue PDF (unlock to enable)"
+                title="Unlock to download the PDF"
+              >
+                <Download size={16} aria-hidden="true" />
+                <span className="cv-download-label">PDF</span>
+              </button>
+            ) : (
+              <a
+                className="cv-download"
+                href={getAssetUrl(meta.pdf)}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Download ${catalogTitle} PDF`}
+              >
+                <Download size={16} aria-hidden="true" />
+                <span className="cv-download-label">PDF</span>
+              </a>
+            )
+          ) : null}
+          <button
+            type="button"
             className={`cv-enquire${inquiryOpen ? " is-active" : ""}`}
             aria-expanded={inquiryOpen}
+            disabled={locked}
             onClick={() => {
               if (!inquiryOpen) trackEnquiryClick("Enquire CTA", "toolbar");
               setInquiryOpen((open) => !open);
@@ -768,7 +870,7 @@ export default function CatalogViewerPage() {
           </div>
         )}
 
-        {catalog && (
+        {catalog && !locked && (
           <>
             <button
               type="button"
@@ -791,7 +893,7 @@ export default function CatalogViewerPage() {
           </>
         )}
 
-        {thumbsOpen && pages && (
+        {thumbsOpen && pages && !locked && (
           <aside className="cv-thumbs" aria-label="Page thumbnails">
             <div className="cv-thumbs-head">
               <span>All pages</span>
@@ -831,7 +933,7 @@ export default function CatalogViewerPage() {
           </aside>
         )}
 
-        {inquiryOpen && catalog && (
+        {inquiryOpen && catalog && !locked && (
           <div className="cv-inquiry" role="dialog" aria-label="Enquire about this page">
             <div className="cv-inquiry-head">
               <h2>
@@ -942,7 +1044,7 @@ export default function CatalogViewerPage() {
           </div>
         )}
 
-        {catalog && (
+        {catalog && !locked && (
           <a
             className="cv-float-enquiry"
             href={stickyEnquiryUrl}
@@ -957,6 +1059,21 @@ export default function CatalogViewerPage() {
             <span className="cv-float-enquiry-text">Request Quote for This Page</span>
           </a>
         )}
+
+        {locked ? (
+          <div className="cv-locked-overlay">
+            <button
+              type="button"
+              className="cv-locked-bar"
+              onClick={() =>
+                openGate({ catalogue: meta, source: "catalogue_viewer" })
+              }
+            >
+              <Lock size={15} aria-hidden="true" />
+              Unlock to browse all {gatedPageCount} pages — free, one-time.
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );

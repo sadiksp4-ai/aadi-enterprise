@@ -20,6 +20,8 @@
  *   catalogue_open          params: catalogue, catalogue_slug, label, source
  *   catalogue_enquiry_click params: catalogue, catalogue_slug, page_number,
  *                           display_page, label, source
+ *   catalogue_gate_open     params: catalogue, source
+ *   catalogue_gate_submit   params: catalogue, source
  *
  * Existing exploratory events (not part of the conversion set): equipment_selected,
  * equipment_explorer_opened, exploded_view_activated, catalogue_link_clicked,
@@ -40,6 +42,8 @@ export const ANALYTICS_EVENTS = {
   contactFormSubmit: "contact_form_submit",
   catalogueOpen: "catalogue_open",
   catalogueEnquiryClick: "catalogue_enquiry_click",
+  catalogueGateOpen: "catalogue_gate_open",
+  catalogueGateSubmit: "catalogue_gate_submit",
 } as const;
 
 export type AnalyticsEventName =
@@ -140,5 +144,25 @@ export function trackCatalogueEnquiryClick(params: {
     label: params.label,
     source: params.source,
     page: currentPage(),
+  });
+}
+
+export function trackCatalogueGateOpen(params: {
+  catalogue: string;
+  source: string;
+}): void {
+  trackEvent(ANALYTICS_EVENTS.catalogueGateOpen, {
+    catalogue: params.catalogue,
+    source: params.source,
+  });
+}
+
+export function trackCatalogueGateSubmit(params: {
+  catalogue: string;
+  source: string;
+}): void {
+  trackEvent(ANALYTICS_EVENTS.catalogueGateSubmit, {
+    catalogue: params.catalogue,
+    source: params.source,
   });
 }

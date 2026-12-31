@@ -31,6 +31,7 @@ import { usePrefersReducedMotion } from '../lib/use-reduced-motion';
 import ZafferanoVideo from '../components/Home/ZafferanoVideo';
 import KitchenShowroom3D from '../components/KitchenShowroom3D';
 import TeaserVideoModal from '../components/TeaserVideoModal';
+import { useCatalogueGate } from '../components/CatalogueGate';
 import { getCatalog } from '../data/catalogs';
 import { trackCatalogueOpen } from '../lib/analytics';
 import type { CatalogueGroupId } from '../data/catalogue.types';
@@ -263,6 +264,7 @@ function ParallaxColumn({
 
 function HomePage() {
   const navigate = useNavigate();
+  const { openGate } = useCatalogueGate();
   const whatsappUrl = getWhatsAppUrl(getGeneralEnquiryMessage());
   const isMobileViewport = useIsMobileViewport();
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -348,7 +350,15 @@ function HomePage() {
               Everything for exceptional hospitality.
             </h1>
             <div className="hx-hero-actions">
-              <MagneticCTA type="button" onClick={() => navigate('/contact')}>
+              <MagneticCTA
+                type="button"
+                onClick={() =>
+                  openGate({
+                    source: 'home_hero_quote',
+                    onUnlocked: () => navigate('/contact'),
+                  })
+                }
+              >
                 Request a 24-Hour Quote
                 <ArrowRight size={20} aria-hidden="true" />
               </MagneticCTA>

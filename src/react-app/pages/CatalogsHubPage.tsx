@@ -1,17 +1,21 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowUpRight,
   BadgeCheck,
   Check,
   Link2,
+  Lock,
   Search,
   Star,
   X,
 } from "lucide-react";
 import { SITE_URL } from "../components/Seo/Seo";
+import { useCatalogueGate } from "../components/CatalogueGate";
 import { getAssetUrl } from "../utils";
 import { trackCatalogueOpen } from "../lib/analytics";
+import { CATALOGUE_GATE_CONFIG } from "../lib/catalogue-config";
+import { useCatalogueAccess } from "../lib/catalogue-access";
 import {
   CATALOGS,
   CATALOG_SECTORS,
@@ -94,6 +98,11 @@ function coverHeight(catalog: CatalogEntry): number {
 }
 
 export default function CatalogsHubPage() {
+  const navigate = useNavigate();
+  const { openGate } = useCatalogueGate();
+  const access = useCatalogueAccess();
+  const unlocked = !CATALOGUE_GATE_CONFIG.gateEnabled || access !== null;
+  const unlockedCount = unlocked ? CATALOGS.length : 0;
   const [publisher, setPublisher] = useState<PublisherFilter>("All");
   const [sector, setSector] = useState<CatalogSector | "All">("All");
   const [query, setQuery] = useState("");
@@ -193,6 +202,33 @@ export default function CatalogsHubPage() {
     });
   };
 
+  const handleCatalogClick = (
+    event: ReactMouseEvent<HTMLAnchorElement>,
+    catalog: CatalogEntry,
+    label: string,
+  ) => {
+    if (
+      unlocked ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      trackOpen(catalog, label);
+      return;
+    }
+    event.preventDefault();
+    openGate({
+      catalogue: catalog,
+      source: "catalogs_hub",
+      onUnlocked: () => {
+        trackOpen(catalog, label);
+        navigate(`/catalog/${catalog.slug}`);
+      },
+    });
+  };
+
   return (
     <div className="ch-root">
       <header className="ch-hero">
@@ -207,6 +243,9 @@ export default function CatalogsHubPage() {
             <span>{CATALOGS.length} catalogues</span>
             <span>{AADI_TOTAL} Aadi decks</span>
             <span>{BRAND_TOTAL} original brands</span>
+            <span>
+              {unlockedCount} of {CATALOGS.length} unlocked
+            </span>
           </div>
         </div>
       </header>
@@ -318,7 +357,7 @@ export default function CatalogsHubPage() {
                       to={`/catalog/${featured.slug}`}
                       className={`ch-featured-media ch-cover ch-cover--${featured.orientation}`}
                       aria-label={`Open the ${featured.title} interactive catalogue`}
-                      onClick={() => trackOpen(featured, "Featured cover")}
+                      onClick={(event) => handleCatalogClick(event, featured, "Featured cover")}
                     >
                       <img
                         src={getAssetUrl(featured.coverImage)}
@@ -352,12 +391,22 @@ export default function CatalogsHubPage() {
                         <span>{featured.pageCount} pages</span>
                         <span>{publisherLabel(featured)}</span>
                         <span>{featured.category}</span>
+                        <span className={`ch-access-label${unlocked ? " is-unlocked" : ""}`}>
+                          {unlocked ? (
+                            <Check size={11} aria-hidden="true" />
+                          ) : (
+                            <Lock size={11} aria-hidden="true" />
+                          )}
+                          {unlocked ? "Unlocked" : "Request access"}
+                        </span>
                       </div>
                       <div className="ch-actions">
                         <Link
                           to={`/catalog/${featured.slug}`}
                           className="ch-primary"
-                          onClick={() => trackOpen(featured, "Open Catalogue")}
+                          onClick={(event) =>
+                            handleCatalogClick(event, featured, "Open Catalogue")
+                          }
                         >
                           Open Catalogue
                           <ArrowUpRight size={16} aria-hidden="true" />
@@ -402,7 +451,7 @@ export default function CatalogsHubPage() {
                           to={`/catalog/${catalog.slug}`}
                           className={`ch-cover ch-cover--${catalog.orientation}`}
                           aria-label={`Open the ${catalog.title} interactive catalogue`}
-                          onClick={() => trackOpen(catalog, "Cover")}
+                          onClick={(event) => handleCatalogClick(event, catalog, "Cover")}
                         >
                           <img
                             src={getAssetUrl(catalog.coverImage)}
@@ -422,7 +471,19 @@ export default function CatalogsHubPage() {
                         <div className="ch-card-body">
                           <div className="ch-card-meta">
                             <span className="ch-publisher">{publisherLabel(catalog)}</span>
-                            <span className="ch-sector">{catalog.sector}</span>
+                            <span className="ch-card-meta-right">
+                              <span className="ch-sector">{catalog.sector}</span>
+                              <span
+                                className={`ch-access-label${unlocked ? " is-unlocked" : ""}`}
+                              >
+                                {unlocked ? (
+                                  <Check size={11} aria-hidden="true" />
+                                ) : (
+                                  <Lock size={11} aria-hidden="true" />
+                                )}
+                                {unlocked ? "Unlocked" : "Request access"}
+                              </span>
+                            </span>
                           </div>
                           <h3 className="ch-card-title">{catalog.title}</h3>
                           <p className="ch-card-subtitle">{catalog.subtitle}</p>
@@ -432,7 +493,9 @@ export default function CatalogsHubPage() {
                             <Link
                               to={`/catalog/${catalog.slug}`}
                               className="ch-primary"
-                              onClick={() => trackOpen(catalog, "Open Catalogue")}
+                              onClick={(event) =>
+                                handleCatalogClick(event, catalog, "Open Catalogue")
+                              }
                             >
                               Open Catalogue
                               <ArrowUpRight size={16} aria-hidden="true" />
@@ -486,7 +549,7 @@ export default function CatalogsHubPage() {
                           to={`/catalog/${catalog.slug}`}
                           className={`ch-cover ch-cover--${catalog.orientation}`}
                           aria-label={`Open the ${catalog.title} interactive catalogue`}
-                          onClick={() => trackOpen(catalog, "Cover")}
+                          onClick={(event) => handleCatalogClick(event, catalog, "Cover")}
                         >
                           <img
                             src={getAssetUrl(catalog.coverImage)}
@@ -512,7 +575,19 @@ export default function CatalogsHubPage() {
                         <div className="ch-card-body">
                           <div className="ch-card-meta">
                             <span className="ch-publisher">{publisherLabel(catalog)}</span>
-                            <span className="ch-sector">{catalog.sector}</span>
+                            <span className="ch-card-meta-right">
+                              <span className="ch-sector">{catalog.sector}</span>
+                              <span
+                                className={`ch-access-label${unlocked ? " is-unlocked" : ""}`}
+                              >
+                                {unlocked ? (
+                                  <Check size={11} aria-hidden="true" />
+                                ) : (
+                                  <Lock size={11} aria-hidden="true" />
+                                )}
+                                {unlocked ? "Unlocked" : "Request access"}
+                              </span>
+                            </span>
                           </div>
                           <h3 className="ch-card-title">{catalog.title}</h3>
                           <p className="ch-card-subtitle">{catalog.subtitle}</p>
@@ -522,7 +597,9 @@ export default function CatalogsHubPage() {
                             <Link
                               to={`/catalog/${catalog.slug}`}
                               className="ch-primary"
-                              onClick={() => trackOpen(catalog, "Open Catalogue")}
+                              onClick={(event) =>
+                                handleCatalogClick(event, catalog, "Open Catalogue")
+                              }
                             >
                               Open Catalogue
                               <ArrowUpRight size={16} aria-hidden="true" />

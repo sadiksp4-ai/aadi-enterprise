@@ -705,6 +705,48 @@
   letter-spacing: 0.03em;
 }
 
+.ch-card-meta-right {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.ch-access-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.16rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 999px;
+  color: var(--accent-bright);
+  font-family: var(--font-secondary);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ch-featured-meta .ch-access-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.24rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 999px;
+  color: var(--accent-bright);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ch-featured-meta .ch-access-label.is-unlocked,
+.ch-access-label.is-unlocked {
+  border-color: color-mix(in srgb, var(--ok-border, var(--accent)) 45%, var(--line));
+  color: var(--ok-text, var(--accent-bright));
+}
+
 .ch-card-title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
